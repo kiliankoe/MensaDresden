@@ -20,17 +20,13 @@
         };
       in
       {
-        devShell = pkgs.mkShell {
+        # NoCC keeps nixpkgs' compiler wrapper and SDK out of the environment,
+        # so builds use the Xcode chosen via `xcode-select`.
+        devShell = pkgs.mkShellNoCC {
           packages = with pkgs; [
             tuist
-            swift
             fastlane
           ];
-          shellHook = ''
-            export DEVELOPER_DIR="/Applications/Xcode-26.5.0.app/Contents/Developer"
-            export PATH="/usr/bin:$PATH"
-            export PATH="$(dirname "$(/usr/bin/xcrun --find swift)"):$PATH"
-          '';
         };
       }
     );
