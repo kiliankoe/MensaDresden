@@ -1,13 +1,13 @@
-import os.log
 import Foundation
+import os.log
 
 extension Logger {
-    private static var subsystem = Bundle.main.bundleIdentifier!
+  private static var subsystem = Bundle.main.bundleIdentifier!
 
-    static let breadcrumb = Logger(subsystem: subsystem, category: "Breadcrumb")
-    static let api = Logger(subsystem: subsystem, category: "API")
-    static let locationManager = Logger(subsystem: subsystem, category: "LocationManager")
-    static let settings = Logger(subsystem: subsystem, category: "Settings")
-    static let newsfeed = Logger(subsystem: subsystem, category: "Newsfeed")
-    static let widgets = Logger(subsystem: subsystem, category: "Widgets")
+  static let breadcrumb = Logger(subsystem: subsystem, category: "Breadcrumb")
+  static let api = Logger(subsystem: subsystem, category: "API")
+  static let locationManager = Logger(subsystem: subsystem, category: "LocationManager")
+  static let settings = Logger(subsystem: subsystem, category: "Settings")
+  static let newsfeed = Logger(subsystem: subsystem, category: "Newsfeed")
+  static let widgets = Logger(subsystem: subsystem, category: "Widgets")
 }

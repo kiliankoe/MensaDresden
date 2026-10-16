@@ -1,5 +1,5 @@
 import Foundation
 
 extension URL: Identifiable {
-    public var id: String { self.absoluteString }
+  public var id: String { self.absoluteString }
 }
