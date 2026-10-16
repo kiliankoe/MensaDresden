@@ -4,15 +4,14 @@
 "tab.newsfeed" = "News";
 "tab.settings" = "Settings";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 Bon appétit!";
-"ipad.swipe-hint" = "Swipe from the left to open the list of canteens.";
-
 // Canteen List
 "canteens.nav" = "Canteens";
 "canteens.no-data" = "No canteens found 🤔";
+"canteens.placeholder" = "Bon appétit!";
 
 // Meal List
+"meal-list.favorite" = "Favorite";
+"meal-list.other-days" = "Other Days";
 "meals.no-meals-today" = "There's nothing on the menu for today.";
 "meals.no-meals-tomorrow" = "There's nothing on the menu for tomorrow.";
 "meals.no-meals-other" = "There's nothing on the menu for this day.";

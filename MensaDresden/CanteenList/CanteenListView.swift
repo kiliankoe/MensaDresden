@@ -4,12 +4,11 @@ import os.log
 
 struct CanteenListView: View {
     @EnvironmentObject var api: API
-    @EnvironmentObject var deviceOrientation: DeviceOrientation
     @EnvironmentObject var settings: Settings
     @EnvironmentObject var locationManager: LocationManager
 
-    /// IDs of the canteens on the navigation stack, so widgets can open a canteen.
-    @Binding var path: [Int]
+    /// ID of the canteen shown in the detail column, so widgets can open a canteen.
+    @Binding var selection: Int?
 
     @State private var searchQuery = ""
 
@@ -66,13 +65,13 @@ struct CanteenListView: View {
     }
 
     var body: some View {
-        NavigationStack(path: $path) {
+        NavigationSplitView {
             LoadingListView(result: filteredCanteens,
                             noDataMessage: "canteens.no-data",
                             retryAction: { Task { await self.api.loadCanteens() } },
                             showRetryOnNoData: true,
                             listView: { canteens in
-                                List(self.sort(canteens: canteens)) { canteen in
+                                List(self.sort(canteens: canteens), selection: $selection) { canteen in
                                     NavigationLink(value: canteen.id) {
                                         CanteenCell(canteen: canteen)
                                     }
@@ -80,22 +79,7 @@ struct CanteenListView: View {
                                 .listStyle(PlainListStyle())
                             }
             )
-            .navigationBarTitle("canteens.nav")
-            .navigationDestination(for: Int.self) { id in
-                switch api.canteens {
-                case .loading:
-                    ProgressView()
-                case .success(let canteens):
-                    if let canteen = canteens.first(where: { $0.id == id }) {
-                        MealListView(canteen: canteen)
-                    } else {
-                        Text("canteens.no-data")
-                    }
-                case .failure:
-                    // Going back shows the error with a retry button.
-                    Text("canteens.no-data")
-                }
-            }
+            .navigationTitle("canteens.nav")
             .toolbar {
                 ToolbarItem {
                     Menu(
@@ -119,15 +103,43 @@ struct CanteenListView: View {
                             }
                         },
                         label: {
-                            Image(systemName: "arrow.up.arrow.down")
+                            Label(L10n.Settings.canteenSorting, systemImage: "arrow.up.arrow.down")
                         }
                     )
                 }
             }
             .searchable(text: $searchQuery)
+        } detail: {
+            if let selection {
+                // Each canteen gets its own stack, so switching canteens drops pushed meals.
+                NavigationStack {
+                    canteenDetail(id: selection)
+                }
+                .id(selection)
+            } else {
+                ContentUnavailableView(L10n.Canteens.placeholder, systemImage: "takeoutbag.and.cup.and.straw")
+                    .accessibilityIdentifier("canteens.placeholder")
+            }
         }
         .onAppear {
             Logger.breadcrumb.info("Appear CanteenListView")
+        }
+    }
+
+    @ViewBuilder
+    private func canteenDetail(id: Int) -> some View {
+        switch api.canteens {
+        case .loading:
+            ProgressView()
+        case .success(let canteens):
+            if let canteen = canteens.first(where: { $0.id == id }) {
+                MealListView(canteen: canteen)
+            } else {
+                Text("canteens.no-data")
+            }
+        case .failure:
+            // The canteen list shows the error with a retry button.
+            Text("canteens.no-data")
         }
     }
 }
@@ -136,7 +148,7 @@ struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         let settings = Settings()
 
-        return CanteenListView(path: .constant([]))
+        return CanteenListView(selection: .constant(nil))
             .environmentObject(settings)
             .environmentObject(API())
     }

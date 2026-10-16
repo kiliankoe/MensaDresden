@@ -95,7 +95,7 @@ struct EmealView: View {
     }
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack(spacing: 0) {
                 if settings.areAutoloadCredentialsAvailable {
                     Picker("View", selection: $selectedTab) {
@@ -171,7 +171,6 @@ struct EmealView: View {
             }
             .navigationBarTitle("Emeal")
         }
-        .navigationViewStyle(StackNavigationViewStyle())
         .task {
             await loadTransactions()
         }

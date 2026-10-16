@@ -4,15 +4,14 @@
 "tab.newsfeed" = "Aktualności";
 "tab.settings" = "Ustawienia";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 Smacznego!";
-"ipad.swipe-hint" = "Przesuń od lewej, aby otworzyć listę stołówek.";
-
 // Canteen List
 "canteens.nav" = "Stołówki";
 "canteens.no-data" = "Nie znaleziono stołówek 🤔";
+"canteens.placeholder" = "Smacznego!";
 
 // Meal List
+"meal-list.favorite" = "Ulubione";
+"meal-list.other-days" = "Inne dni";
 "meals.no-meals-today" = "Dziś nic nie ma w menu.";
 "meals.no-meals-tomorrow" = "Jutro nic nie ma w menu.";
 "meals.no-meals-other" = "W tym dniu nic nie ma w menu.";

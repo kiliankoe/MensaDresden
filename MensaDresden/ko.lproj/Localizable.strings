@@ -4,15 +4,14 @@
 "tab.newsfeed" = "소식";
 "tab.settings" = "설정";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 맛있게 드세요!";
-"ipad.swipe-hint" = "왼쪽에서 쓸어넘기면 학식당 목록이 열립니다.";
-
 // Canteen List
 "canteens.nav" = "학식당";
 "canteens.no-data" = "학식당을 찾을 수 없습니다 🤔";
+"canteens.placeholder" = "맛있게 드세요!";
 
 // Meal List
+"meal-list.favorite" = "즐겨찾기";
+"meal-list.other-days" = "다른 날짜";
 "meals.no-meals-today" = "오늘은 메뉴에 아무것도 없습니다.";
 "meals.no-meals-tomorrow" = "내일은 메뉴에 아무것도 없습니다.";
 "meals.no-meals-other" = "이 날은 메뉴에 아무것도 없습니다.";

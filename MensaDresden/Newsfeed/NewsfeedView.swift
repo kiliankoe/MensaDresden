@@ -6,7 +6,7 @@ struct NewsfeedView: View {
     @State private var selectedDetail: URL? = nil
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             LoadingListView(
                 result: feedparser.newsItems,
                 noDataMessage: "",

@@ -10,11 +10,11 @@ struct AppView: View {
     }
 
     @State private var selectedTab = Tab.menu
-    @State private var canteenPath: [Int] = []
+    @State private var selectedCanteen: Int?
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            CanteenListView(path: $canteenPath)
+            CanteenListView(selection: $selectedCanteen)
                 .tabItem {
                     Label("tab.menu", systemImage: "takeoutbag.and.cup.and.straw")
                         .accessibilityIdentifier("tab.menu")
@@ -59,7 +59,7 @@ struct AppView: View {
         case "canteen":
             selectedTab = .menu
             if let id = Int(url.lastPathComponent) {
-                canteenPath = [id]
+                selectedCanteen = id
             }
         default:
             break

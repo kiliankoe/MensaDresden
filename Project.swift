@@ -258,6 +258,7 @@ let project = Project(
             infoPlist: .default,
             sources: [
                 "UITests/UITests.swift",
+                "UITests/AdaptiveLayoutTests.swift",
                 "UITests/App+Interaction.swift",
             ],
             dependencies: [

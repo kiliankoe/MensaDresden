@@ -15,7 +15,7 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             List {
                 Section(header: Text("settings.section-canteens")) {
                     if !settings.favoriteCanteens.isEmpty {
@@ -161,7 +161,6 @@ struct SettingsView: View {
             .listStyle(GroupedListStyle())
             .navigationBarTitle("settings.nav")
         }
-        .navigationViewStyle(StackNavigationViewStyle())
         .onAppear {
             Logger.breadcrumb.info("Appear SettingsView")
         }

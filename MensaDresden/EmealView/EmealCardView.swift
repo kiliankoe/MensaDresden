@@ -18,7 +18,7 @@ struct EmealCardView: View {
                 Text(verbatim: L10n.Emeal.lastScanned)
                     .font(.caption.smallCaps())
                     .foregroundColor(.black)
-                    .padding(.top, UIScreen.main.bounds.height * 0.01)
+                    .padding(.top, 8)
                 Text(Formatter.string(for: lastScan, dateStyle: .medium, timeStyle: .short))
                     .font(.subheadline)
                     .foregroundColor(.black)
@@ -50,7 +50,7 @@ struct EmealCardView: View {
                     })
                 }
             }
-            .padding(.bottom, UIScreen.main.bounds.height * 0.02)
+            .padding(.bottom, 16)
 
             if !amountIsEstimated {
                 Text(verbatim: L10n.Emeal.lastTransaction)

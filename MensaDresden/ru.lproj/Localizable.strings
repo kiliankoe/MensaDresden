@@ -4,15 +4,14 @@
 "tab.newsfeed" = "Новости";
 "tab.settings" = "Настройки";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 Приятного аппетита!";
-"ipad.swipe-hint" = "Проведите слева, чтобы открыть список столовых.";
-
 // Canteen List
 "canteens.nav" = "Столовые";
 "canteens.no-data" = "Столовых нет 🤔";
+"canteens.placeholder" = "Приятного аппетита!";
 
 // Meal List
+"meal-list.favorite" = "Избранное";
+"meal-list.other-days" = "Другие дни";
 "meals.no-meals-today" = "В меню на сегодня ничего нет.";
 "meals.no-meals-tomorrow" = "В меню на завтра ничего нет.";
 "meals.no-meals-other" = "В меню на сегодня ничего нет.";

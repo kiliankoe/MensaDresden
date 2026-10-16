@@ -4,15 +4,14 @@
 "tab.newsfeed" = "Neuigkeiten";
 "tab.settings" = "Einstellungen";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 Guten Appetit!";
-"ipad.swipe-hint" = "Swipe von links um die Liste von Mensen zu sehen.";
-
 // Canteen List
 "canteens.nav" = "Mensen";
 "canteens.no-data" = "Keine Mensen beim Studentenwerk gefunden 🤔";
+"canteens.placeholder" = "Guten Appetit!";
 
 // Meal List
+"meal-list.favorite" = "Favorit";
+"meal-list.other-days" = "Andere Tage";
 "meals.no-meals-today" = "Heute gibt's leider nichts zu essen.";
 "meals.no-meals-tomorrow" = "Morgen gibt's leider nichts zu essen.";
 "meals.no-meals-other" = "An diesem Tag gibt's leider nichts zu essen.";

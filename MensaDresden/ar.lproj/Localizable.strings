@@ -4,15 +4,14 @@
 "tab.newsfeed" = "الأخبار";
 "tab.settings" = "الإعدادات";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 بالهناء والشفاء!";
-"ipad.swipe-hint" = "اسحب من اليسار لفتح قائمة المطاعم الجامعية.";
-
 // Canteen List
 "canteens.nav" = "المطاعم الجامعية";
 "canteens.no-data" = "لم يُعثر على أي مطعم جامعي 🤔";
+"canteens.placeholder" = "بالهناء والشفاء!";
 
 // Meal List
+"meal-list.favorite" = "المفضلة";
+"meal-list.other-days" = "أيام أخرى";
 "meals.no-meals-today" = "لا يوجد شيء في قائمة اليوم.";
 "meals.no-meals-tomorrow" = "لا يوجد شيء في قائمة الغد.";
 "meals.no-meals-other" = "لا يوجد شيء في القائمة لهذا اليوم.";

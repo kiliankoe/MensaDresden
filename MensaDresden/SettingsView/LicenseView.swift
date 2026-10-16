@@ -32,7 +32,7 @@ struct LicenseView: View {
 
 struct LicenseView_Previews: PreviewProvider {
     static var previews: some View {
-        NavigationView {
+        NavigationStack {
             LicenseView()
         }
     }

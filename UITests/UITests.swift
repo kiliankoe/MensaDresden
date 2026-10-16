@@ -10,6 +10,8 @@ class UITests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments.append("--uitesting")
         app.launchEnvironment["MENSA_DATA_MODE"] = "fixtures"
+        // Assertions and the tab title fallback match English labels, whatever the scheme's test language.
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
     func testFavoriteCanteen() throws {
@@ -41,6 +43,6 @@ class UITests: XCTestCase {
 
         app.navigate(to: .emeal)
         XCTAssertFalse(autoloadHint.exists)
-        XCTAssertTrue(app.staticTexts["Surfing Paradise"].exists)
+        XCTAssertTrue(app.staticTexts["Surfing Paradise"].waitForExistence(timeout: 10))
     }
 }

@@ -65,7 +65,7 @@ struct AboutView: View {
 
 struct InfoView_Previews: PreviewProvider {
     static var previews: some View {
-        NavigationView {
+        NavigationStack {
             AboutView()
         }
     }

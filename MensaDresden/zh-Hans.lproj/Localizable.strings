@@ -4,15 +4,14 @@
 "tab.newsfeed" = "新闻中心";
 "tab.settings" = "设置";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 好胃口！";
-"ipad.swipe-hint" = "从左边扫一扫就能打开食堂列表。";
-
 // Canteen List
 "canteens.nav" = "食堂";
 "canteens.no-data" = "未发现食堂🤔。";
+"canteens.placeholder" = "好胃口！";
 
 // Meal List
+"meal-list.favorite" = "收藏";
+"meal-list.other-days" = "其他日期";
 "meals.no-meals-today" = "今天的菜单上没有什么东西。";
 "meals.no-meals-tomorrow" = "明天的菜单上没有什么东西。";
 "meals.no-meals-other" = "这一天的菜单上没有什么东西。";

@@ -4,15 +4,14 @@
 "tab.newsfeed" = "Haberler";
 "tab.settings" = "Ayarlar";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 Afiyet olsun!";
-"ipad.swipe-hint" = "Yemekhane listesini açmak için soldan kaydırın.";
-
 // Canteen List
 "canteens.nav" = "Yemekhaneler";
 "canteens.no-data" = "Yemekhane bulunamadı 🤔";
+"canteens.placeholder" = "Afiyet olsun!";
 
 // Meal List
+"meal-list.favorite" = "Favori";
+"meal-list.other-days" = "Diğer günler";
 "meals.no-meals-today" = "Bugün menüde hiçbir şey yok.";
 "meals.no-meals-tomorrow" = "Yarın menüde hiçbir şey yok.";
 "meals.no-meals-other" = "Bu gün için menüde hiçbir şey yok.";

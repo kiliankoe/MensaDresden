@@ -4,15 +4,14 @@
 "tab.newsfeed" = "Novinky";
 "tab.settings" = "Nastavení";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 Dobrou chuť!";
-"ipad.swipe-hint" = "Přejetím zleva otevřete seznam menz.";
-
 // Canteen List
 "canteens.nav" = "Menzy";
 "canteens.no-data" = "Žádné menzy nenalezeny 🤔";
+"canteens.placeholder" = "Dobrou chuť!";
 
 // Meal List
+"meal-list.favorite" = "Oblíbené";
+"meal-list.other-days" = "Jiné dny";
 "meals.no-meals-today" = "Dnes není v menu nic.";
 "meals.no-meals-tomorrow" = "Zítra není v menu nic.";
 "meals.no-meals-other" = "V tento den není v menu nic.";

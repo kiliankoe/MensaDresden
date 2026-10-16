@@ -4,15 +4,14 @@
 "tab.newsfeed" = "Actualités";
 "tab.settings" = "Réglages";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 Bon appétit !";
-"ipad.swipe-hint" = "Balayez depuis la gauche pour ouvrir la liste des restaurants universitaires.";
-
 // Canteen List
 "canteens.nav" = "Restaurants U";
 "canteens.no-data" = "Aucun restaurant trouvé 🤔";
+"canteens.placeholder" = "Bon appétit !";
 
 // Meal List
+"meal-list.favorite" = "Favori";
+"meal-list.other-days" = "Autres jours";
 "meals.no-meals-today" = "Il n'y a rien au menu aujourd'hui.";
 "meals.no-meals-tomorrow" = "Il n'y a rien au menu demain.";
 "meals.no-meals-other" = "Il n'y a rien au menu ce jour-là.";

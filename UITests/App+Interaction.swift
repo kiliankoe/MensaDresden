@@ -36,6 +36,20 @@ extension XCUIApplication {
 
     }
 
+    /// The application element reports an unspecified size class, its window has the real one.
+    var windowSizeClass: XCUIElement.SizeClass {
+        self.windows.firstMatch.horizontalSizeClass
+    }
+
+    func tabButton(_ tab: Tab) -> XCUIElement {
+        let byIdentifier = self.tabBars.buttons[tab.identifier]
+        if byIdentifier.waitForExistence(timeout: 2) {
+            return byIdentifier
+        }
+        // Tab bars on the side (iPhone Duo) drop the identifiers.
+        return self.buttons.matching(NSPredicate(format: "label == %@", tab.title)).firstMatch
+    }
+
     func navigate(to tab: Tab) {
         let tabBarButtonByIdentifier = self.tabBars.buttons[tab.identifier]
         if tabBarButtonByIdentifier.waitForExistence(timeout: 2) {
@@ -77,7 +91,9 @@ extension XCUIApplication {
     }
 
     func goBack() {
-        self.navigationBars.buttons.element(boundBy: 0).tap()
+        // Not the first navigation bar button: in a split view that belongs to the sidebar,
+        // and vertical bars (iPhone Duo) aren't navigation bars.
+        self.buttons["BackButton"].tap()
     }
 
     func scrollToTop() {
@@ -110,15 +126,11 @@ extension XCUIApplication {
     }
 
     func selectMeal(_ idx: Int) {
-        let tableCell = self.tables.children(matching: .cell).element(boundBy: idx)
-        if tableCell.waitForExistence(timeout: 10) {
-            tableCell.tap()
-            return
-        }
-
-        let collectionCell = self.collectionViews.children(matching: .cell).element(boundBy: idx)
-        if collectionCell.waitForExistence(timeout: 5) {
-            collectionCell.tap()
+        // Today's list comes first, the pager keeps tomorrow's list alongside it.
+        let cell = self.collectionViews.matching(identifier: "meal-list").firstMatch
+            .children(matching: .cell).element(boundBy: idx)
+        if cell.waitForExistence(timeout: 10) {
+            cell.tap()
             return
         }
 
@@ -126,7 +138,34 @@ extension XCUIApplication {
     }
 
     func favoriteCanteen() {
-        self.navigationBars.buttons.element(boundBy: 2).tap()
+        self.buttons["meal-list.favorite"].tap()
+    }
+
+    /// Row labels start with the canteen name, followed by its address.
+    func canteenRow(_ name: String) -> XCUIElement {
+        self.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
+    }
+
+    func openCanteen(_ name: String) {
+        // The row's default tap point can land on its info button, which opens the website instead.
+        canteenRow(name).coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)).tap()
+    }
+
+    var dayPicker: XCUIElement {
+        self.descendants(matching: .any)["meal-list.day-picker"]
+    }
+
+    @available(iOS 16.4, *)
+    func openDeepLink(_ url: String) {
+        self.open(URL(string: url)!)
+
+        // iOS may ask for confirmation before opening the URL in the app.
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let alert = springboard.alerts.firstMatch
+        if alert.waitForExistence(timeout: 3) {
+            // The confirming button is the last one, the first is "Cancel".
+            alert.buttons.element(boundBy: alert.buttons.count - 1).tap()
+        }
     }
 
     func typeCardnumber(_ cardnumber: String) {

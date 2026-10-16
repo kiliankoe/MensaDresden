@@ -4,15 +4,14 @@
 "tab.newsfeed" = "ニュース";
 "tab.settings" = "設定";
 
-// iPad placeholder detail
-"ipad.bon-appetit" = "🍲 めしあがれ!";
-"ipad.swipe-hint" = "左からスワイプすると学食(メンザ)の一覧が開きます。";
-
 // Canteen List
 "canteens.nav" = "学食(メンザ)";
 "canteens.no-data" = "学食(メンザ)が見つからない 🤔 笑";
+"canteens.placeholder" = "めしあがれ!";
 
 // Meal List
+"meal-list.favorite" = "お気に入り";
+"meal-list.other-days" = "ほかの日";
 "meals.no-meals-today" = "今日のメニューはありません。";
 "meals.no-meals-tomorrow" = "明日のメニューはありません。";
 "meals.no-meals-other" = "その日のメニューはありません。";

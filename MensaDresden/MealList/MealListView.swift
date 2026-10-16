@@ -14,6 +14,10 @@ struct MealListView: View {
     // Day offsets instead of dates, so the selection stays valid past midnight.
     @State private var selectedDay = 0
 
+    private var isFavorite: Bool {
+        settings.favoriteCanteens.contains(canteen.name)
+    }
+
     private var hasChangedOpeningHours: Bool {
         !(canteen.openingHours?.changedHours.isEmpty ?? true)
     }
@@ -30,6 +34,7 @@ struct MealListView: View {
             .pickerStyle(SegmentedPickerStyle())
             .padding(.leading, 20)
             .padding(.trailing, 20)
+            .accessibilityIdentifier("meal-list.day-picker")
 
             TabView(selection: $selectedDay) {
                 MealList(canteen: canteen, date: .today).tag(0)
@@ -37,26 +42,38 @@ struct MealListView: View {
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
         }
-        .navigationBarTitle(canteen.name)
-        .navigationBarItems(trailing:
-            HStack {
-                BarButtonButton(
-                    view: Image(systemName: hasChangedOpeningHours ? "calendar.badge" : "calendar").symbolRenderingMode(hasChangedOpeningHours ? .multicolor : .monochrome),
-                    action: {
-                        self.showingDatePickerView.toggle()
+        .navigationTitle(canteen.name)
+        .toolbar {
+            ToolbarItem {
+                Button {
+                    showingDatePickerView.toggle()
+                } label: {
+                    Label {
+                        Text(L10n.MealList.otherDays)
+                    } icon: {
+                        Image(systemName: hasChangedOpeningHours ? "calendar.badge" : "calendar")
+                            .symbolRenderingMode(hasChangedOpeningHours ? .multicolor : .monochrome)
                     }
-                )
-                .padding(.trailing, 10)
-                BarButtonButton(
-                    view: settings.favoriteCanteens.contains(canteen.name) ? AnyView(Image(systemName: "heart.fill").foregroundColor(.red)) : AnyView(Image(systemName: "heart")),
-                    action: {
-                        self.settings.toggleFavorite(canteen: self.canteen.name)
-                    }
-                )
+                }
+                .accessibilityIdentifier("meal-list.calendar")
             }
-        )
+            ToolbarItem {
+                Button {
+                    settings.toggleFavorite(canteen: canteen.name)
+                } label: {
+                    Label {
+                        Text(L10n.MealList.favorite)
+                    } icon: {
+                        Image(systemName: isFavorite ? "heart.fill" : "heart")
+                    }
+                }
+                // Toolbars ignore foreground styles on their icons.
+                .tint(isFavorite ? .red : nil)
+                .accessibilityIdentifier("meal-list.favorite")
+            }
+        }
         .sheet(isPresented: $showingDatePickerView) {
-            NavigationView {
+            NavigationStack {
                 DatePickerView(canteen: self.canteen)
             }
             // Is this a bug that this is necessary? Shouldn't the environment be global?
@@ -100,7 +117,7 @@ struct MealListView_Previews: PreviewProvider {
 //            Meal(id: 2, name: "Mahlzeit 2", notes: [], prices: Meal.Prices(students: 1.5, employees: 1.5), category: "Kategorie", image: Meal.placeholderImageURL, url: Meal.placeholderImageURL),
 //        ]
 
-        return NavigationView {
+        return NavigationStack {
             MealListView(canteen: Canteen.example)
         }
         .environmentObject(settings)

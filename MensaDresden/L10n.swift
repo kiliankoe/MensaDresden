@@ -68,6 +68,8 @@ internal enum L10n {
     internal static let nav = L10n.tr("Localizable", "canteens.nav")
     /// No canteens found 🤔
     internal static let noData = L10n.tr("Localizable", "canteens.no-data")
+    /// Bon appétit!
+    internal static let placeholder = L10n.tr("Localizable", "canteens.placeholder")
   }
 
   internal enum Emeal {
@@ -136,13 +138,6 @@ internal enum L10n {
     internal static let translate = L10n.tr("Localizable", "info.translate")
   }
 
-  internal enum Ipad {
-    /// 🍲 Bon appétit!
-    internal static let bonAppetit = L10n.tr("Localizable", "ipad.bon-appetit")
-    /// Swipe from the left to open the list of canteens.
-    internal static let swipeHint = L10n.tr("Localizable", "ipad.swipe-hint")
-  }
-
   internal enum Licenses {
     /// 3rd Party Licenses
     internal static let title = L10n.tr("Localizable", "licenses.title")
@@ -162,6 +157,13 @@ internal enum L10n {
     internal static let rateDescription = L10n.tr("Localizable", "meal.rate-description")
     /// Rate meal
     internal static let rateTitle = L10n.tr("Localizable", "meal.rate-title")
+  }
+
+  internal enum MealList {
+    /// Favorite
+    internal static let favorite = L10n.tr("Localizable", "meal-list.favorite")
+    /// Other Days
+    internal static let otherDays = L10n.tr("Localizable", "meal-list.other-days")
   }
 
   internal enum Meals {

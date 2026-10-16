@@ -4,7 +4,6 @@ import WidgetKit
 @main
 struct MensaApp: App {
     private var settings: Settings
-    private var deviceOrientation: DeviceOrientation
     private var locationManager: LocationManager
     private var api: API
     private var feedparser: Feedparser
@@ -44,13 +43,9 @@ struct MensaApp: App {
             UserDefaults.mensaDresdenGroup.set(lastScan, forKey: "emeal.lastscan")
         }
 
-
         if settings.canteenSorting == Settings.CanteenSorting.distance.rawValue {
             LocationManager.shared.start()
         }
-        let windowScene = (UIApplication.shared.connectedScenes.first as? UIWindowScene)
-        let isLandscape = windowScene?.interfaceOrientation.isLandscape
-        self.deviceOrientation = DeviceOrientation(isLandscape: isLandscape ?? false)
 
         self.locationManager = LocationManager.shared
         self.api = API(settings: self.settings)
@@ -73,7 +68,6 @@ struct MensaApp: App {
         WindowGroup {
             AppView()
                 .environmentObject(settings)
-                .environmentObject(deviceOrientation)
                 .environmentObject(locationManager)
                 .environmentObject(api)
                 .environmentObject(feedparser)

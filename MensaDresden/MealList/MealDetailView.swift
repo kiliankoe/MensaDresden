@@ -196,7 +196,7 @@ struct FeedbackButton: View {
 
 struct MealDetailView_Previews: PreviewProvider {
     static var previews: some View {
-        NavigationView {
+        NavigationStack {
             MealDetailContainerView(meal: Meal.examples[0])
                 .environmentObject(Settings())
         }

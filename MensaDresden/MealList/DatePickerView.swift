@@ -40,6 +40,7 @@ struct DatePickerView: View {
                 }
             }
         }
+        .accessibilityIdentifier("date-picker")
         .navigationBarTitle(Text(canteen.name), displayMode: .inline)
         .onAppear {
             Logger.breadcrumb.info("Appear DatePickerView")
@@ -154,7 +155,7 @@ private struct DateRowView: View {
 
 struct DatePickerView_Previews: PreviewProvider {
     static var previews: some View {
-        NavigationView {
+        NavigationStack {
             DatePickerView(canteen: Canteen.example)
         }
     }
