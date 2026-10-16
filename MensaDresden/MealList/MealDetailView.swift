@@ -10,21 +10,7 @@ struct MealDetailContainerView: View {
     @EnvironmentObject var settings: Settings
 
     var passesFilters: Bool {
-        let diet = Settings.DietType(rawValue: settings.userDiet)!
-        switch diet {
-        case .vegan:
-            if !meal.diet.contains(.vegan) {
-                return false
-            }
-        case .vegetarian:
-            if !meal.diet.contains(.vegetarian) && !meal.diet.contains(.vegan) {
-                return false
-            }
-        case .all:
-            break
-        }
-        return !meal.contains(unwantedIngredients: settings.ingredientBlacklist.storage,
-                              unwantedAllergens: settings.allergenBlacklist.storage)
+        settings.mealPreferences.allows(meal)
     }
 
     var body: some View {

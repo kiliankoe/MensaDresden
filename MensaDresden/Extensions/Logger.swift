@@ -10,4 +10,5 @@ extension Logger {
     static let deviceOrientation = Logger(subsystem: subsystem, category: "DeviceOrientation")
     static let settings = Logger(subsystem: subsystem, category: "Settings")
     static let newsfeed = Logger(subsystem: subsystem, category: "Newsfeed")
+    static let widgets = Logger(subsystem: subsystem, category: "Widgets")
 }

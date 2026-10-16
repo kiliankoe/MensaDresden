@@ -12,8 +12,9 @@ let swiftVersion = "5.0"
 
 let appBundleId = "io.kilian.MensaDresden"
 let watchBundleId = "\(appBundleId).watchkitapp"
+let widgetsBundleId = "\(appBundleId).widgets"
 
-let appDeploymentTarget = "16.0"
+let appDeploymentTarget = "17.0"
 let uiTestDeploymentTarget = "15.2"
 let watchDeploymentTarget = "9.0"
 
@@ -51,6 +52,13 @@ let watchSettings = sharedSettings.merging([
     "SWIFT_EMIT_LOC_STRINGS": "YES",
     "TARGETED_DEVICE_FAMILY": "4",
     "WATCHOS_DEPLOYMENT_TARGET": .string(watchDeploymentTarget),
+]) { _, new in new }
+
+let widgetsSettings = sharedSettings.merging([
+    "CURRENT_PROJECT_VERSION": .string(appBuildNumber),
+    "MARKETING_VERSION": .string(appVersion),
+    "PRODUCT_BUNDLE_IDENTIFIER": .string(widgetsBundleId),
+    "TARGETED_DEVICE_FAMILY": "1,2",
 ]) { _, new in new }
 
 let uiTestSettings = sharedSettings.merging([
@@ -101,6 +109,7 @@ let project = Project(
             entitlements: .file(path: "MensaDresden/Mensa Dresden.entitlements"),
             dependencies: [
                 .target(name: "MensaDresdenWatch"),
+                .target(name: "MensaWidgets"),
                 .package(product: "TelemetryClient"),
                 .package(product: "ImageViewerRemote"),
                 .package(product: "KeychainAccess"),
@@ -149,6 +158,7 @@ let project = Project(
                 "MensaDresden/Extensions/Binding.swift",
                 "MensaDresden/Extensions/Color.swift",
                 "MensaDresden/Extensions/Date.swift",
+                "MensaDresden/Extensions/Keychain.swift",
                 "MensaDresden/Extensions/Logger.swift",
                 "MensaDresden/Extensions/Meal.swift",
                 "MensaDresden/Extensions/Transaction.swift",
@@ -161,6 +171,7 @@ let project = Project(
                 "MensaDresden/Shared/Formatter.swift",
                 "MensaDresden/Shared/LoadingListView.swift",
                 "MensaDresden/Shared/LocationManager.swift",
+                "MensaDresden/Shared/MealPreferences.swift",
                 "MensaDresden/Shared/TranslationService.swift",
                 "MensaDresden/Shared/UserDefault.swift",
             ],
@@ -178,6 +189,65 @@ let project = Project(
                 .package(product: "EmealKit"),
             ],
             settings: .settings(base: watchSettings)
+        ),
+        .target(
+            name: "MensaWidgets",
+            destinations: .iOS,
+            product: .appExtension,
+            bundleId: widgetsBundleId,
+            deploymentTargets: .iOS(appDeploymentTarget),
+            infoPlist: .extendingDefault(with: [
+                "CFBundleDisplayName": .string("Mensa Dresden"),
+                "CFBundleShortVersionString": .string("$(MARKETING_VERSION)"),
+                "CFBundleVersion": .string("$(CURRENT_PROJECT_VERSION)"),
+                "NSExtension": .dictionary([
+                    "NSExtensionPointIdentifier": .string("com.apple.widgetkit-extension"),
+                ]),
+            ]),
+            sources: [
+                "MensaWidgets/**/*.swift",
+                "MensaDresden/API/AppDataMode.swift",
+                "MensaDresden/API/FixtureData.swift",
+                "MensaDresden/API/Meal+Extensions.swift",
+                "MensaDresden/Extensions/Color.swift",
+                "MensaDresden/Extensions/Keychain.swift",
+                "MensaDresden/Extensions/Logger.swift",
+                "MensaDresden/Extensions/Meal.swift",
+                "MensaDresden/Extensions/UserDefaults.swift",
+                "MensaDresden/Shared/EmealBalance.swift",
+                "MensaDresden/Shared/Formatter.swift",
+                "MensaDresden/Shared/MealPreferences.swift",
+            ],
+            resources: [
+                "MensaDresden/*.lproj/Localizable.strings",
+            ],
+            entitlements: .file(path: "MensaWidgets/MensaWidgets.entitlements"),
+            dependencies: [
+                .package(product: "EmealKit"),
+                .package(product: "KeychainAccess"),
+            ],
+            settings: .settings(base: widgetsSettings)
+        ),
+        .target(
+            name: "MensaDresdenTests",
+            destinations: .iOS,
+            product: .unitTests,
+            bundleId: "io.kilian.MensaDresden.Tests",
+            deploymentTargets: .iOS(appDeploymentTarget),
+            infoPlist: .default,
+            // Compiles the shared logic directly instead of hosting the app, so tests run without launching it.
+            sources: [
+                "MensaDresdenTests/**/*.swift",
+                "MensaDresden/Extensions/UserDefaults.swift",
+                "MensaDresden/Shared/EmealBalance.swift",
+                "MensaDresden/Shared/MealPreferences.swift",
+                "MensaWidgets/Shared/CanteenSelection.swift",
+                "MensaWidgets/Shared/MealsSchedule.swift",
+            ],
+            dependencies: [
+                .package(product: "EmealKit"),
+            ],
+            settings: .settings(base: sharedSettings)
         ),
         .target(
             name: "UITests",
@@ -220,6 +290,7 @@ let project = Project(
             buildAction: .buildAction(targets: ["MensaDresden"]),
             testAction: .targets(
                 [
+                    .testableTarget(target: "MensaDresdenTests"),
                     .testableTarget(target: "UITests"),
                     .testableTarget(target: "Screenshots"),
                 ],

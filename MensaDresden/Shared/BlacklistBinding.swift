@@ -3,18 +3,20 @@ import SwiftUI
 
 class BlacklistBinding<T> where T: Equatable, T: RawRepresentable {
     let userDefaultsKey: String
+    let defaults: UserDefaults
 
-    init(userDefaultsKey: String) {
+    init(userDefaultsKey: String, defaults: UserDefaults = .mensaDresdenGroup) {
         self.userDefaultsKey = userDefaultsKey
+        self.defaults = defaults
     }
 
     var storage: Array<T> {
         get {
-            let rawArray = UserDefaults.standard.array(forKey: userDefaultsKey) as? [T.RawValue]
+            let rawArray = defaults.array(forKey: userDefaultsKey) as? [T.RawValue]
             return rawArray?.compactMap { T.init(rawValue: $0) } ?? []
         }
         set {
-            UserDefaults.standard.set(newValue.map { $0.rawValue }, forKey: userDefaultsKey)
+            defaults.set(newValue.map { $0.rawValue }, forKey: userDefaultsKey)
         }
     }
 

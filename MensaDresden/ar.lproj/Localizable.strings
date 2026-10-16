@@ -161,3 +161,20 @@
 "opening-hours.title" = "ساعات العمل";
 "opening-hours.modified" = "ساعات معدّلة";
 "opening-hours.house" = "المبنى";
+
+// Widgets
+"widget.meals.name" = "قائمة الطعام";
+"widget.meals.description" = "وجبات المطاعم المفضلة أو المختارة، مصفاة حسب نظامك الغذائي ومكوناتك.";
+"widget.meals.intent.title" = "اختر المطاعم";
+"widget.meals.intent.description" = "اتركه فارغًا لعرض مطاعمك المفضلة.";
+"widget.meals.intent.canteens" = "المطاعم";
+"widget.meals.canteen-entity" = "مطعم";
+"widget.meals.no-canteens" = "أضف مطعمًا إلى المفضلة في التطبيق أو عدّل هذه الأداة لاختيار المطاعم.";
+"widget.meals.no-meals" = "لا توجد وجبات في الأيام القادمة";
+"widget.meals.no-matching-meals" = "لا توجد وجبات تطابق تفضيلاتك";
+"widget.meals.failed" = "تعذر تحميل الوجبات";
+"widget.meals.sold-out" = "نفدت جميع الوجبات المطابقة";
+"widget.emeal.name" = "رصيد Emeal";
+"widget.emeal.description" = "رصيد Emeal الخاص بك. مع Autoload تُحتسب المعاملات منذ آخر مسح.";
+"widget.emeal.no-scan" = "امسح بطاقتك في التطبيق";
+"widget.emeal.estimated" = "تقديري";

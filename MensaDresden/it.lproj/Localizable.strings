@@ -161,3 +161,20 @@
 "opening-hours.title" = "Orari di apertura";
 "opening-hours.modified" = "Orari modificati";
 "opening-hours.house" = "Edificio";
+
+// Widgets
+"widget.meals.name" = "Menù";
+"widget.meals.description" = "I piatti delle tue mense preferite o selezionate, filtrati secondo la tua dieta e i tuoi ingredienti.";
+"widget.meals.intent.title" = "Scegli le mense";
+"widget.meals.intent.description" = "Lascia vuoto per mostrare le tue mense preferite.";
+"widget.meals.intent.canteens" = "Mense";
+"widget.meals.canteen-entity" = "Mensa";
+"widget.meals.no-canteens" = "Aggiungi una mensa ai preferiti nell'app o modifica questo widget per scegliere le mense.";
+"widget.meals.no-meals" = "Nessun piatto nei prossimi giorni";
+"widget.meals.no-matching-meals" = "Nessun piatto corrisponde alle tue preferenze";
+"widget.meals.failed" = "Impossibile caricare i piatti";
+"widget.meals.sold-out" = "Tutti i piatti corrispondenti sono esauriti";
+"widget.emeal.name" = "Saldo Emeal";
+"widget.emeal.description" = "Il tuo saldo Emeal. Con Autoload sono incluse le transazioni dall'ultima scansione.";
+"widget.emeal.no-scan" = "Scansiona la tua carta nell'app";
+"widget.emeal.estimated" = "Stimato";

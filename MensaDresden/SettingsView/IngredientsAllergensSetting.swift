@@ -12,7 +12,7 @@ struct IngredientsAllergensSetting: View {
 
             Section(header: Text("settings.user-diet")) {
                 Picker("settings.user-diet", selection: settings.userDietBinding) {
-                    ForEach(Settings.DietType.allCases) { dietType in
+                    ForEach(DietType.allCases) { dietType in
                         Text(LocalizedStringKey(dietType.rawValue))
                     }
                 }

@@ -66,28 +66,13 @@ struct EmealView: View {
         #endif
     }
 
-    // If there are autoload transactions newer than the last scan, we'll
-    // use those to calculate an estimated current balance.
     var emealBalance: Double {
-        guard let lastScanDate = emeal.lastScanDate,
-              case .success(let transactions) = api.transactions(),
-              let lastTransactionDate = transactions.last?.date,
-              // If the last scan is older than the oldest transaction, the estimation won't be correct anyways,
-              // so let's just not do it.
-              lastScanDate > lastTransactionDate
-        else {
-            return emeal.currentBalance
-        }
-
-        Logger.breadcrumb.info("Transactions newer than last Emeal scan available, estimating Emeal balance")
-
-        let newerTransactionsSum = transactions
-            .filter { $0.date > lastScanDate }
-            .reduce(0) { $0 + $1.amount }
-
-        // Emeal balances can't be negative, so we're not going below that. This should only occur if the last scan is
-        // over 90 days old (the max for old transactions) and an actual balance can't be calculated.
-        return max(emeal.currentBalance + newerTransactionsSum, 0)
+        guard case .success(let transactions) = api.transactions() else { return emeal.currentBalance }
+        return EmealBalance.estimate(
+            scannedBalance: emeal.currentBalance,
+            scanDate: emeal.lastScanDate,
+            transactions: transactions
+        )
     }
 
     var emealCardViewWithScanButton: some View {

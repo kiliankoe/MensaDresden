@@ -161,3 +161,20 @@
 "opening-hours.title" = "Opening Hours";
 "opening-hours.modified" = "Modified Hours";
 "opening-hours.house" = "House";
+
+// Widgets
+"widget.meals.name" = "Menu";
+"widget.meals.description" = "Meals at your favorite or selected canteens, filtered by your diet and ingredients.";
+"widget.meals.intent.title" = "Select Canteens";
+"widget.meals.intent.description" = "Leave empty to show your favorite canteens.";
+"widget.meals.intent.canteens" = "Canteens";
+"widget.meals.canteen-entity" = "Canteen";
+"widget.meals.no-canteens" = "Favorite a canteen in the app or edit this widget to select canteens.";
+"widget.meals.no-meals" = "No meals in the next days";
+"widget.meals.no-matching-meals" = "No meals match your preferences";
+"widget.meals.failed" = "Couldn't load meals";
+"widget.meals.sold-out" = "All matching meals are sold out";
+"widget.emeal.name" = "Emeal Balance";
+"widget.emeal.description" = "Your Emeal balance. With Autoload, transactions since your last scan are included.";
+"widget.emeal.no-scan" = "Scan your card in the app";
+"widget.emeal.estimated" = "Estimated";

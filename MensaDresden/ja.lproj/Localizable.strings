@@ -161,3 +161,20 @@
 "opening-hours.title" = "営業時間";
 "opening-hours.modified" = "変更された営業時間";
 "opening-hours.house" = "店";
+
+// Widgets
+"widget.meals.name" = "メニュー";
+"widget.meals.description" = "お気に入りまたは選択した学食のメニュー。食事制限と食材で絞り込みます。";
+"widget.meals.intent.title" = "学食を選択";
+"widget.meals.intent.description" = "空欄にするとお気に入りの学食を表示します。";
+"widget.meals.intent.canteens" = "学食";
+"widget.meals.canteen-entity" = "学食";
+"widget.meals.no-canteens" = "アプリで学食をお気に入りに追加するか、このウィジェットを編集して学食を選択してください。";
+"widget.meals.no-meals" = "今後数日間メニューはありません";
+"widget.meals.no-matching-meals" = "条件に合うメニューはありません";
+"widget.meals.failed" = "メニューを読み込めませんでした";
+"widget.meals.sold-out" = "条件に合うメニューはすべて売り切れです";
+"widget.emeal.name" = "Emeal残高";
+"widget.emeal.description" = "Emealの残高。Autoloadを使うと、前回のスキャン以降の取引が反映されます。";
+"widget.emeal.no-scan" = "アプリでカードをスキャンしてください";
+"widget.emeal.estimated" = "推定";

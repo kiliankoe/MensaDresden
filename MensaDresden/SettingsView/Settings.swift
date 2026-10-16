@@ -6,31 +6,12 @@ import EmealKit
 import os.log
 import KeychainAccess
 
-extension Keychain {
-    var autoloadCardnumber: String? {
-        get {
-            self["autoloadCardnumber"]
-        }
-        set {
-            self["autoloadCardnumber"] = newValue
-        }
-    }
-
-    var autoloadPassword: String? {
-        get {
-            self["autoloadPassword"]
-        }
-        set {
-            self["autoloadPassword"] = newValue
-        }
-    }
-}
-
 class Settings: ObservableObject {
-    let keychain = Keychain(service: "io.kilian.mensadresden")
+    let keychain = Keychain.autoload
 
     init() {
         Self.migrateSettingsToAppGroup()
+        Self.migrateBlocklistsToAppGroup()
 
         $autoloadCardnumber
             .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
@@ -51,6 +32,7 @@ class Settings: ObservableObject {
             .store(in: &cancelSet)
 
         migrateAutoloadCredentials()
+        migrateAutoloadCredentialsToAppGroup()
 
         // Initialize UI with values from keychain
         if let cardnumber = keychain.autoloadCardnumber {
@@ -70,21 +52,22 @@ class Settings: ObservableObject {
         defer { UserDefaults.standard.setValue(true, forKey: migratedKey) }
         guard !UserDefaults.standard.bool(forKey: migratedKey) else { return }
 
-        let defaults = [
+        UserDefaults.standard.moveValues(forKeys: [
             "favoriteCanteens",
             "priceType",
             "canteenSorting",
             "userDiet",
-            "ingredientBlacklist",
-            "allergenBlacklist"
-        ]
+        ], to: .mensaDresdenGroup)
+    }
 
-        for key in defaults {
-            if let value = UserDefaults.standard.object(forKey: key) {
-                UserDefaults.mensaDresdenGroup.set(value, forKey: key)
-                Logger.settings.info("Migrated \(key) to app group defaults")
-            }
-        }
+    // Older versions kept writing the blocklists to the standard defaults after the migration above, so the
+    // standard defaults hold their current values.
+    private static func migrateBlocklistsToAppGroup() {
+        let migratedKey = "blocklistsMigratedToAppGroup"
+        defer { UserDefaults.standard.setValue(true, forKey: migratedKey) }
+        guard !UserDefaults.standard.bool(forKey: migratedKey) else { return }
+
+        UserDefaults.standard.moveValues(forKeys: ["ingredientBlacklist", "allergenBlacklist"], to: .mensaDresdenGroup)
     }
 
     // Potentially migrate old credentials from old keychain wrapper
@@ -98,6 +81,33 @@ class Settings: ObservableObject {
         }
         if let password = legacyAutoloadPassword {
             self.keychain.autoloadPassword = password
+        }
+    }
+
+    // Credentials used to be stored in the app's default keychain access group, which the widgets can't read.
+    private func migrateAutoloadCredentialsToAppGroup() {
+        let migratedKey = "autoloadCredentialsMigratedToAppGroup"
+        guard !UserDefaults.standard.bool(forKey: migratedKey) else { return }
+
+        // Without an access group, KeychainAccess searches all of the app's access groups.
+        let anyGroupKeychain = Keychain(service: "io.kilian.mensadresden")
+        do {
+            for key in ["autoloadCardnumber", "autoloadPassword"] {
+                // Throws instead of returning nil while the keychain is locked, so the migration is retried later.
+                let item = try anyGroupKeychain.get(key) { attributes in
+                    attributes.flatMap { attributes in attributes.data.map { (data: $0, accessGroup: attributes.accessGroup) } }
+                }
+                guard let item, item.accessGroup != keychain.accessGroup else { continue }
+                // Copy before deleting so an interruption can't lose the credentials.
+                try keychain.set(item.data, key: key)
+                if let accessGroup = item.accessGroup {
+                    try Keychain(service: "io.kilian.mensadresden", accessGroup: accessGroup).remove(key)
+                }
+            }
+            UserDefaults.standard.setValue(true, forKey: migratedKey)
+            Logger.settings.info("Migrated autoload credentials to app group keychain")
+        } catch {
+            Logger.settings.error("Failed migrating autoload credentials: \(String(describing: error))")
         }
     }
 
@@ -169,16 +179,6 @@ class Settings: ObservableObject {
 
     // MARK: Ingredients & Allergens
 
-    enum DietType: String, CaseIterable, Identifiable {
-        case all
-        case vegetarian
-        case vegan
-
-        var id: String {
-            self.rawValue
-        }
-    }
-
     @UserDefault("userDiet", defaultValue: DietType.all.rawValue)
     var userDiet: DietType.RawValue
     var userDietBinding: Binding<String> {
@@ -204,6 +204,10 @@ class Settings: ObservableObject {
         didSet {
             self.objectWillChange.send()
         }
+    }
+
+    var mealPreferences: MealPreferences {
+        MealPreferences(defaults: .mensaDresdenGroup)
     }
 
     // MARK: Translation

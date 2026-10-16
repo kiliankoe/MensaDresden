@@ -2,35 +2,67 @@ import SwiftUI
 import os.log
 
 struct AppView: View {
+    enum Tab {
+        case menu
+        case emeal
+        case newsfeed
+        case settings
+    }
+
+    @State private var selectedTab = Tab.menu
+    @State private var canteenPath: [Int] = []
+
     var body: some View {
-        TabView {
-            CanteenListView()
+        TabView(selection: $selectedTab) {
+            CanteenListView(path: $canteenPath)
                 .tabItem {
                     Label("tab.menu", systemImage: "takeoutbag.and.cup.and.straw")
                         .accessibilityIdentifier("tab.menu")
                 }
+                .tag(Tab.menu)
 
             EmealView()
                 .tabItem {
                     Label("tab.emeal", systemImage: "creditcard")
                         .accessibilityIdentifier("tab.emeal")
                 }
+                .tag(Tab.emeal)
 
             NewsfeedView()
                 .tabItem {
                     Label("tab.newsfeed", systemImage: "bell")
                         .accessibilityIdentifier("tab.newsfeed")
                 }
+                .tag(Tab.newsfeed)
 
             SettingsView()
                 .tabItem {
                     Label("tab.settings", systemImage: "gear")
                         .accessibilityIdentifier("tab.settings")
                 }
+                .tag(Tab.settings)
         }
         .accentColor(.green)
+        .onOpenURL(perform: open)
         .onAppear {
             Logger.breadcrumb.info("Appear AppView")
+        }
+    }
+
+    /// Handles the links of the widgets, see `WidgetLink`.
+    private func open(_ url: URL) {
+        Logger.breadcrumb.info("Open URL \(url)")
+        guard url.scheme == "mensadresden" else { return }
+        switch url.host() {
+        case "emeal":
+            selectedTab = .emeal
+        case "canteen":
+            selectedTab = .menu
+            if let id = Int(url.lastPathComponent) {
+                canteenPath = [id]
+            }
+        default:
+            break
         }
     }
 }

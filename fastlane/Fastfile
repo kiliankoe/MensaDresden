@@ -53,7 +53,7 @@ platform :ios do
     # Let xcodebuild create/download the App Store provisioning profiles itself,
     # authenticated with the ASC API key. Without -allowProvisioningUpdates it
     # falls back to the wildcard dev profile, which can't carry the App Group the
-    # app + watch extension require. The -authenticationKey* flags keep this
+    # app, watch app and widget extension require. The -authenticationKey* flags keep this
     # API-key driven so no Apple ID account needs to be signed into Xcode.
     require "shellwords"
     provisioning_args = [

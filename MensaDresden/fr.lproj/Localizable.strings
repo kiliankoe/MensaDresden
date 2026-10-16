@@ -161,3 +161,20 @@
 "opening-hours.title" = "Horaires d'ouverture";
 "opening-hours.modified" = "Horaires modifiés";
 "opening-hours.house" = "Bâtiment";
+
+// Widgets
+"widget.meals.name" = "Menu";
+"widget.meals.description" = "Les plats de vos restaurants favoris ou sélectionnés, filtrés selon votre régime et vos ingrédients.";
+"widget.meals.intent.title" = "Choisir les restaurants";
+"widget.meals.intent.description" = "Laissez vide pour afficher vos restaurants favoris.";
+"widget.meals.intent.canteens" = "Restaurants";
+"widget.meals.canteen-entity" = "Restaurant universitaire";
+"widget.meals.no-canteens" = "Ajoutez un restaurant à vos favoris dans l'app ou modifiez ce widget pour choisir des restaurants.";
+"widget.meals.no-meals" = "Aucun plat dans les prochains jours";
+"widget.meals.no-matching-meals" = "Aucun plat ne correspond à vos préférences";
+"widget.meals.failed" = "Impossible de charger les plats";
+"widget.meals.sold-out" = "Tous les plats correspondants sont épuisés";
+"widget.emeal.name" = "Solde Emeal";
+"widget.emeal.description" = "Votre solde Emeal. Avec Autoload, les transactions depuis votre dernier scan sont prises en compte.";
+"widget.emeal.no-scan" = "Scannez votre carte dans l'app";
+"widget.emeal.estimated" = "Estimé";

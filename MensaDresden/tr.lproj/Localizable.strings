@@ -161,3 +161,20 @@
 "opening-hours.title" = "Açılış saatleri";
 "opening-hours.modified" = "Değiştirilmiş saatler";
 "opening-hours.house" = "Bina";
+
+// Widgets
+"widget.meals.name" = "Menü";
+"widget.meals.description" = "Favori veya seçili yemekhanelerdeki yemekler, beslenme tercihine ve içeriklere göre filtrelenir.";
+"widget.meals.intent.title" = "Yemekhaneleri seç";
+"widget.meals.intent.description" = "Favori yemekhanelerini göstermek için boş bırak.";
+"widget.meals.intent.canteens" = "Yemekhaneler";
+"widget.meals.canteen-entity" = "Yemekhane";
+"widget.meals.no-canteens" = "Uygulamada bir yemekhaneyi favorilere ekle veya yemekhane seçmek için bu widget'ı düzenle.";
+"widget.meals.no-meals" = "Önümüzdeki günlerde yemek yok";
+"widget.meals.no-matching-meals" = "Tercihlerine uyan yemek yok";
+"widget.meals.failed" = "Yemekler yüklenemedi";
+"widget.meals.sold-out" = "Uygun yemeklerin hepsi tükendi";
+"widget.emeal.name" = "Emeal Bakiyesi";
+"widget.emeal.description" = "Emeal bakiyen. Autoload ile son taramandan bu yana yapılan işlemler dahil edilir.";
+"widget.emeal.no-scan" = "Kartını uygulamada tara";
+"widget.emeal.estimated" = "Tahmini";

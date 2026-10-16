@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 @main
 struct MensaApp: App {
@@ -7,6 +8,8 @@ struct MensaApp: App {
     private var locationManager: LocationManager
     private var api: API
     private var feedparser: Feedparser
+
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         self.settings = Settings()
@@ -61,8 +64,8 @@ struct MensaApp: App {
             "settingsCanteenSortingMode": self.settings.canteenSorting,
             "settingsUserDiet": self.settings.userDiet,
             "settingsPriceType": self.settings.priceType,
-            "settingsHasChangedIngredientList": String(UserDefaults.standard.object(forKey: "ingredientBlacklist") != nil),
-            "settingsHasChangedAllergenList": String(UserDefaults.standard.object(forKey: "allergenBlacklist") != nil)
+            "settingsHasChangedIngredientList": String(UserDefaults.mensaDresdenGroup.object(forKey: "ingredientBlacklist") != nil),
+            "settingsHasChangedAllergenList": String(UserDefaults.mensaDresdenGroup.object(forKey: "allergenBlacklist") != nil)
         ])
     }
 
@@ -74,6 +77,12 @@ struct MensaApp: App {
                 .environmentObject(locationManager)
                 .environmentObject(api)
                 .environmentObject(feedparser)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Settings, favorites and scans all change while the app is open, so one reload covers them.
+            if phase == .background {
+                WidgetCenter.shared.reloadAllTimelines()
+            }
         }
     }
 }

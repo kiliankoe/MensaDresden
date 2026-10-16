@@ -138,15 +138,7 @@ class API: ObservableObject {
 
     private func mealComparator() -> (Meal, Meal) -> Bool {
         let fixtureMode = usesFixtureData
-        let userDiet = UserDefaults.standard
-            .string(forKey: "userDiet")
-            .flatMap(Settings.DietType.init(rawValue:)) ?? .all
-        let unwantedIngredients = (UserDefaults.standard
-            .array(forKey: "ingredientBlacklist") as? [String])?
-            .compactMap { Ingredient(rawValue: $0) } ?? []
-        let unwantedAllergens = (UserDefaults.standard
-            .array(forKey: "allergenBlacklist") as? [String])?
-            .compactMap { Allergen(rawValue: $0) } ?? []
+        let preferences = MealPreferences(defaults: .mensaDresdenGroup)
 
         return { lhs, rhs in
             let lhsIsSoldOut = lhs.isSoldOut ?? false
@@ -155,16 +147,8 @@ class API: ObservableObject {
                 return !lhsIsSoldOut
             }
 
-            let lhsIsBad = lhs.isIncompatible(
-                withDiet: userDiet,
-                ingredients: unwantedIngredients,
-                allergens: unwantedAllergens
-            )
-            let rhsIsBad = rhs.isIncompatible(
-                withDiet: userDiet,
-                ingredients: unwantedIngredients,
-                allergens: unwantedAllergens
-            )
+            let lhsIsBad = !preferences.allows(lhs)
+            let rhsIsBad = !preferences.allows(rhs)
 
             switch (lhsIsBad, rhsIsBad) {
             case (true, true), (false, false):

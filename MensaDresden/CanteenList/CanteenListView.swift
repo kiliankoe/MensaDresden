@@ -8,6 +8,9 @@ struct CanteenListView: View {
     @EnvironmentObject var settings: Settings
     @EnvironmentObject var locationManager: LocationManager
 
+    /// IDs of the canteens on the navigation stack, so widgets can open a canteen.
+    @Binding var path: [Int]
+
     @State private var searchQuery = ""
 
     var filteredCanteens: LoadingResult<[Canteen]> {
@@ -63,14 +66,14 @@ struct CanteenListView: View {
     }
 
     var body: some View {
-        NavigationView {
+        NavigationStack(path: $path) {
             LoadingListView(result: filteredCanteens,
                             noDataMessage: "canteens.no-data",
                             retryAction: { Task { await self.api.loadCanteens() } },
                             showRetryOnNoData: true,
                             listView: { canteens in
                                 List(self.sort(canteens: canteens)) { canteen in
-                                    NavigationLink(destination: MealListView(canteen: canteen)) {
+                                    NavigationLink(value: canteen.id) {
                                         CanteenCell(canteen: canteen)
                                     }
                                 }
@@ -78,6 +81,21 @@ struct CanteenListView: View {
                             }
             )
             .navigationBarTitle("canteens.nav")
+            .navigationDestination(for: Int.self) { id in
+                switch api.canteens {
+                case .loading:
+                    ProgressView()
+                case .success(let canteens):
+                    if let canteen = canteens.first(where: { $0.id == id }) {
+                        MealListView(canteen: canteen)
+                    } else {
+                        Text("canteens.no-data")
+                    }
+                case .failure:
+                    // Going back shows the error with a retry button.
+                    Text("canteens.no-data")
+                }
+            }
             .toolbar {
                 ToolbarItem {
                     Menu(
@@ -108,7 +126,6 @@ struct CanteenListView: View {
             }
             .searchable(text: $searchQuery)
         }
-        .navigationViewStyle(StackNavigationViewStyle())
         .onAppear {
             Logger.breadcrumb.info("Appear CanteenListView")
         }
@@ -119,7 +136,7 @@ struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         let settings = Settings()
 
-        return CanteenListView()
+        return CanteenListView(path: .constant([]))
             .environmentObject(settings)
             .environmentObject(API())
     }

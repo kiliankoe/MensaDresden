@@ -161,3 +161,20 @@
 "opening-hours.title" = "营业时间";
 "opening-hours.modified" = "修改营业时间";
 "opening-hours.house" = "楼栋";
+
+// Widgets
+"widget.meals.name" = "菜单";
+"widget.meals.description" = "显示收藏或所选食堂的菜品，并按你的饮食和配料偏好筛选。";
+"widget.meals.intent.title" = "选择食堂";
+"widget.meals.intent.description" = "留空则显示你收藏的食堂。";
+"widget.meals.intent.canteens" = "食堂";
+"widget.meals.canteen-entity" = "食堂";
+"widget.meals.no-canteens" = "在应用中收藏食堂，或编辑此小组件来选择食堂。";
+"widget.meals.no-meals" = "未来几天没有菜品";
+"widget.meals.no-matching-meals" = "没有符合你偏好的菜品";
+"widget.meals.failed" = "无法加载菜品";
+"widget.meals.sold-out" = "符合条件的菜品已全部售罄";
+"widget.emeal.name" = "Emeal 余额";
+"widget.emeal.description" = "你的 Emeal 余额。使用 Autoload 时会计入上次扫描后的交易。";
+"widget.emeal.no-scan" = "请在应用中扫描你的卡";
+"widget.emeal.estimated" = "估算";

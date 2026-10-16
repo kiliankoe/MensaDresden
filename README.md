@@ -40,6 +40,19 @@ MENSA_DATA_MODE=fixtures
 
 This is what the screenshot UI tests use, so screenshots are independent of live API timing (weekends, holidays, current serving windows).
 
+### Widgets
+
+The `MensaWidgets` extension reads the user's settings, favorites, last Emeal scan and Autoload credentials through the `group.io.kilian.MensaDresden` app group, which is shared by its user defaults suite and keychain access group. Anything a widget needs therefore has to be stored there. Widgets follow the fixture data mode setting in the app, but not the `MENSA_DATA_MODE` launch override.
+
+### Unit tests
+
+`MensaDresdenTests` covers the logic shared between the app and the widgets. It compiles those source files directly instead of hosting the app:
+
+```bash
+xcodebuild test -workspace MensaDresden.xcworkspace -scheme MensaDresden \
+  -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:MensaDresdenTests
+```
+
 ### Typical workflow
 
 1. Make project changes in `Project.swift` (targets, dependencies, settings, schemes).

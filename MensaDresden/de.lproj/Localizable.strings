@@ -161,3 +161,20 @@
 "opening-hours.title" = "Öffnungszeiten";
 "opening-hours.modified" = "Geänderte Öffnungszeiten";
 "opening-hours.house" = "Haus";
+
+// Widgets
+"widget.meals.name" = "Speiseplan";
+"widget.meals.description" = "Gerichte deiner Lieblingsmensen oder ausgewählter Mensen, gefiltert nach deiner Ernährung und deinen Zutaten.";
+"widget.meals.intent.title" = "Mensen auswählen";
+"widget.meals.intent.description" = "Leer lassen, um deine Lieblingsmensen anzuzeigen.";
+"widget.meals.intent.canteens" = "Mensen";
+"widget.meals.canteen-entity" = "Mensa";
+"widget.meals.no-canteens" = "Markiere eine Mensa in der App als Favorit oder bearbeite dieses Widget, um Mensen auszuwählen.";
+"widget.meals.no-meals" = "Keine Gerichte in den nächsten Tagen";
+"widget.meals.no-matching-meals" = "Keine Gerichte passen zu deinen Einstellungen";
+"widget.meals.failed" = "Gerichte konnten nicht geladen werden";
+"widget.meals.sold-out" = "Alle passenden Gerichte sind ausverkauft";
+"widget.emeal.name" = "Emeal-Guthaben";
+"widget.emeal.description" = "Dein Emeal-Guthaben. Mit Autoload werden Transaktionen seit deinem letzten Scan berücksichtigt.";
+"widget.emeal.no-scan" = "Scanne deine Karte in der App";
+"widget.emeal.estimated" = "Geschätzt";

@@ -62,8 +62,8 @@ struct MensaDresdenApp: App {
             "settingsCanteenSortingMode": self.settings.canteenSorting,
             "settingsUserDiet": self.settings.userDiet,
             "settingsPriceType": self.settings.priceType,
-            "settingsHasChangedIngredientList": String(UserDefaults.standard.object(forKey: "ingredientBlacklist") != nil),
-            "settingsHasChangedAllergenList": String(UserDefaults.standard.object(forKey: "allergenBlacklist") != nil)
+            "settingsHasChangedIngredientList": String(UserDefaults.mensaDresdenGroup.object(forKey: "ingredientBlacklist") != nil),
+            "settingsHasChangedAllergenList": String(UserDefaults.mensaDresdenGroup.object(forKey: "allergenBlacklist") != nil)
         ])
     }
     

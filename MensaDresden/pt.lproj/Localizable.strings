@@ -161,3 +161,20 @@
 "opening-hours.title" = "Horário de funcionamento";
 "opening-hours.modified" = "Horário modificado";
 "opening-hours.house" = "Edifício";
+
+// Widgets
+"widget.meals.name" = "Cardápio";
+"widget.meals.description" = "Refeições dos seus refeitórios favoritos ou selecionados, filtradas pela sua dieta e ingredientes.";
+"widget.meals.intent.title" = "Escolher refeitórios";
+"widget.meals.intent.description" = "Deixe em branco para mostrar seus refeitórios favoritos.";
+"widget.meals.intent.canteens" = "Refeitórios";
+"widget.meals.canteen-entity" = "Refeitório";
+"widget.meals.no-canteens" = "Marque um refeitório como favorito no app ou edite este widget para escolher refeitórios.";
+"widget.meals.no-meals" = "Nenhuma refeição nos próximos dias";
+"widget.meals.no-matching-meals" = "Nenhuma refeição corresponde às suas preferências";
+"widget.meals.failed" = "Não foi possível carregar as refeições";
+"widget.meals.sold-out" = "Todas as refeições correspondentes esgotaram";
+"widget.emeal.name" = "Saldo Emeal";
+"widget.emeal.description" = "Seu saldo Emeal. Com Autoload, as transações desde a última leitura são incluídas.";
+"widget.emeal.no-scan" = "Leia seu cartão no app";
+"widget.emeal.estimated" = "Estimado";

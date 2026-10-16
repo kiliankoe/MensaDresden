@@ -161,3 +161,20 @@
 "opening-hours.title" = "Часы работы";
 "opening-hours.modified" = "Измененные часы";
 "opening-hours.house" = "Дом";
+
+// Widgets
+"widget.meals.name" = "Меню";
+"widget.meals.description" = "Блюда из избранных или выбранных столовых с учётом вашей диеты и ингредиентов.";
+"widget.meals.intent.title" = "Выбрать столовые";
+"widget.meals.intent.description" = "Оставьте пустым, чтобы показать избранные столовые.";
+"widget.meals.intent.canteens" = "Столовые";
+"widget.meals.canteen-entity" = "Столовая";
+"widget.meals.no-canteens" = "Добавьте столовую в избранное в приложении или измените этот виджет, чтобы выбрать столовые.";
+"widget.meals.no-meals" = "Нет блюд в ближайшие дни";
+"widget.meals.no-matching-meals" = "Нет блюд, подходящих под ваши настройки";
+"widget.meals.failed" = "Не удалось загрузить блюда";
+"widget.meals.sold-out" = "Все подходящие блюда распроданы";
+"widget.emeal.name" = "Баланс Emeal";
+"widget.emeal.description" = "Ваш баланс Emeal. С Autoload учитываются транзакции после последнего сканирования.";
+"widget.emeal.no-scan" = "Отсканируйте карту в приложении";
+"widget.emeal.estimated" = "Примерно";

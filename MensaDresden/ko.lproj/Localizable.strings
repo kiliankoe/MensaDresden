@@ -161,3 +161,20 @@
 "opening-hours.title" = "운영 시간";
 "opening-hours.modified" = "변경된 운영 시간";
 "opening-hours.house" = "건물";
+
+// Widgets
+"widget.meals.name" = "메뉴";
+"widget.meals.description" = "즐겨찾기 또는 선택한 학생식당의 메뉴를 식단과 재료에 맞게 보여줍니다.";
+"widget.meals.intent.title" = "학생식당 선택";
+"widget.meals.intent.description" = "비워 두면 즐겨찾기한 학생식당을 표시합니다.";
+"widget.meals.intent.canteens" = "학생식당";
+"widget.meals.canteen-entity" = "학생식당";
+"widget.meals.no-canteens" = "앱에서 학생식당을 즐겨찾기하거나 이 위젯을 편집해 학생식당을 선택하세요.";
+"widget.meals.no-meals" = "앞으로 며칠간 메뉴가 없습니다";
+"widget.meals.no-matching-meals" = "조건에 맞는 메뉴가 없습니다";
+"widget.meals.failed" = "메뉴를 불러오지 못했습니다";
+"widget.meals.sold-out" = "조건에 맞는 메뉴가 모두 품절되었습니다";
+"widget.emeal.name" = "Emeal 잔액";
+"widget.emeal.description" = "Emeal 잔액입니다. Autoload를 사용하면 마지막 스캔 이후의 거래가 반영됩니다.";
+"widget.emeal.no-scan" = "앱에서 카드를 스캔하세요";
+"widget.emeal.estimated" = "예상";
