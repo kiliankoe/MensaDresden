@@ -11,7 +11,7 @@ struct CustomDateMealListView: View {
     }
 
     var body: some View {
-        MealList(canteen: canteen, selectedDate: .constant(selectedDate))
+        MealList(canteen: canteen, date: selectedDate)
             .navigationBarTitle(Text(navigationTitle), displayMode: .inline)
             .onAppear {
                 Logger.breadcrumb.info("Appear CustomDateMealListView")

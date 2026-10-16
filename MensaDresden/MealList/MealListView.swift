@@ -11,7 +11,8 @@ struct MealListView: View {
     @State var showingDatePickerView = false
     @State var showingTranslationPrompt = false
 
-    @State var selectedDate: Date = .today
+    // Day offsets instead of dates, so the selection stays valid past midnight.
+    @State private var selectedDay = 0
 
     private var hasChangedOpeningHours: Bool {
         !(canteen.openingHours?.changedHours.isEmpty ?? true)
@@ -21,25 +22,20 @@ struct MealListView: View {
         VStack {
             Picker(
                 "",
-                selection: $selectedDate
+                selection: $selectedDay.animation()
             ) {
-                Text(Formatter.stringForRelativeDate(offsetFromTodayBy: 0, context: .beginningOfSentence)).tag(Date.today)
-                Text(Formatter.stringForRelativeDate(offsetFromTodayBy: 1, context: .beginningOfSentence)).tag(Date.tomorrow)
+                Text(Formatter.stringForRelativeDate(offsetFromTodayBy: 0, context: .beginningOfSentence)).tag(0)
+                Text(Formatter.stringForRelativeDate(offsetFromTodayBy: 1, context: .beginningOfSentence)).tag(1)
             }
             .pickerStyle(SegmentedPickerStyle())
             .padding(.leading, 20)
             .padding(.trailing, 20)
 
-            MealList(canteen: canteen, selectedDate: $selectedDate)
-                .horizontalSwipeGesture {
-                    if selectedDate == .today {
-                        selectedDate = .tomorrow
-                    }
-                } onSwipeRight: {
-                    if selectedDate == .tomorrow {
-                        selectedDate = .today
-                    }
-                }
+            TabView(selection: $selectedDay) {
+                MealList(canteen: canteen, date: .today).tag(0)
+                MealList(canteen: canteen, date: .tomorrow).tag(1)
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
         }
         .navigationBarTitle(canteen.name)
         .navigationBarItems(trailing:
@@ -70,10 +66,6 @@ struct MealListView: View {
         }
         .onAppear {
             Logger.breadcrumb.info("Appear MealListView for \(canteen.name)")
-            if self.selectedDate < Date.today {
-                self.selectedDate = .today
-            }
-
             // Prompt user about translations on first meal list view
             if #available(iOS 18.0, *),
                TranslationService.shared.shouldTranslate,

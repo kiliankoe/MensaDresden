@@ -6,10 +6,10 @@ struct MealList: View {
     @EnvironmentObject var api: API
 
     var canteen: Canteen
-    @Binding var selectedDate: Date
+    var date: Date
 
     var noDataMessage: LocalizedStringKey {
-        switch selectedDate {
+        switch date {
         case .today:
             return "meals.no-meals-today"
         case .tomorrow:
@@ -20,20 +20,20 @@ struct MealList: View {
     }
 
     var noDataSubtitle: String? {
-        if let holiday = selectedDate.getHoliday(in: .germany(state: .saxony)) {
+        if let holiday = date.getHoliday(in: .germany(state: .saxony)) {
             return String(format: NSLocalizedString("meals.holiday", comment: ""), holiday.name)
         }
-        guard selectedDate.isWeekend else { return nil }
-        guard selectedDate == .today || selectedDate == .tomorrow else { return nil }
+        guard date.isWeekend else { return nil }
+        guard date == .today || date == .tomorrow else { return nil }
         return NSLocalizedString("meals.weekend", comment: "")
     }
 
     var body: some View {
-        LoadingListView(result: api.meals(for: canteen.id, on: selectedDate),
+        LoadingListView(result: api.meals(for: canteen.id, on: date),
                         noDataMessage: noDataMessage,
                         noDataSubtitle: noDataSubtitle,
                         retryAction: {
-                            Task { await self.api.loadMeals(for: self.canteen.id, on: self.selectedDate) }
+                            Task { await self.api.loadMeals(for: self.canteen.id, on: self.date) }
                         },
                         listView: { meals in
                              List(meals) { meal in
@@ -43,7 +43,7 @@ struct MealList: View {
                              }
                              .listStyle(PlainListStyle())
                              .refreshable {
-                                 await api.loadMeals(for: canteen.id, on: selectedDate)
+                                 await api.loadMeals(for: canteen.id, on: date)
                              }
                         }
         )
@@ -52,6 +52,6 @@ struct MealList: View {
 
 struct MealList_Previews: PreviewProvider {
     static var previews: some View {
-        MealList(canteen: Canteen.example, selectedDate: .constant(Date()))
+        MealList(canteen: Canteen.example, date: Date())
     }
 }
