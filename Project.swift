@@ -15,7 +15,7 @@ let watchBundleId = "\(appBundleId).watchkitapp"
 
 let appDeploymentTarget = "16.0"
 let uiTestDeploymentTarget = "15.2"
-let watchDeploymentTarget = "8.5"
+let watchDeploymentTarget = "9.0"
 
 let sharedSettings: SettingsDictionary = [
     "DEVELOPMENT_TEAM": .string(developmentTeam),
