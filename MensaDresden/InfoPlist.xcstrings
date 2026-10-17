@@ -1,0 +1,182 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NFCReaderUsageDescription" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Mensa Dresden تقنية NFC لقراءة رصيد بطاقة Emeal الخاصة بك."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden používá NFC ke čtení zůstatku vaší karty Emeal."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden nutzt NFC um dein Emeal Guthaben auszulesen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden uses NFC to read your Emeal card's balance."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden usa NFC para leer el saldo de tu tarjeta Emeal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden utilise le NFC pour lire le solde de votre carte Emeal."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden usa l'NFC per leggere il saldo della tua carta Emeal."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa DresdenはNFCを使用してEmealカードの残高を読み取ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden은 NFC를 사용하여 Emeal 카드의 잔액을 읽습니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden używa NFC do odczytania salda Twojej karty Emeal."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Mensa Dresden usa NFC para ler o saldo do seu cartão Emeal."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden использует NFC для считывания баланса карты Emeal."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden, Emeal kartınızın bakiyesini okumak için NFC kullanır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden使用NFC来读取你的Emeal卡的余额。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Mensa Dresden موقعك لترتيب المطاعم الجامعية من الأقرب إلى الأبعد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden používá vaši polohu k seřazení menz od nejbližší po nejvzdálenější."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden nutzt deinen Standort um Mensen ihrer Entfernung nach zu dir zu sortieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden uses your location to sort canteens from closest to furthest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden usa tu ubicación para ordenar los comedores del más cercano al más lejano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden utilise votre position pour trier les restaurants universitaires du plus proche au plus éloigné."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden usa la tua posizione per ordinare le mense dalla più vicina alla più lontana."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresdenでは、あなたの位置情報を使って、近いものから遠いものまでを並べ替えています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden은 위치 정보를 사용하여 학식당을 가까운 순으로 정렬합니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden używa Twojej lokalizacji, aby sortować stołówki od najbliższej do najdalszej."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Mensa Dresden usa a sua localização para ordenar as cantinas da mais próxima à mais distante."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden использует ваше местоположение для сортировки столовых от самых близких к самым дальним."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden, yemekhaneleri en yakından en uzağa sıralamak için konumunuzu kullanır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mensa Dresden利用您的位置将食堂从最近的到最远的分类。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

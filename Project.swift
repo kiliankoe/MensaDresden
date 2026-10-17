@@ -21,6 +21,8 @@ let watchDeploymentTarget = "10.0"
 let sharedSettings: SettingsDictionary = [
   "DEVELOPMENT_TEAM": .string(developmentTeam),
   "SWIFT_VERSION": .string(swiftVersion),
+  // Lets Xcode add the strings used in code to the String Catalogs.
+  "SWIFT_EMIT_LOC_STRINGS": "YES",
   "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
   "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
 ]
@@ -51,7 +53,6 @@ let watchSettings = sharedSettings.merging([
   "PRODUCT_NAME": "MensaDD",
   "SDKROOT": "watchos",
   "SKIP_INSTALL": "YES",
-  "SWIFT_EMIT_LOC_STRINGS": "YES",
   "TARGETED_DEVICE_FAMILY": "4",
   "WATCHOS_DEPLOYMENT_TARGET": .string(watchDeploymentTarget),
 ]) { _, new in new }
@@ -84,7 +85,13 @@ let coreDependencies: [TargetDependency] = [
 let project = Project(
   name: "MensaDresden",
   organizationName: "Kilian Koeltzsch",
-  options: .options(automaticSchemesOptions: .disabled),
+  options: .options(
+    automaticSchemesOptions: .disabled,
+    // Tuist derives regions from .lproj folders, which the String Catalogs replace.
+    defaultKnownRegions: [
+      "en", "ar", "cs", "de", "es", "fr", "it", "ja", "ko", "pl", "pt", "ru", "tr", "zh-Hans",
+    ]
+  ),
   packages: [
     .remote(
       url: "https://github.com/TelemetryDeck/SwiftClient",
@@ -126,8 +133,8 @@ let project = Project(
         "MensaDresden/Icon.icon",
         "MensaDresden/Base.lproj/LaunchScreen.storyboard",
         "MensaDresden/Preview Content/Preview Assets.xcassets",
-        "MensaDresden/*.lproj/InfoPlist.strings",
-        "MensaDresden/*.lproj/Localizable.strings",
+        "MensaDresden/InfoPlist.xcstrings",
+        "MensaCore/Localizable.xcstrings",
         "MensaDresden/Resources/FixtureMealImages/**",
       ],
       entitlements: .file(path: "MensaDresden/Mensa Dresden.entitlements"),
@@ -163,7 +170,7 @@ let project = Project(
       resources: [
         "MensaDresdenWatch/Assets.xcassets",
         "MensaDresdenWatch WatchKit Extension/Preview Content/Preview Assets.xcassets",
-        "MensaDresden/*.lproj/Localizable.strings",
+        "MensaCore/Localizable.xcstrings",
       ],
       entitlements: .file(path: "MensaDresdenWatch/MensaDresdenWatch.entitlements"),
       dependencies: [
@@ -190,7 +197,7 @@ let project = Project(
         "MensaCore/**/*.swift",
       ],
       resources: [
-        "MensaDresden/*.lproj/Localizable.strings"
+        "MensaCore/Localizable.xcstrings"
       ],
       entitlements: .file(path: "MensaWidgets/MensaWidgets.entitlements"),
       dependencies: coreDependencies,

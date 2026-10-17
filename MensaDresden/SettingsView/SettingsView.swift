@@ -104,13 +104,13 @@ struct SettingsView: View {
 
         Section(header: Text("Autoload")) {
           TextField(
-            L10n.Settings.autoloadCardnumber,
+            "settings.autoload-cardnumber",
             text: $settings.autoloadCardnumber.default("")
           )
           .textContentType(.username)
 
           SecureField(
-            L10n.Settings.autoloadPassword,
+            "settings.autoload-password",
             text: $settings.autoloadPassword.default("")
           )
 
@@ -153,7 +153,7 @@ struct SettingsView: View {
 
           NavigationLink(destination: LicenseView()) {
             Label {
-              Text(verbatim: L10n.Licenses.title)
+              Text("licenses.title")
             } icon: {
               Image(systemName: "book.closed")
             }

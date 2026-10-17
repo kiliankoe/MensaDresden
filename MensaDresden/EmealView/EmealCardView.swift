@@ -15,7 +15,7 @@ struct EmealCardView: View {
   var lastScanned: some View {
     VStack(alignment: .leading) {
       if let lastScan = lastScan {
-        Text(verbatim: L10n.Emeal.lastScanned)
+        Text("emeal.last-scanned")
           .font(.caption.smallCaps())
           .foregroundColor(.black)
           .padding(.top, 8)
@@ -30,7 +30,7 @@ struct EmealCardView: View {
 
   var mainBody: some View {
     VStack(alignment: .leading) {
-      Text(verbatim: L10n.Emeal.balance)
+      Text("emeal.balance")
         .font(.headline.smallCaps())
         .foregroundColor(.white)
 
@@ -55,7 +55,7 @@ struct EmealCardView: View {
       .padding(.bottom, 16)
 
       if !amountIsEstimated {
-        Text(verbatim: L10n.Emeal.lastTransaction)
+        Text("emeal.last-transaction")
           .font(.subheadline.smallCaps())
           .foregroundColor(.white)
         Text("\(lastTransaction, specifier: "%.2f")€")
@@ -79,15 +79,18 @@ struct EmealCardView: View {
       lastScanned
     }
     .alert(
-      Text(verbatim: L10n.Emeal.estimationExplanationTitle),
+      Text("emeal.estimation-explanation-title"),
       isPresented: $isShowingEstimationExplanation,
       actions: {
         Button(role: .cancel, action: {}) {
-          Text(verbatim: L10n.Emeal.estimationExplanationOkAction)
+          Text("emeal.estimation-explanation-ok-action")
         }
       },
       message: {
-        Text(verbatim: L10n.Emeal.estimationExplanationText(Float(self.actualAmount)))
+        Text(
+          verbatim: String(
+            format: String(localized: "emeal.estimation-explanation-text"), locale: .current,
+            self.actualAmount))
       }
     )
   }

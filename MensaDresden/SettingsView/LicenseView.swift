@@ -22,7 +22,7 @@ struct LicenseView: View {
         Text(license.dependencyName)
       }
     }
-    .navigationTitle(L10n.Licenses.title)
+    .navigationTitle("licenses.title")
     .onAppear {
       Logger.breadcrumb.info("Appear LicenseView")
     }

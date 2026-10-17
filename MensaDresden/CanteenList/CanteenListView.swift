@@ -92,23 +92,23 @@ struct CanteenListView: View {
               Button(action: {
                 settings.canteenSorting = .default
               }) {
-                Label(L10n.default, systemImage: "list.bullet")
+                Label("default", systemImage: "list.bullet")
               }
 
               Button(action: {
                 settings.canteenSorting = .distance
               }) {
-                Label(L10n.distance, systemImage: "location")
+                Label("distance", systemImage: "location")
               }
 
               Button(action: {
                 settings.canteenSorting = .alphabetical
               }) {
-                Label(L10n.alphabetical, systemImage: "abc")
+                Label("alphabetical", systemImage: "abc")
               }
             },
             label: {
-              Label(L10n.Settings.canteenSorting, systemImage: "arrow.up.arrow.down")
+              Label("settings.canteen-sorting", systemImage: "arrow.up.arrow.down")
             }
           )
         }
@@ -123,7 +123,7 @@ struct CanteenListView: View {
         .id(selection)
       } else {
         ContentUnavailableView(
-          L10n.Canteens.placeholder, systemImage: "takeoutbag.and.cup.and.straw"
+          "canteens.placeholder", systemImage: "takeoutbag.and.cup.and.straw"
         )
         .accessibilityIdentifier("canteens.placeholder")
       }

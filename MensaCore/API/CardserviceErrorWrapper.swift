@@ -7,17 +7,17 @@ struct CardserviceErrorWrapper: LocalizedError {
   var errorDescription: String? {
     switch self.error {
     case .network:
-      return L10n.Emeal.Error.network
+      return String(localized: "emeal.error.network")
     case .invalidURL, .invalidLoginCredentials:
-      return L10n.Emeal.Error.invalidCredentials
+      return String(localized: "emeal.error.invalid-credentials")
     case .server(let statusCode):
-      return L10n.Emeal.Error.server(statusCode)
+      return String(format: String(localized: "emeal.error.server"), locale: .current, statusCode)
     case .decoding:
-      return L10n.Emeal.Error.decoding
+      return String(localized: "emeal.error.decoding")
     case .noCardDetails:
-      return L10n.Emeal.Error.noCardDetails
+      return String(localized: "emeal.error.no-card-details")
     case .rateLimited:
-      return L10n.Emeal.Error.rateLimited
+      return String(localized: "emeal.error.rate-limited")
     }
   }
 }

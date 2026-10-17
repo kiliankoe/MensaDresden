@@ -51,7 +51,7 @@ struct MealListView: View {
           showingDatePickerView.toggle()
         } label: {
           Label {
-            Text(L10n.MealList.otherDays)
+            Text("meal-list.other-days")
           } icon: {
             Image(systemName: hasChangedOpeningHours ? "calendar.badge" : "calendar")
               .symbolRenderingMode(hasChangedOpeningHours ? .multicolor : .monochrome)
@@ -64,7 +64,7 @@ struct MealListView: View {
           settings.toggleFavorite(canteen: canteen.name)
         } label: {
           Label {
-            Text(L10n.MealList.favorite)
+            Text("meal-list.favorite")
           } icon: {
             Image(systemName: isFavorite ? "heart.fill" : "heart")
           }

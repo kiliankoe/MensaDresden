@@ -48,9 +48,9 @@ class ObservableEmeal: EmealDelegate {
     lastScanDate = defaults.object(forKey: "emeal.lastscan") as? Date
     emeal = Emeal(
       localizedStrings: .init(
-        alertMessage: NSLocalizedString("emeal.nfc-text", comment: ""),
-        nfcReadingError: NSLocalizedString("emeal.nfc-reading-error", comment: ""),
-        nfcConnectionError: NSLocalizedString("emeal.nfc-connection-error", comment: "")
+        alertMessage: String(localized: "emeal.nfc-text"),
+        nfcReadingError: String(localized: "emeal.nfc-reading-error"),
+        nfcConnectionError: String(localized: "emeal.nfc-connection-error")
       ))
     emeal.delegate = self
   }

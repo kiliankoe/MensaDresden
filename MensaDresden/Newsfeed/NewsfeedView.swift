@@ -25,7 +25,7 @@ struct NewsfeedView: View {
           }
         }
       )
-      .navigationTitle(L10n.Tab.newsfeed)
+      .navigationTitle("tab.newsfeed")
     }
     .sheet(item: $selectedDetail) { detailURL in
       SafariView(url: detailURL)

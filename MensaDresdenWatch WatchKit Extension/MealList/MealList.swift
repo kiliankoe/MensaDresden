@@ -23,11 +23,11 @@ struct MealList: View {
 
   var noDataSubtitle: String? {
     if let holiday = selectedDate.getHoliday(in: .germany(state: .saxony)) {
-      return String(format: NSLocalizedString("meals.holiday", comment: ""), holiday.name)
+      return String(format: String(localized: "meals.holiday"), holiday.name)
     }
     guard selectedDate.isWeekend else { return nil }
     guard selectedDate == .today || selectedDate == .tomorrow else { return nil }
-    return NSLocalizedString("meals.weekend", comment: "")
+    return String(localized: "meals.weekend")
   }
 
   var body: some View {

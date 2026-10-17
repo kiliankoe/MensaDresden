@@ -34,7 +34,7 @@ struct OpeningStatusView: View {
 
               Text(
                 canteen.openingHours?.changedHours.first?.area
-                  ?? NSLocalizedString("opening-status.modified-hours", comment: "")
+                  ?? String(localized: "opening-status.modified-hours")
               )
               .font(.caption2)
               .foregroundColor(.primary)
@@ -77,7 +77,7 @@ struct OpeningStatusView: View {
       return canteen.isOpen(at: date)
         ? [
           StatusDisplay(
-            id: UUID(), area: "", detail: NSLocalizedString("opening-status.open", comment: ""),
+            id: UUID(), area: "", detail: String(localized: "opening-status.open"),
             icon: "checkmark", color: .green)
         ] : nil
     }
@@ -136,7 +136,7 @@ struct OpeningStatusView: View {
 
       // If empty or too short after cleaning, fallback to "House"
       if areaName.count <= 3 {
-        areaName = NSLocalizedString("opening-hours.house", comment: "")
+        areaName = String(localized: "opening-hours.house")
       }
       // Remove leading colons/punctuation if present
       areaName = areaName.trimmingCharacters(in: CharacterSet(charactersIn: ": "))
@@ -151,10 +151,10 @@ struct OpeningStatusView: View {
         if minutes >= 60 {
           detail = ""  // plenty of time left: just the area name
         } else if minutes <= 0 {
-          detail = NSLocalizedString("opening-status.now-short", comment: "")
+          detail = String(localized: "opening-status.now-short")
         } else {
           detail = String(
-            format: NSLocalizedString("opening-status.in-minutes-short", comment: ""), minutes)
+            format: String(localized: "opening-status.in-minutes-short"), minutes)
         }
 
       } else {
@@ -163,15 +163,15 @@ struct OpeningStatusView: View {
         icon = "clock"
 
         if hours >= 24 {
-          detail = NSLocalizedString("opening-status.closed", comment: "")
+          detail = String(localized: "opening-status.closed")
         } else if minutes <= 0 {
-          detail = NSLocalizedString("opening-status.now-short", comment: "")
+          detail = String(localized: "opening-status.now-short")
         } else if minutes < 60 {
           detail = String(
-            format: NSLocalizedString("opening-status.in-minutes-short", comment: ""), minutes)
+            format: String(localized: "opening-status.in-minutes-short"), minutes)
         } else {
           detail = String(
-            format: NSLocalizedString("opening-status.in-hours-short", comment: ""), hours)
+            format: String(localized: "opening-status.in-hours-short"), hours)
         }
       }
 
