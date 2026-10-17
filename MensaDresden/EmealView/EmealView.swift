@@ -14,18 +14,6 @@ struct EmealView: View {
   @State private var showingSafari = false
   @State private var selectedTab: EmealTab = .transactions
 
-  private let currencyFormatter: NumberFormatter = {
-    let formatter = NumberFormatter()
-    formatter.numberStyle = .currency
-    formatter.currencyCode = "EUR"
-    formatter.maximumFractionDigits = 2
-    return formatter
-  }()
-
-  private func formatCurrency(_ value: Double) -> String {
-    currencyFormatter.string(from: NSNumber(value: value)) ?? "€0.00"
-  }
-
   enum EmealTab: String, CaseIterable {
     case transactions
     case statistics
@@ -124,22 +112,19 @@ struct EmealView: View {
                 listView: { transactions in
                   List(transactions, id: \.id) { transaction in
                     VStack(alignment: .leading) {
-                      Text(
-                        Formatter.string(
-                          for: transaction.date, dateStyle: .medium, timeStyle: .short)
-                      )
-                      .font(.caption)
-                      .foregroundStyle(.gray)
+                      Text(transaction.date.formatted(date: .abbreviated, time: .shortened))
+                        .font(.caption)
+                        .foregroundStyle(.gray)
                       HStack {
-                        Text("\(transaction.location), \(transaction.register)")
+                        Text(verbatim: "\(transaction.location), \(transaction.register)")
                         Spacer()
-                        Text(formatCurrency(transaction.amount))
+                        Text(transaction.amount.formatted(.euros))
                       }
                       ForEach(transaction.positions, id: \.id) { pos in
                         HStack {
-                          Text("\(pos.amount) × \(pos.name)")
+                          Text(verbatim: "\(pos.amount) × \(pos.name)")
                           Spacer()
-                          Text(formatCurrency(pos.price - (pos.discount ?? 0)))
+                          Text((pos.price - (pos.discount ?? 0)).formatted(.euros))
                         }
                         .font(.caption)
                       }
@@ -176,7 +161,7 @@ struct EmealView: View {
           }
         }
       }
-      .navigationTitle("Emeal")
+      .navigationTitle("tab.emeal")
     }
     .task {
       await loadTransactions()

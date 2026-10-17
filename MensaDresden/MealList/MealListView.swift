@@ -28,9 +28,9 @@ struct MealListView: View {
         "",
         selection: $selectedDay.animation()
       ) {
-        Text(Formatter.stringForRelativeDate(offsetFromTodayBy: 0, context: .beginningOfSentence))
+        Text(Date.relativeDayName(daysFromToday: 0))
           .tag(0)
-        Text(Formatter.stringForRelativeDate(offsetFromTodayBy: 1, context: .beginningOfSentence))
+        Text(Date.relativeDayName(daysFromToday: 1))
           .tag(1)
       }
       .pickerStyle(SegmentedPickerStyle())

@@ -99,7 +99,7 @@ struct MealDetailView: View {
           }
 
           if meal.name != meal.allergenStrippedTitle {
-            (Text("meal.original") + Text(" \(meal.name)"))
+            (Text("meal.original") + Text(verbatim: " \(meal.name)"))
               .foregroundStyle(.secondary)
           }
         }

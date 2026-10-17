@@ -23,7 +23,7 @@ struct DatePickerView: View {
   }
 
   func string(for date: Date) -> String {
-    Formatter.string(for: date, dateStyle: .full, timeStyle: .none)
+    date.formatted(date: .complete, time: .omitted)
   }
 
   var body: some View {
@@ -115,7 +115,7 @@ private struct TimeSlotView: View {
           .fontWeight(.medium)
 
         if showDateRange, let dateRange = slot.dateRange {
-          Text("(\(dateRange.text))")
+          Text(verbatim: "(\(dateRange.text))")
             .font(.caption2)
             .foregroundStyle(.secondary)
         }
@@ -130,7 +130,7 @@ private struct TimeSlotView: View {
           let daysText = sortedDays.map { $0.rawValue }.joined(separator: ", ")
           let openTime = String(format: "%02d:%02d", hours.openTime.hour, hours.openTime.minute)
           let closeTime = String(format: "%02d:%02d", hours.closeTime.hour, hours.closeTime.minute)
-          Text("\(daysText): \(openTime) - \(closeTime)")
+          Text(verbatim: "\(daysText): \(openTime) - \(closeTime)")
             .font(.caption2)
             .foregroundStyle(.primary)
         }

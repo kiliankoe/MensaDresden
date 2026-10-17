@@ -19,7 +19,7 @@ struct EmealCardView: View {
           .font(.caption.smallCaps())
           .foregroundStyle(.black)
           .padding(.top, 8)
-        Text(Formatter.string(for: lastScan, dateStyle: .medium, timeStyle: .short))
+        Text(lastScan.formatted(date: .abbreviated, time: .shortened))
           .font(.subheadline)
           .foregroundStyle(.black)
       }
@@ -35,7 +35,7 @@ struct EmealCardView: View {
         .foregroundStyle(.white)
 
       HStack(alignment: .lastTextBaseline) {
-        Text("\(amount, specifier: "%.2f")€")
+        Text(amount.formatted(.euros))
           .font(.system(size: 50))
           .foregroundStyle(.white)
           .if(amountIsEstimated) {
@@ -58,7 +58,7 @@ struct EmealCardView: View {
         Text("emeal.last-transaction")
           .font(.subheadline.smallCaps())
           .foregroundStyle(.white)
-        Text("\(lastTransaction, specifier: "%.2f")€")
+        Text(lastTransaction.formatted(.euros))
           .font(.title)
           .foregroundStyle(.white)
       }

@@ -19,11 +19,11 @@ struct AboutView: View {
         .clipShape(.rect(cornerRadius: 30))
         .shadow(radius: 10)
 
-      Text("Mensa Dresden")
+      Text(verbatim: "Mensa Dresden")
         .font(.largeTitle)
         .fontWeight(.medium)
 
-      Text("\(shortVersion) (\(version))")
+      Text(verbatim: "\(shortVersion) (\(version))")
         .font(.subheadline)
         .foregroundStyle(.gray)
         .padding(.bottom)
@@ -35,14 +35,14 @@ struct AboutView: View {
         Button {
           UIApplication.shared.open(URL(string: "https://twitter.com/kiliankoe")!)
         } label: {
-          Text("Kilian Költzsch")
+          Text(verbatim: "Kilian Költzsch")
         }
         .padding(.bottom, 10)
 
         Text("info.image-rights")
           .font(.caption)
           .bold()
-        Text("Studentenwerk Dresden")
+        Text(verbatim: "Studentenwerk Dresden")
           .padding(.bottom, 10)
 
         Text("info.icon")

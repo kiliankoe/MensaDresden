@@ -5,29 +5,6 @@ import SwiftUI
 struct EmealStatisticsView: View {
   let transactions: [EmealKit.Transaction]
 
-  private let currencyFormatter: NumberFormatter = {
-    let formatter = NumberFormatter()
-    formatter.numberStyle = .currency
-    formatter.currencyCode = "EUR"
-    formatter.maximumFractionDigits = 2
-    return formatter
-  }()
-
-  private let decimalFormatter: NumberFormatter = {
-    let formatter = NumberFormatter()
-    formatter.numberStyle = .decimal
-    formatter.maximumFractionDigits = 0
-    return formatter
-  }()
-
-  private func formatCurrency(_ value: Double) -> String {
-    currencyFormatter.string(from: NSNumber(value: value)) ?? "€0.00"
-  }
-
-  private func formatDecimal(_ value: Double) -> String {
-    decimalFormatter.string(from: NSNumber(value: value)) ?? "0"
-  }
-
   private var salesTransactions: [EmealKit.Transaction] {
     transactions.filter { $0.kind == .sale }
   }
@@ -40,9 +17,7 @@ struct EmealStatisticsView: View {
 
     return grouped.map { (key, transactions) in
       let monthDate = calendar.date(from: key) ?? Date()
-      let formatter = DateFormatter()
-      formatter.dateFormat = "MMM yy"
-      let monthStr = formatter.string(from: monthDate)
+      let monthStr = monthDate.formatted(.dateTime.month(.abbreviated).year(.twoDigits))
       let total = transactions.reduce(0) { $0 + abs($1.amount) }
       return (monthStr, total, monthDate)
     }
@@ -152,16 +127,16 @@ struct EmealStatisticsView: View {
           HStack(spacing: 16) {
             StatCard(
               title: LocalizedStringKey("emeal.statistics.total-spent"),
-              value: formatCurrency(totalSpent), color: .red)
+              value: totalSpent.formatted(.euros), color: .red)
             StatCard(
               title: LocalizedStringKey("emeal.statistics.avg-purchase"),
-              value: formatCurrency(averageSpending), color: .blue)
+              value: averageSpending.formatted(.euros), color: .blue)
           }
 
           if totalSaved > 0 {
             StatCard(
               title: LocalizedStringKey("emeal.statistics.total-saved"),
-              value: formatCurrency(totalSaved), color: .green)
+              value: totalSaved.formatted(.euros), color: .green)
 
           }
         }.padding(.horizontal)
@@ -214,7 +189,7 @@ struct EmealStatisticsView: View {
                 )
                 .foregroundStyle(Color.blue.gradient)
                 .annotation(position: .top) {
-                  Text(formatDecimal(item.amount) + " €")
+                  Text(item.amount.formatted(.euros.precision(.fractionLength(0))))
                     .font(.caption2)
                 }
               }
@@ -259,7 +234,7 @@ struct EmealStatisticsView: View {
                 )
                 .foregroundStyle(Color.orange.gradient)
                 .annotation(position: .trailing) {
-                  Text("\(item.count)")
+                  Text(item.count, format: .number)
                     .font(.caption2)
                     .fontWeight(.bold)
                 }
@@ -273,7 +248,7 @@ struct EmealStatisticsView: View {
                     )
                     .foregroundStyle(Color.yellow)
                     .annotation(position: .trailing) {
-                      Text("\(registerItem.count)")
+                      Text(registerItem.count, format: .number)
                         .font(.caption2)
                     }
                   }
@@ -339,7 +314,7 @@ struct EmealStatisticsView: View {
                 index, purchase in
                 VStack(alignment: .leading, spacing: 4) {
                   HStack {
-                    Text("#\(index + 1)")
+                    Text(verbatim: "#\(index + 1)")
                       .font(.caption)
                       .foregroundStyle(.gray)
                       .fontWeight(.bold)
@@ -347,13 +322,13 @@ struct EmealStatisticsView: View {
                       .font(.subheadline)
                       .fontWeight(.semibold)
                     Spacer()
-                    Text(formatCurrency(abs(purchase.amount)))
+                    Text(abs(purchase.amount).formatted(.euros))
                       .font(.title3)
                       .fontWeight(.bold)
                       .foregroundStyle(.red)
                   }
 
-                  Text(Formatter.string(for: purchase.date, dateStyle: .medium, timeStyle: .short))
+                  Text(purchase.date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption)
                     .foregroundStyle(.gray)
 
@@ -362,10 +337,10 @@ struct EmealStatisticsView: View {
                       .padding(.vertical, 4)
                     ForEach(purchase.positions, id: \.id) { position in
                       HStack {
-                        Text("\(position.amount) × \(position.name)")
+                        Text(verbatim: "\(position.amount) × \(position.name)")
                           .font(.caption)
                         Spacer()
-                        Text(formatCurrency((position.price - (position.discount ?? 0))))
+                        Text((position.price - (position.discount ?? 0)).formatted(.euros))
                           .font(.caption)
                       }
                     }

@@ -7,7 +7,7 @@ struct CustomDateMealListView: View {
   var selectedDate: Date
 
   var navigationTitle: String {
-    Formatter.string(for: selectedDate, dateStyle: .full, timeStyle: .none)
+    selectedDate.formatted(date: .complete, time: .omitted)
   }
 
   var body: some View {

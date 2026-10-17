@@ -99,7 +99,8 @@ class API {
           error: error, signalType: .apiFailedMealLoading,
           with: [
             "canteenID": String(canteenId),
-            "date": Formatter.string(for: date, format: .yearMonthDay),
+            "date": date.formatted(
+              Date.ISO8601FormatStyle(timeZone: .current).year().month().day()),
           ])
         throw error
       }

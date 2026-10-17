@@ -61,7 +61,7 @@ struct OpeningStatusView: View {
     let area = Text(status.area).foregroundStyle(.primary)
     if status.detail.isEmpty { return area }
     if status.area.isEmpty { return Text(status.detail).foregroundStyle(.secondary) }
-    return Text(status.detail).foregroundStyle(.secondary) + Text(" ") + area
+    return Text(status.detail).foregroundStyle(.secondary) + Text(verbatim: " ") + area
   }
 
   struct StatusDisplay: Identifiable {

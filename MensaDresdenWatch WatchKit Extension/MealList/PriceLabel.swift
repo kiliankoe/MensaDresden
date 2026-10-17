@@ -4,7 +4,7 @@ struct PriceLabel: View {
   let price: Double?
   var priceText: String? {
     guard let price = price else { return nil }
-    return Formatter.priceString(for: price)
+    return price.formatted(.euros)
   }
 
   var shadow: CGFloat = 0

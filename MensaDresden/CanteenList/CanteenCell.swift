@@ -23,7 +23,11 @@ struct CanteenCell: View {
 
   var formattedDistance: String {
     guard let distance = distance else { return "" }
-    return Formatter.distanceString(for: Measurement<UnitLength>(value: distance, unit: .meters))
+    return Measurement<UnitLength>(value: distance, unit: .meters)
+      .formatted(
+        .measurement(
+          width: .abbreviated, usage: .road,
+          numberFormatStyle: .number.precision(.significantDigits(1...2))))
   }
 
   var body: some View {

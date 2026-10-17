@@ -150,7 +150,7 @@ struct EmealWidgetView: View {
   @Environment(\.widgetFamily) private var family
 
   private var balanceText: String {
-    Formatter.priceString(for: entry.balance) ?? ""
+    entry.balance.formatted(.euros)
   }
 
   var body: some View {

@@ -79,7 +79,7 @@ struct SettingsView: View {
 
         #if DEBUG
           Section(
-            header: Text("Developer")
+            header: Text(verbatim: "Developer")
           ) {
             Toggle(
               isOn: Binding(
@@ -93,7 +93,7 @@ struct SettingsView: View {
               )
             ) {
               Label {
-                Text("Use fixture data")
+                Text(verbatim: "Use fixture data")
               } icon: {
                 Image(systemName: "shippingbox")
               }
@@ -102,7 +102,7 @@ struct SettingsView: View {
           }
         #endif
 
-        Section(header: Text("Autoload")) {
+        Section(header: Text(verbatim: "Autoload")) {
           TextField(
             "settings.autoload-cardnumber",
             text: $settings.autoloadCardnumber.default("")
@@ -132,7 +132,7 @@ struct SettingsView: View {
           }
         }
 
-        Section(footer: Text("✌️")) {
+        Section(footer: Text(verbatim: "✌️")) {
           Label {
             HStack {
               Text("info.email")

@@ -32,7 +32,7 @@ struct LargeButton_Previews: PreviewProvider {
       content: {
         HStack {
           Image(systemName: "hand.thumbsup")
-          Text("Upvote")
+          Text(verbatim: "Upvote")
         }
       },
       action: {})

@@ -45,14 +45,9 @@ struct NewsItemView: View {
   var body: some View {
     HStack {
       VStack(alignment: .leading, spacing: 5) {
-        Text(
-          Formatter.string(
-            for: newsItem.date,
-            dateStyle: .short,
-            timeStyle: .short)
-        )
-        .font(.caption)
-        .foregroundStyle(.gray)
+        Text(newsItem.date.formatted(date: .numeric, time: .shortened))
+          .font(.caption)
+          .foregroundStyle(.gray)
         Text(newsItem.title)
           .bold()
         Text(newsItem.description)

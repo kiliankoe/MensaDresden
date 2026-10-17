@@ -226,10 +226,10 @@ struct MealsWidgetView: View {
   private func dayLabel(for day: Date) -> String {
     let calendar = Calendar.current
     if calendar.isDateInToday(day) {
-      return Formatter.stringForRelativeDate(offsetFromTodayBy: 0, context: .beginningOfSentence)
+      return Date.relativeDayName(daysFromToday: 0)
     }
     if calendar.isDateInTomorrow(day) {
-      return Formatter.stringForRelativeDate(offsetFromTodayBy: 1, context: .beginningOfSentence)
+      return Date.relativeDayName(daysFromToday: 1)
     }
     return day.formatted(.dateTime.weekday(.wide))
   }
