@@ -39,7 +39,7 @@ struct MealImage: View {
         }
       }
       .frame(maxHeight: 150)
-      .accessibility(hidden: true)
+      .accessibilityHidden(true)
     } else {
       AsyncImage(url: meal.image) { phase in
         switch phase {

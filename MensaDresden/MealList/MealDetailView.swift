@@ -52,12 +52,12 @@ struct MealDetailView: View {
           if meal.isDinner {
             Image(systemName: "moon.fill")
               .font(.headline)
-              .foregroundColor(.yellow)
-              .accessibility(label: Text("meal.dinner"))
+              .foregroundStyle(.yellow)
+              .accessibilityLabel(Text("meal.dinner"))
           }
           Text(meal.category)
             .font(Font.headline.smallCaps())
-            .foregroundColor(.gray)
+            .foregroundStyle(.gray)
 
           Spacer()
 
@@ -65,7 +65,7 @@ struct MealDetailView: View {
             Text(LocalizedStringKey(String(describing: diet)))
               .font(Font.headline.smallCaps())
               .bold()
-              .foregroundColor(.green)
+              .foregroundStyle(.green)
               .lineLimit(1)
           }
         }
@@ -100,7 +100,7 @@ struct MealDetailView: View {
 
           if meal.name != meal.allergenStrippedTitle {
             (Text("meal.original") + Text(" \(meal.name)"))
-              .foregroundColor(.secondary)
+              .foregroundStyle(.secondary)
           }
         }
         .padding(.horizontal)
@@ -108,7 +108,7 @@ struct MealDetailView: View {
         if !passesFilters {
           Text("meal.ingredient-warning")
             .font(.headline)
-            .foregroundColor(.red)
+            .foregroundStyle(.red)
             .padding(.horizontal)
         }
 
@@ -123,7 +123,7 @@ struct MealDetailView: View {
           ForEach(meal.ingredients, id: \.rawValue) { ingredient in
             Text(ingredient.emoji)
               .font(.system(size: 30))
-              .accessibility(label: Text(LocalizedStringKey(ingredient.rawValue)))
+              .accessibilityLabel(Text(LocalizedStringKey(ingredient.rawValue)))
           }
         }
         .padding(.horizontal)
@@ -139,7 +139,7 @@ struct MealDetailView: View {
           .padding([.bottom, .horizontal])
       }
     }
-    .navigationBarTitle(Text(""), displayMode: .inline)
+    .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       ShareLink(item: meal.url, subject: Text(meal.allergenStrippedTitle))
     }
@@ -184,14 +184,14 @@ struct FeedbackButton: View {
           Text("meal.rate-description")
             .font(.caption)
         }
-        .foregroundColor(.white)
+        .foregroundStyle(.white)
 
         Spacer()
       }
       .padding(8)
       .background(
         RoundedRectangle(cornerRadius: 8)
-          .foregroundColor(.emealGreen)
+          .foregroundStyle(Color.emealGreen)
       )
     }
     .sheet(isPresented: $showingSafariView) {
@@ -206,6 +206,6 @@ struct MealDetailView_Previews: PreviewProvider {
       MealDetailContainerView(meal: Meal.examples[0])
         .environment(Settings())
     }
-    .accentColor(.green)
+    .tint(.green)
   }
 }

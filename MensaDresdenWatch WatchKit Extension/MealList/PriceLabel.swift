@@ -14,13 +14,13 @@ struct PriceLabel: View {
       Text(priceText)
         .font(.system(.body, design: .rounded))
         .bold()
-        .foregroundColor(.white)
+        .foregroundStyle(.white)
         .padding(.vertical, 3)
         .padding(.leading, 8)
         .padding(.trailing, 15)
         .background(
           PriceLabelShape()
-            .foregroundColor(.emealGreen)
+            .foregroundStyle(Color.emealGreen)
             .shadow(radius: shadow)
         )
     }

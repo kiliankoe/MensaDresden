@@ -12,7 +12,8 @@ struct CustomDateMealListView: View {
 
   var body: some View {
     MealList(canteen: canteen, date: selectedDate)
-      .navigationBarTitle(Text(navigationTitle), displayMode: .inline)
+      .navigationTitle(Text(navigationTitle))
+      .navigationBarTitleDisplayMode(.inline)
       .onAppear {
         Logger.breadcrumb.info("Appear CustomDateMealListView")
       }
@@ -31,6 +32,6 @@ struct CustomDateMealListView_Previews: PreviewProvider {
     return NavigationStack {
       CustomDateMealListView(canteen: Canteen.example, selectedDate: Date())
     }
-    .accentColor(.green)
+    .tint(.green)
   }
 }

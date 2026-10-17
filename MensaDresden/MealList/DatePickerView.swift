@@ -46,7 +46,8 @@ struct DatePickerView: View {
       }
     }
     .accessibilityIdentifier("date-picker")
-    .navigationBarTitle(Text(canteen.name), displayMode: .inline)
+    .navigationTitle(Text(canteen.name))
+    .navigationBarTitleDisplayMode(.inline)
     .onAppear {
       Logger.breadcrumb.info("Appear DatePickerView")
     }
@@ -93,7 +94,7 @@ private struct ChangedHoursSection: View {
     VStack(alignment: .leading, spacing: 8) {
       Text("opening-hours.modified")
         .font(.subheadline)
-        .foregroundColor(.orange)
+        .foregroundStyle(.orange)
 
       ForEach(slots, id: \.area) { slot in
         TimeSlotView(slot: slot, showDateRange: true)
@@ -116,7 +117,7 @@ private struct TimeSlotView: View {
         if showDateRange, let dateRange = slot.dateRange {
           Text("(\(dateRange.text))")
             .font(.caption2)
-            .foregroundColor(.secondary)
+            .foregroundStyle(.secondary)
         }
       }
 
@@ -131,12 +132,12 @@ private struct TimeSlotView: View {
           let closeTime = String(format: "%02d:%02d", hours.closeTime.hour, hours.closeTime.minute)
           Text("\(daysText): \(openTime) - \(closeTime)")
             .font(.caption2)
-            .foregroundColor(.primary)
+            .foregroundStyle(.primary)
         }
       } else {
         Text(slot.hoursText)
           .font(.caption2)
-          .foregroundColor(.primary)
+          .foregroundStyle(.primary)
       }
     }
   }
@@ -149,10 +150,10 @@ private struct DateRowView: View {
   var body: some View {
     if date.isToday {
       Text(string)
-        .foregroundColor(.accentColor)
+        .foregroundStyle(.tint)
     } else if date.isWeekend {
       Text(string)
-        .foregroundColor(.gray)
+        .foregroundStyle(.gray)
     } else {
       Text(string)
     }

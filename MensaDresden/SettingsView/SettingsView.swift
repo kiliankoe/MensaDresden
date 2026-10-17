@@ -169,7 +169,7 @@ struct SettingsView: View {
         }
       }
       .listStyle(GroupedListStyle())
-      .navigationBarTitle("settings.nav")
+      .navigationTitle("settings.nav")
     }
     .onAppear {
       Logger.breadcrumb.info("Appear SettingsView")

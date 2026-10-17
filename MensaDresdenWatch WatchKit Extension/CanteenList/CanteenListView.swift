@@ -45,7 +45,7 @@ struct CanteenListView: View {
   }
 
   var body: some View {
-    NavigationView {
+    NavigationStack {
       List {
         LoadingListView(
           result: filteredCanteens,
@@ -60,7 +60,7 @@ struct CanteenListView: View {
                   if settings.favoriteCanteens.contains(canteen.name) {
                     Spacer()
                     Image(systemName: "heart.fill")
-                      .foregroundColor(.red)
+                      .foregroundStyle(.red)
                   }
                 }
               }
@@ -72,9 +72,8 @@ struct CanteenListView: View {
           Text("settings.nav")
         }
       }
-
+      .navigationTitle("canteens.nav")
     }
-    .navigationTitle("canteens.nav")
   }
 }
 

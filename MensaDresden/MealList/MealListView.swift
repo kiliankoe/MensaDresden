@@ -81,7 +81,7 @@ struct MealListView: View {
       // Is this a bug that this is necessary? Shouldn't the environment be global?
       .environment(self.api)
       .environment(self.settings)
-      .accentColor(.green)
+      .tint(.green)
     }
     .onAppear {
       Logger.breadcrumb.info("Appear MealListView for \(canteen.name)")
@@ -125,6 +125,6 @@ struct MealListView_Previews: PreviewProvider {
     }
     .environment(settings)
     .environment(API(settings: Settings()))
-    .accentColor(.green)
+    .tint(.green)
   }
 }

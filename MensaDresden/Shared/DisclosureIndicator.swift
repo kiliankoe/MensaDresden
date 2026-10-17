@@ -5,7 +5,7 @@ struct DisclosureIndicator: View {
   var body: some View {
     Image(systemName: "chevron.right")
       .font(.footnote)
-      .foregroundColor(.secondary)
+      .foregroundStyle(.secondary)
       .opacity(0.6)
   }
 }

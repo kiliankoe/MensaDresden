@@ -42,7 +42,7 @@ struct AppView: View {
         }
         .tag(Tab.settings)
     }
-    .accentColor(.green)
+    .tint(.green)
     .onOpenURL(perform: open)
     .onAppear {
       Logger.breadcrumb.info("Appear AppView")

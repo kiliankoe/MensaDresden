@@ -182,16 +182,16 @@ struct EmealStatisticsView: View {
             HStack(spacing: 4) {
               Text("emeal.statistics.activity-legend-less")
                 .font(.system(size: 9))
-                .foregroundColor(.gray)
+                .foregroundStyle(.gray)
               ForEach(0..<5) { i in
                 Rectangle()
                   .fill(heatmapColor(for: maxDailySpending * Double(i) / 4.0))
                   .frame(width: 10, height: 10)
-                  .cornerRadius(2)
+                  .clipShape(.rect(cornerRadius: 2))
               }
               Text("emeal.statistics.activity-legend-more")
                 .font(.system(size: 9))
-                .foregroundColor(.gray)
+                .foregroundStyle(.gray)
               Spacer()
             }
             .padding(.horizontal)
@@ -286,7 +286,7 @@ struct EmealStatisticsView: View {
                   if let label = value.as(String.self) {
                     Text(label)
                       .font(label.hasPrefix("  ") ? .caption : .subheadline)
-                      .foregroundColor(label.hasPrefix("  ") ? .secondary : .primary)
+                      .foregroundStyle(label.hasPrefix("  ") ? Color.secondary : Color.primary)
                   }
                 }
               }
@@ -310,38 +310,20 @@ struct EmealStatisticsView: View {
               .font(.headline)
               .padding(.horizontal)
 
-            if #available(iOS 17.0, *) {
-              Chart {
-                ForEach(locationStats, id: \.location) { item in
-                  SectorMark(
-                    angle: .value("Amount", item.total),
-                    innerRadius: .ratio(0.5),
-                    angularInset: 1.5
-                  )
-                  .cornerRadius(4)
-                  .foregroundStyle(by: .value("Location", item.location))
-                }
+            Chart {
+              ForEach(locationStats, id: \.location) { item in
+                SectorMark(
+                  angle: .value("Amount", item.total),
+                  innerRadius: .ratio(0.5),
+                  angularInset: 1.5
+                )
+                .cornerRadius(4)
+                .foregroundStyle(by: .value("Location", item.location))
               }
-              .chartLegend(alignment: .center, spacing: 16)
-              .frame(height: 300)
-              .padding(.horizontal, 8)
-            } else {
-              Chart {
-                ForEach(locationStats, id: \.location) { item in
-                  BarMark(
-                    x: .value("Amount", item.total),
-                    y: .value("Location", item.location)
-                  )
-                  .foregroundStyle(Color.purple.gradient)
-                  .annotation(position: .trailing) {
-                    Text(formatCurrency(item.total))
-                      .font(.caption2)
-                  }
-                }
-              }
-              .frame(height: CGFloat(min(locationStats.count, 10)) * 40)
-              .padding(.horizontal)
             }
+            .chartLegend(alignment: .center, spacing: 16)
+            .frame(height: 300)
+            .padding(.horizontal, 8)
           }
         }
 
@@ -359,7 +341,7 @@ struct EmealStatisticsView: View {
                   HStack {
                     Text("#\(index + 1)")
                       .font(.caption)
-                      .foregroundColor(.gray)
+                      .foregroundStyle(.gray)
                       .fontWeight(.bold)
                     Text(purchase.location)
                       .font(.subheadline)
@@ -368,12 +350,12 @@ struct EmealStatisticsView: View {
                     Text(formatCurrency(abs(purchase.amount)))
                       .font(.title3)
                       .fontWeight(.bold)
-                      .foregroundColor(.red)
+                      .foregroundStyle(.red)
                   }
 
                   Text(Formatter.string(for: purchase.date, dateStyle: .medium, timeStyle: .short))
                     .font(.caption)
-                    .foregroundColor(.gray)
+                    .foregroundStyle(.gray)
 
                   if !purchase.positions.isEmpty {
                     Divider()
@@ -391,7 +373,7 @@ struct EmealStatisticsView: View {
                 }
                 .padding()
                 .background(Color(.systemGray6))
-                .cornerRadius(12)
+                .clipShape(.rect(cornerRadius: 12))
               }
             }
             .padding(.horizontal)
@@ -419,7 +401,7 @@ struct EmealStatisticsView: View {
           }
           .padding()
           .background(Color(.systemGray6))
-          .cornerRadius(12)
+          .clipShape(.rect(cornerRadius: 12))
           .padding(.horizontal)
         }
       }
@@ -437,16 +419,16 @@ struct StatCard: View {
     VStack(spacing: 8) {
       Text(title)
         .font(.caption)
-        .foregroundColor(.gray)
+        .foregroundStyle(.gray)
       Text(value)
         .font(.title2)
         .fontWeight(.bold)
-        .foregroundColor(color)
+        .foregroundStyle(color)
     }
     .frame(maxWidth: .infinity)
     .padding()
     .background(Color(.systemGray6))
-    .cornerRadius(12)
+    .clipShape(.rect(cornerRadius: 12))
   }
 }
 
@@ -550,7 +532,7 @@ struct SpendingHeatmapView: View {
               ForEach(Array(dayLabels.enumerated()), id: \.offset) { _, day in
                 Text(day)
                   .font(.system(size: 8))
-                  .foregroundColor(.gray)
+                  .foregroundStyle(.gray)
                   .frame(width: dayLabelWidth, height: cellSize, alignment: .trailing)
               }
             }
@@ -567,7 +549,7 @@ struct SpendingHeatmapView: View {
                     Rectangle()
                       .fill(isFuture ? Color.clear : colorForAmount(amount))
                       .frame(width: cellSize, height: cellSize)
-                      .cornerRadius(2)
+                      .clipShape(.rect(cornerRadius: 2))
                       .overlay(
                         RoundedRectangle(cornerRadius: 2)
                           .stroke(isFuture ? Color.clear : Color.gray.opacity(0.2), lineWidth: 0.5)
@@ -592,7 +574,7 @@ struct SpendingHeatmapView: View {
                 if isFirstWeek || isNewMonth {
                   Text(firstDay.formatted(.dateTime.month(.abbreviated)))
                     .font(.system(size: 9))
-                    .foregroundColor(.gray)
+                    .foregroundStyle(.gray)
                     .lineLimit(1)
                     .fixedSize()
                     .frame(width: cellSize + spacing, alignment: .leading)

@@ -33,12 +33,12 @@ struct CanteenCell: View {
           .resizable()
           .frame(width: 130, height: 90)
           .aspectRatio(contentMode: .fit)
-          .cornerRadius(8)
+          .clipShape(.rect(cornerRadius: 8))
           .padding(.trailing, 2)
           .accessibilityIgnoresInvertColors()
         if isFavorite {
           Image(systemName: "heart.fill")
-            .foregroundColor(.red)
+            .foregroundStyle(.red)
             .font(.caption)
             .padding(6)
             .background(Color.white)
@@ -54,14 +54,14 @@ struct CanteenCell: View {
               .font(.headline)
             Text(canteen.address.split(separator: ", ").last ?? "")
               .font(.subheadline)
-              .foregroundColor(.gray)
+              .foregroundStyle(.gray)
               .lineLimit(2)
           }
 
           Spacer()
 
           Image(systemName: "info.circle")
-            .foregroundColor(.accentColor)
+            .foregroundStyle(.tint)
             .onTapGesture {
               showingSafari.toggle()
             }
@@ -86,7 +86,7 @@ struct CanteenCell: View {
                 .font(.caption2)
                 .lineLimit(1)
             }
-            .foregroundColor(.secondary)
+            .foregroundStyle(.secondary)
           }
         }
         .padding(.top, 2)

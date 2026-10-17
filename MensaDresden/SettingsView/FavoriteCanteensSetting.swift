@@ -24,7 +24,8 @@ struct FavoriteCanteensSetting: View {
       }
     }
     .listStyle(DefaultListStyle())
-    .navigationBarTitle("settings.favorite-canteens", displayMode: .inline)
+    .navigationTitle("settings.favorite-canteens")
+    .navigationBarTitleDisplayMode(.inline)
     .toolbar { EditButton() }
   }
 }

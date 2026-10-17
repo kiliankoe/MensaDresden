@@ -19,7 +19,7 @@ struct MealCell: View {
       VStack(alignment: .leading, spacing: 4) {
         Text(meal.category)
           .font(Font.caption.smallCaps())
-          .foregroundColor(.gray)
+          .foregroundStyle(.gray)
 
         Text(meal.allergenStrippedTitle)
           .lineLimit(5)
@@ -28,7 +28,7 @@ struct MealCell: View {
           Text(LocalizedStringKey(String(describing: diet)))
             .font(Font.caption.smallCaps())
             .bold()
-            .foregroundColor(.green)
+            .foregroundStyle(.green)
             .lineLimit(1)
         }
 
@@ -48,14 +48,14 @@ struct MealCell: View {
             ForEach(meal.ingredients, id: \.rawValue) { ingredient in
               Text(ingredient.emoji)
                 .font(.system(size: 20))
-                .accessibility(label: Text(LocalizedStringKey(ingredient.rawValue)))
+                .accessibilityLabel(Text(LocalizedStringKey(ingredient.rawValue)))
             }
             if meal.isDinner {
               Spacer()
               Image(systemName: "moon.fill")
                 .font(.headline)
-                .foregroundColor(.yellow)
-                .accessibility(label: Text("meal.dinner"))
+                .foregroundStyle(.yellow)
+                .accessibilityLabel(Text("meal.dinner"))
             }
           }
         }.padding(.top, 5)

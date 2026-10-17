@@ -26,7 +26,7 @@ struct MealList: View {
     }
     guard date.isWeekend else { return nil }
     guard date == .today || date == .tomorrow else { return nil }
-    return String(localized: "meals.weekend")
+    return String(localized: "meals.weekend")3
   }
 
   var body: some View {

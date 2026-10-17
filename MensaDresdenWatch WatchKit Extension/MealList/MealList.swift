@@ -58,7 +58,7 @@ struct MealList: View {
           Image(
             systemName: settings.favoriteCanteens.contains(canteen.name) ? "heart.fill" : "heart"
           )
-          .foregroundColor(.red)
+          .foregroundStyle(.red)
         }
       }
     }

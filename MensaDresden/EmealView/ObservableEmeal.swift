@@ -1,7 +1,6 @@
 import EmealKit
 import Foundation
 import Observation
-import StoreKit
 
 /// The last scanned balance, stored in the app group so the Emeal widget can show it.
 @Observable
@@ -24,14 +23,6 @@ class ObservableEmeal: EmealDelegate {
     self.currentBalance = currentBalance
     self.lastTransaction = lastTransaction
     self.lastScanDate = Date()
-
-    DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
-      if let scene = UIApplication.shared.connectedScenes.first(where: {
-        $0.activationState == .foregroundActive
-      }) as? UIWindowScene {
-        SKStoreReviewController.requestReview(in: scene)
-      }
-    }
   }
 
   private(set) var error: Error?

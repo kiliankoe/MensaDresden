@@ -7,8 +7,6 @@ import os.log
 class LocationManager: NSObject {
   @ObservationIgnored private let manager: CLLocationManager
 
-  var authorizationStatus: CLAuthorizationStatus?
-
   var lastLocation: CLLocation?
 
   var currentHeading: CLHeading?
@@ -56,12 +54,5 @@ extension LocationManager: CLLocationManagerDelegate {
 
   func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
     currentHeading = newHeading
-  }
-
-  func locationManager(
-    _ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus
-  ) {
-    Logger.locationManager.info("Did change autorization status: \(String(describing: status))")
-    authorizationStatus = status
   }
 }

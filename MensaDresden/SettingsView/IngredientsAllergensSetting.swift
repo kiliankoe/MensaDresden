@@ -36,7 +36,8 @@ struct IngredientsAllergensSetting: View {
         }
       }
     }
-    .navigationBarTitle("settings.ingredients-allergens.title", displayMode: .inline)
+    .navigationTitle("settings.ingredients-allergens.title")
+    .navigationBarTitleDisplayMode(.inline)
   }
 }
 

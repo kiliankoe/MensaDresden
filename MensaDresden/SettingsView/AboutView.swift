@@ -16,7 +16,7 @@ struct AboutView: View {
         .resizable()
         .aspectRatio(contentMode: .fit)
         .frame(width: 150)
-        .cornerRadius(30)
+        .clipShape(.rect(cornerRadius: 30))
         .shadow(radius: 10)
 
       Text("Mensa Dresden")
@@ -25,7 +25,7 @@ struct AboutView: View {
 
       Text("\(shortVersion) (\(version))")
         .font(.subheadline)
-        .foregroundColor(.gray)
+        .foregroundStyle(.gray)
         .padding(.bottom)
 
       VStack(alignment: .leading) {

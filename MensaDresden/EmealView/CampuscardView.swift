@@ -9,7 +9,7 @@ struct CampuscardView: View {
         .aspectRatio(1.6, contentMode: .fit)
       Image(systemName: "fork.knife")
         .font(.system(size: 30))
-        .foregroundColor(.white)
+        .foregroundStyle(.white)
         .padding()
     }
   }

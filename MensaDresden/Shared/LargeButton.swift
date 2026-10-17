@@ -14,14 +14,14 @@ struct LargeButton<Content: View>: View {
         Spacer()
         content()
           .font(.headline)
-          .foregroundColor(textColor)
+          .foregroundStyle(textColor)
           .padding()
         Spacer()
       }
 
     }
     .background(backgroundColor)
-    .cornerRadius(10)
+    .clipShape(.rect(cornerRadius: 10))
     .padding(.horizontal)
   }
 }

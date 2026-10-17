@@ -84,7 +84,7 @@ let commonDependencies: [TargetDependency] = [
 let coreDependencies: [TargetDependency] =
   commonDependencies + [
     .package(product: "KeychainItem"),
-    .package(product: "TelemetryClient"),
+    .package(product: "TelemetryDeck"),
   ]
 
 let project = Project(
@@ -99,8 +99,8 @@ let project = Project(
   ),
   packages: [
     .remote(
-      url: "https://github.com/TelemetryDeck/SwiftClient",
-      requirement: .upToNextMajor(from: "2.9.4")),
+      url: "https://github.com/TelemetryDeck/SwiftSDK",
+      requirement: .upToNextMajor(from: "2.14.2")),
     .remote(
       url: "https://github.com/Jake-Short/swiftui-image-viewer.git",
       requirement: .upToNextMajor(from: "2.0.0")),

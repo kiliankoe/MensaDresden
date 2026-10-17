@@ -15,7 +15,7 @@ struct OpeningStatusView: View {
             HStack(spacing: 4) {
               Image(systemName: status.icon)
                 .font(.system(size: 15))
-                .foregroundColor(status.color)
+                .foregroundStyle(status.color)
                 .frame(width: 18, alignment: .center)
 
               label(for: status)
@@ -29,7 +29,7 @@ struct OpeningStatusView: View {
             HStack(spacing: 4) {
               Image(systemName: "exclamationmark.triangle")
                 .font(.system(size: 15))
-                .foregroundColor(.red)
+                .foregroundStyle(.red)
                 .frame(width: 18, alignment: .center)
 
               Text(
@@ -37,7 +37,7 @@ struct OpeningStatusView: View {
                   ?? String(localized: "opening-status.modified-hours")
               )
               .font(.caption2)
-              .foregroundColor(.primary)
+              .foregroundStyle(.primary)
               .lineLimit(2)
               .truncationMode(.tail)
             }
@@ -58,10 +58,10 @@ struct OpeningStatusView: View {
   /// "closed") in secondary color, followed by the area name in primary color.
   /// Concatenating into a single `Text` prevents per-character wrapping on narrow rows.
   private func label(for status: StatusDisplay) -> Text {
-    let area = Text(status.area).foregroundColor(.primary)
+    let area = Text(status.area).foregroundStyle(.primary)
     if status.detail.isEmpty { return area }
-    if status.area.isEmpty { return Text(status.detail).foregroundColor(.secondary) }
-    return Text(status.detail).foregroundColor(.secondary) + Text(" ") + area
+    if status.area.isEmpty { return Text(status.detail).foregroundStyle(.secondary) }
+    return Text(status.detail).foregroundStyle(.secondary) + Text(" ") + area
   }
 
   struct StatusDisplay: Identifiable {

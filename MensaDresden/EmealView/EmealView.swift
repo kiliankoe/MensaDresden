@@ -1,4 +1,5 @@
 import CoreNFC
+import StoreKit
 import SwiftUI
 import os.log
 
@@ -6,6 +7,7 @@ struct EmealView: View {
   @Environment(API.self) var api
   @Environment(Settings.self) var settings
   @Environment(\.scenePhase) private var scenePhase
+  @Environment(\.requestReview) private var requestReview
 
   @State private var emeal = ObservableEmeal()
 
@@ -40,7 +42,7 @@ struct EmealView: View {
     VStack(alignment: .leading) {
       Text("emeal.autoload-hint")
         .font(.caption)
-        .foregroundColor(.gray)
+        .foregroundStyle(.gray)
         .padding(.bottom, 5)
 
       Button("emeal.autoload-information") {
@@ -127,7 +129,7 @@ struct EmealView: View {
                           for: transaction.date, dateStyle: .medium, timeStyle: .short)
                       )
                       .font(.caption)
-                      .foregroundColor(.gray)
+                      .foregroundStyle(.gray)
                       HStack {
                         Text("\(transaction.location), \(transaction.register)")
                         Spacer()
@@ -174,7 +176,7 @@ struct EmealView: View {
           }
         }
       }
-      .navigationBarTitle("Emeal")
+      .navigationTitle("Emeal")
     }
     .task {
       await loadTransactions()
@@ -183,6 +185,13 @@ struct EmealView: View {
     .onChange(of: scenePhase) { _, phase in
       guard phase == .active else { return }
       Task { await loadTransactions() }
+    }
+    .onChange(of: emeal.lastScanDate) {
+      // Asks only after the NFC sheet has been dismissed.
+      Task {
+        try? await Task.sleep(for: .seconds(4))
+        requestReview()
+      }
     }
     .onAppear {
       Logger.breadcrumb.info("Appear EmealView")

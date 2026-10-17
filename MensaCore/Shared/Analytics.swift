@@ -1,5 +1,5 @@
 import Foundation
-import TelemetryClient
+import TelemetryDeck
 
 enum Analytics: String {
   case currentSettings
@@ -10,11 +10,10 @@ enum Analytics: String {
   case apiFailedAutoloadTransactionsLoading
 
   static func send(_ signal: Analytics, with: [String: String] = [:]) {
-    TelemetryManager.send(signal.rawValue, with: with)
+    TelemetryDeck.signal(signal.rawValue, parameters: with)
   }
 
   static func setup() {
-    let configuration = TelemetryManagerConfiguration(appID: "3EA0AAB8-D7B0-405B-9AE7-DF686B8009FE")
-    TelemetryManager.initialize(with: configuration)
+    TelemetryDeck.initialize(config: .init(appID: "3EA0AAB8-D7B0-405B-9AE7-DF686B8009FE"))
   }
 }

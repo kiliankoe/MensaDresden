@@ -17,11 +17,11 @@ struct EmealCardView: View {
       if let lastScan = lastScan {
         Text("emeal.last-scanned")
           .font(.caption.smallCaps())
-          .foregroundColor(.black)
+          .foregroundStyle(.black)
           .padding(.top, 8)
         Text(Formatter.string(for: lastScan, dateStyle: .medium, timeStyle: .short))
           .font(.subheadline)
-          .foregroundColor(.black)
+          .foregroundStyle(.black)
       }
     }
     .padding(.leading)
@@ -32,12 +32,12 @@ struct EmealCardView: View {
     VStack(alignment: .leading) {
       Text("emeal.balance")
         .font(.headline.smallCaps())
-        .foregroundColor(.white)
+        .foregroundStyle(.white)
 
       HStack(alignment: .lastTextBaseline) {
         Text("\(amount, specifier: "%.2f")€")
           .font(.system(size: 50))
-          .foregroundColor(.white)
+          .foregroundStyle(.white)
           .if(amountIsEstimated) {
             $0.italic()
           }
@@ -48,7 +48,7 @@ struct EmealCardView: View {
             },
             label: {
               Image(systemName: "questionmark.circle.fill")
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
             })
         }
       }
@@ -57,10 +57,10 @@ struct EmealCardView: View {
       if !amountIsEstimated {
         Text("emeal.last-transaction")
           .font(.subheadline.smallCaps())
-          .foregroundColor(.white)
+          .foregroundStyle(.white)
         Text("\(lastTransaction, specifier: "%.2f")€")
           .font(.title)
-          .foregroundColor(.white)
+          .foregroundStyle(.white)
       }
     }
     .padding(.leading)
@@ -70,7 +70,7 @@ struct EmealCardView: View {
     ZStack(alignment: .bottomLeading) {
       ZStack(alignment: .topLeading) {
         CampuscardView()
-          .cornerRadius(10)
+          .clipShape(.rect(cornerRadius: 10))
           .shadow(radius: 10)
         mainBody
           .shadow(radius: 1)

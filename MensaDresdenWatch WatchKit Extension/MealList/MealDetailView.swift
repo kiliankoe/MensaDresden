@@ -28,7 +28,7 @@ struct MealDetailView: View {
             ForEach(meal.ingredients, id: \.rawValue) { ingredient in
               Text(ingredient.emoji)
                 .font(.system(size: 30))
-                .accessibility(label: Text(LocalizedStringKey(ingredient.rawValue)))
+                .accessibilityLabel(Text(LocalizedStringKey(ingredient.rawValue)))
             }
           }
           .padding(.horizontal)
@@ -38,7 +38,7 @@ struct MealDetailView: View {
           Text(LocalizedStringKey(String(describing: diet)))
             .font(Font.caption.smallCaps())
             .bold()
-            .foregroundColor(.green)
+            .foregroundStyle(.green)
             .lineLimit(1)
             .padding(.horizontal)
         }
@@ -46,8 +46,8 @@ struct MealDetailView: View {
         if meal.isDinner {
           Image(systemName: "moon.fill")
             .font(.headline)
-            .foregroundColor(.yellow)
-            .accessibility(label: Text("meal.dinner"))
+            .foregroundStyle(.yellow)
+            .accessibilityLabel(Text("meal.dinner"))
         }
 
         Text(meal.allergenStrippedTitle)
@@ -55,7 +55,7 @@ struct MealDetailView: View {
 
         if !passesFilters {
           Text("meal.ingredient-warning")
-            .foregroundColor(.red)
+            .foregroundStyle(.red)
             .padding(.horizontal)
         }
 
@@ -72,11 +72,10 @@ struct MealDetailView: View {
 
 struct MealDetailView_Previews: PreviewProvider {
   static var previews: some View {
-    NavigationView {
-      EmptyView()
+    NavigationStack {
       MealDetailView(meal: Meal.examples[0])
         .environment(Settings())
     }
-    .accentColor(.green)
+    .tint(.green)
   }
 }

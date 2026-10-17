@@ -52,7 +52,7 @@ struct NewsItemView: View {
             timeStyle: .short)
         )
         .font(.caption)
-        .foregroundColor(.gray)
+        .foregroundStyle(.gray)
         Text(newsItem.title)
           .bold()
         Text(newsItem.description)
