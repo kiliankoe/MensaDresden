@@ -135,6 +135,7 @@ let project = Project(
         "MensaDresden/Preview Content/Preview Assets.xcassets",
         "MensaDresden/InfoPlist.xcstrings",
         "MensaCore/Localizable.xcstrings",
+        "MensaCore/PrivacyInfo.xcprivacy",
         "MensaDresden/Resources/FixtureMealImages/**",
       ],
       entitlements: .file(path: "MensaDresden/Mensa Dresden.entitlements"),
@@ -171,6 +172,7 @@ let project = Project(
         "MensaDresdenWatch/Assets.xcassets",
         "MensaDresdenWatch WatchKit Extension/Preview Content/Preview Assets.xcassets",
         "MensaCore/Localizable.xcstrings",
+        "MensaCore/PrivacyInfo.xcprivacy",
       ],
       entitlements: .file(path: "MensaDresdenWatch/MensaDresdenWatch.entitlements"),
       dependencies: [
@@ -197,7 +199,8 @@ let project = Project(
         "MensaCore/**/*.swift",
       ],
       resources: [
-        "MensaCore/Localizable.xcstrings"
+        "MensaCore/Localizable.xcstrings",
+        "MensaCore/PrivacyInfo.xcprivacy",
       ],
       entitlements: .file(path: "MensaWidgets/MensaWidgets.entitlements"),
       dependencies: coreDependencies,

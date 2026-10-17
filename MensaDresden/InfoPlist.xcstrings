@@ -1,7 +1,20 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mensa Dresden"
+          }
+        }
+      }
+    },
     "NFCReaderUsageDescription" : {
+      "comment" : "Privacy - NFC Scan Usage Description",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -90,6 +103,7 @@
       }
     },
     "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location When In Use Usage Description",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
