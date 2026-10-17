@@ -17,6 +17,8 @@ class Feedparser {
       newsItems = .success(try await Self.parse(feedData))
     } catch {
       Logger.newsfeed.error("Error on fetching newsfeed: \(String(describing: error))")
+      // A failed refresh keeps the news already on screen.
+      if case .success = newsItems { return }
       newsItems = .failure(error)
     }
   }

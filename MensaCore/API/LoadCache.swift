@@ -33,6 +33,7 @@ final class LoadCache<Key: Hashable, Value> {
   }
 
   /// Loads `key` unless a successful result younger than `maxAge` exists. `force` loads regardless of age.
+  /// A failed load doesn't replace an earlier successful result.
   /// If a load for `key` is already running, waits for it instead of calling `fetch`.
   func load(_ key: Key, force: Bool = false, fetch: @escaping () async throws -> Value) async {
     if let load = running[key] {
@@ -56,6 +57,8 @@ final class LoadCache<Key: Hashable, Value> {
       // `removeAll()` may have replaced or dropped this load in the meantime.
       guard running[key]?.id == id else { return }
       running[key] = nil
+      // A failure keeps an earlier value on screen. It keeps its date, so it's still reloaded once old.
+      if case .failure = result, case .success = entries[key]?.result { return }
       entries[key] = Entry(result: result, date: now())
     }
     running[key] = RunningLoad(id: id, task: task)

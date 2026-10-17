@@ -293,4 +293,50 @@ struct LoadCacheTests {
     await outdatedLoad.value
     #expect(value(cache.result(for: "a")) == 2)
   }
+
+  // MARK: Failed reloads
+
+  private func isFailure(_ result: LoadingResult<Int>) -> Bool {
+    if case .failure(let error) = result { return error is TestError }
+    return false
+  }
+
+  @Test func failedForcedReloadKeepsEarlierValue() async {
+    let cache = makeCache()
+    await cache.load("a") { 1 }
+    await cache.load("a", force: true) { throw TestError() }
+    #expect(value(cache.result(for: "a")) == 1)
+  }
+
+  @Test func failedReloadOfOldValueKeepsItAndFetchesAgainNextTime() async {
+    let cache = makeCache(maxAge: 60)
+    await cache.load("a") { 1 }
+    clock.advance(by: 61)
+    await cache.load("a") { throw TestError() }
+    #expect(value(cache.result(for: "a")) == 1)
+
+    // The failure must not make the kept value count as fresh.
+    var calls = 0
+    await cache.load("a") {
+      calls += 1
+      return 2
+    }
+    #expect(calls == 1)
+    #expect(value(cache.result(for: "a")) == 2)
+  }
+
+  @Test func failureReplacesEarlierFailure() async {
+    let cache = makeCache()
+    await cache.load("a") { throw TestError() }
+    await cache.load("a", force: true) { throw TestError() }
+    #expect(isFailure(cache.result(for: "a")))
+  }
+
+  @Test func failureAfterRemoveAllIsStored() async {
+    let cache = makeCache()
+    await cache.load("a") { 1 }
+    cache.removeAll()
+    await cache.load("a") { throw TestError() }
+    #expect(isFailure(cache.result(for: "a")))
+  }
 }
