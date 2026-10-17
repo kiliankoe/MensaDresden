@@ -15,10 +15,14 @@ struct NewsfeedView: View {
         },
         listView: { newsItems in
           List(newsItems) { item in
-            NewsItemView(newsItem: item)
-              .onTapGesture {
-                selectedDetail = item.detailURL
-              }
+            Button {
+              selectedDetail = item.detailURL
+            } label: {
+              NewsItemView(newsItem: item)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
           }
           .refreshable {
             await feedparser.fetchNews()

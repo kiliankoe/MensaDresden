@@ -117,39 +117,41 @@ struct SettingsView: View {
           Text("settings.autoload-description")
             .font(.caption)
 
-          Label {
-            HStack {
-              Text("settings.autoload-information")
-              Spacer()
-              DisclosureIndicator()
+          Button {
+            showingAutoloadDetails = true
+          } label: {
+            Label {
+              HStack {
+                Text("settings.autoload-information")
+                Spacer()
+                DisclosureIndicator()
+              }
+              .contentShape(Rectangle())
+            } icon: {
+              Image(systemName: "info.circle")
             }
-            .contentShape(Rectangle())
-          } icon: {
-            Image(systemName: "info.circle")
           }
-          .onTapGesture {
-            showingAutoloadDetails.toggle()
-          }
+          .buttonStyle(.plain)
         }
 
         Section(footer: Text(verbatim: "✌️")) {
-          Label {
-            HStack {
-              Text("info.email")
-              Spacer()
-              DisclosureIndicator()
+          Link(
+            destination: URL(
+              string:
+                "mailto:mensadresden@kilian.io?subject=Feedback%20\(shortVersion)%20(\(version))")!
+          ) {
+            Label {
+              HStack {
+                Text("info.email")
+                Spacer()
+                DisclosureIndicator()
+              }
+              .contentShape(Rectangle())
+            } icon: {
+              Image(systemName: "envelope")
             }
-            .contentShape(Rectangle())
-          } icon: {
-            Image(systemName: "envelope")
           }
-          .onTapGesture {
-            UIApplication.shared.open(
-              URL(
-                string:
-                  "mailto:mensadresden@kilian.io?subject=Feedback%20\(shortVersion)%20(\(version))")!
-            )
-          }
+          .buttonStyle(.plain)
 
           NavigationLink(destination: LicenseView()) {
             Label {

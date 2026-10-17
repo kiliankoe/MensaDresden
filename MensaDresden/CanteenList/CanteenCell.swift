@@ -64,11 +64,13 @@ struct CanteenCell: View {
 
           Spacer()
 
-          Image(systemName: "info.circle")
-            .foregroundStyle(.tint)
-            .onTapGesture {
-              showingSafari.toggle()
-            }
+          // Borderless, so tapping it doesn't also select the row.
+          Button {
+            showingSafari = true
+          } label: {
+            Image(systemName: "info.circle")
+          }
+          .buttonStyle(.borderless)
         }
 
         // Additional information section

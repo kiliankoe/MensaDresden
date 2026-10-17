@@ -32,12 +32,17 @@ struct MealDetailView: View {
     ScrollView {
       VStack(alignment: .leading, spacing: 15) {
         ZStack(alignment: .bottomLeading) {
-          MealImage(meal: meal, contentMode: .fit)
-            .onTapGesture {
-              if !meal.imageIsPlaceholder {
-                self.showingDetailView.toggle()
-              }
+          if meal.imageIsPlaceholder {
+            MealImage(meal: meal, contentMode: .fit)
+          } else {
+            Button {
+              showingDetailView = true
+            } label: {
+              MealImage(meal: meal, contentMode: .fit)
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(meal.allergenStrippedTitle)
+          }
 
           if settings.priceType == .student {
             PriceLabel(price: meal.prices?.students, shadow: 2)
