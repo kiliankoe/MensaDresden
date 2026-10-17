@@ -1,0 +1,19 @@
+name: Format
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  swift-format:
+    runs-on: ubuntu-latest
+    # Matches the Swift version of the Xcode used locally, so both format the same way.
+    container: swift:6.4
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git ls-files -z '*.swift' ':!MensaDresden/L10n.swift' ':!SnapshotHelper.swift' \
+            | xargs -0 swift format lint --strict --parallel
