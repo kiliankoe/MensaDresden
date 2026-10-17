@@ -1,6 +1,6 @@
 import EmealKit
 import SwiftUI
-import Translation
+@preconcurrency import Translation
 
 struct MealCell: View {
   var meal: Meal

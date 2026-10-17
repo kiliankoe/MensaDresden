@@ -3,7 +3,8 @@ import SyndiKit
 import os.log
 
 class Feedparser: ObservableObject {
-  static let stuweNewsfeedURL = URL(string: "https://www.studentenwerk-dresden.de/feeds/news.rss")!
+  nonisolated static let stuweNewsfeedURL = URL(
+    string: "https://www.studentenwerk-dresden.de/feeds/news.rss")!
 
   @Published var newsItems: LoadingResult<[NewsItem]> = .loading
 
@@ -11,29 +12,30 @@ class Feedparser: ObservableObject {
     do {
       Logger.newsfeed.info("Fetching newsfeed data")
       let (feedData, _) = try await URLSession.shared.data(from: Self.stuweNewsfeedURL)
-      let newsfeed = try SynDecoder().decode(feedData)
-      let newsItems = newsfeed.children.map { entry in
-        NewsItem(
-          title: entry.title,
-          description: entry.summary ?? "",
-          date: entry.published ?? Date(),
-          detailURL: entry.url ?? Self.stuweNewsfeedURL,
-          id: entry.id.description
-        )
-      }
-      DispatchQueue.main.async {
-        self.newsItems = .success(newsItems)
-      }
+      newsItems = .success(try await Self.parse(feedData))
     } catch {
       Logger.newsfeed.error("Error on fetching newsfeed: \(String(describing: error))")
-      DispatchQueue.main.async {
-        self.newsItems = .failure(error)
-      }
+      newsItems = .failure(error)
+    }
+  }
+
+  /// Decodes off the main actor, so parsing the feed doesn't block the UI.
+  @concurrent
+  private nonisolated static func parse(_ feedData: Data) async throws -> [NewsItem] {
+    let newsfeed = try SynDecoder().decode(feedData)
+    return newsfeed.children.map { entry in
+      NewsItem(
+        title: entry.title,
+        description: entry.summary ?? "",
+        date: entry.published ?? Date(),
+        detailURL: entry.url ?? stuweNewsfeedURL,
+        id: entry.id.description
+      )
     }
   }
 }
 
-struct NewsItem: Identifiable {
+nonisolated struct NewsItem: Identifiable {
   let title: String
   let description: String
   let date: Date

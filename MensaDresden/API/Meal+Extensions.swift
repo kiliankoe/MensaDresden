@@ -103,8 +103,8 @@ extension Ingredient {
 
 // MARK: Preview Data
 
-extension Meal {
-  static var examples: [Meal] = [
+nonisolated extension Meal {
+  static let examples: [Meal] = [
     Meal(
       id: 1,
       name: "Zucchini-Champignon-Linsenpfanne mit Falafelbällchen",

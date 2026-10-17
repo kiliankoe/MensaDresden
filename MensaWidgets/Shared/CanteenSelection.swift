@@ -1,7 +1,7 @@
 import EmealKit
 import Foundation
 
-enum CanteenSelection {
+nonisolated enum CanteenSelection {
   /// Canteens configured on the widget, falling back to the user's favorites when none are configured.
   static func resolve(
     configuredIDs: [Int], favoriteNames: [String], canteens: [Canteen], limit: Int

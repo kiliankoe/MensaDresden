@@ -1,7 +1,7 @@
 import EmealKit
 import Foundation
 
-enum MealsSchedule {
+nonisolated enum MealsSchedule {
   /// Lunch is over at most canteens by then, so the next day's menu is more relevant.
   static let cutoffHour = 15
 

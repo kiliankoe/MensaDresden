@@ -9,7 +9,7 @@ import Foundation
 
 // swiftlint:disable explicit_type_interface function_parameter_count identifier_name line_length
 // swiftlint:disable nesting type_body_length type_name vertical_whitespace_opening_braces
-internal enum L10n {
+nonisolated internal enum L10n {
   /// Alcohol
   internal static let alcohol = L10n.tr("Localizable", "alcohol")
   /// everything
@@ -233,7 +233,7 @@ internal enum L10n {
 
 // MARK: - Implementation Details
 
-extension L10n {
+nonisolated extension L10n {
   private static func tr(_ table: String, _ key: String, _ args: CVarArg...) -> String {
     let format = BundleToken.bundle.localizedString(forKey: key, value: nil, table: table)
     return String(format: format, locale: Locale.current, arguments: args)
@@ -241,7 +241,7 @@ extension L10n {
 }
 
 // swiftlint:disable convenience_type
-private final class BundleToken {
+nonisolated private final class BundleToken {
   static let bundle: Bundle = {
     #if SWIFT_PACKAGE
     return Bundle.module

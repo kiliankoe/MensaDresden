@@ -27,7 +27,7 @@ struct PriceLabel: View {
   }
 }
 
-private struct PriceLabelShape: Shape {
+nonisolated private struct PriceLabelShape: Shape {
   func path(in rect: CGRect) -> Path {
     var path = Path()
     path.move(to: rect.origin)

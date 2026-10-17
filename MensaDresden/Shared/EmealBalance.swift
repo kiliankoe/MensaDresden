@@ -1,7 +1,7 @@
 import EmealKit
 import Foundation
 
-enum EmealBalance {
+nonisolated enum EmealBalance {
   /// Adds Autoload transactions newer than the last scan to the scanned balance.
   static func estimate(scannedBalance: Double, scanDate: Date?, transactions: [Transaction])
     -> Double

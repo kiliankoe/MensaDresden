@@ -8,7 +8,7 @@ let uiTestVersion = "1.0"
 let uiTestBuildNumber = "1"
 
 let developmentTeam = "HU85FER47E"
-let swiftVersion = "5.0"
+let swiftVersion = "6.0"
 
 let appBundleId = "io.kilian.MensaDresden"
 let watchBundleId = "\(appBundleId).watchkitapp"
@@ -21,6 +21,8 @@ let watchDeploymentTarget = "10.0"
 let sharedSettings: SettingsDictionary = [
   "DEVELOPMENT_TEAM": .string(developmentTeam),
   "SWIFT_VERSION": .string(swiftVersion),
+  "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+  "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
 ]
 
 let appSettings = sharedSettings.merging([
@@ -65,6 +67,8 @@ let uiTestSettings = sharedSettings.merging([
   "CURRENT_PROJECT_VERSION": .string(uiTestBuildNumber),
   "IPHONEOS_DEPLOYMENT_TARGET": .string(uiTestDeploymentTarget),
   "MARKETING_VERSION": .string(uiTestVersion),
+  // XCTestCase's initializers are nonisolated, so a main actor test class can't inherit them.
+  "SWIFT_DEFAULT_ACTOR_ISOLATION": "nonisolated",
   "SWIFT_EMIT_LOC_STRINGS": "NO",
   "TARGETED_DEVICE_FAMILY": "1,2",
 ]) { _, new in new }

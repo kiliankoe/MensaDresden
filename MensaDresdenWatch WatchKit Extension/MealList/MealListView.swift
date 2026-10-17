@@ -37,7 +37,7 @@ struct MealListView_Previews: PreviewProvider {
       MealListView(canteen: Canteen.example)
     }
     .environmentObject(settings)
-    .environmentObject(API())
+    .environmentObject(API(settings: Settings()))
     .accentColor(.green)
   }
 }

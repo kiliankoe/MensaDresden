@@ -1,7 +1,7 @@
 import EmealKit
 import ImageViewerRemote
 import SwiftUI
-import Translation
+@preconcurrency import Translation
 import os.log
 
 struct MealDetailContainerView: View {

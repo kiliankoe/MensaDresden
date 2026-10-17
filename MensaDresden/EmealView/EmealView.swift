@@ -203,7 +203,7 @@ struct EmealView_Previews: PreviewProvider {
     let settings = Settings()
 
     return EmealView()
-      .environmentObject(API())
+      .environmentObject(API(settings: Settings()))
       .environmentObject(settings)
   }
 }

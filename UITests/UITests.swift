@@ -4,7 +4,8 @@ class UITests: XCTestCase {
 
   var app: XCUIApplication!
 
-  override func setUpWithError() throws {
+  @MainActor
+  override func setUp() async throws {
     continueAfterFailure = false
 
     app = XCUIApplication()
@@ -14,6 +15,7 @@ class UITests: XCTestCase {
     app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
   }
 
+  @MainActor
   func testFavoriteCanteen() throws {
     app.launch()
 
@@ -30,6 +32,7 @@ class UITests: XCTestCase {
     XCTAssertTrue(favoriteCanteens.exists)
   }
 
+  @MainActor
   func testShowAutoloadTransactions() {
     app.launch()
 

@@ -4,7 +4,7 @@ import SwiftUI
 import WidgetKit
 import os.log
 
-struct EmealEntry: TimelineEntry {
+nonisolated struct EmealEntry: TimelineEntry {
   let date: Date
   /// Nil until the card has been scanned in the app.
   let scanDate: Date?
@@ -15,7 +15,7 @@ struct EmealEntry: TimelineEntry {
     date: Date(), scanDate: Date(), balance: 12.34, isEstimated: false)
 }
 
-struct EmealProvider: TimelineProvider {
+nonisolated struct EmealProvider: TimelineProvider {
   func placeholder(in context: Context) -> EmealEntry {
     .placeholder
   }
@@ -25,10 +25,13 @@ struct EmealProvider: TimelineProvider {
       completion(.placeholder)
       return
     }
+    // WidgetKit accepts its completion handlers on any thread.
+    nonisolated(unsafe) let completion = completion
     Task { completion(await entry()) }
   }
 
   func getTimeline(in context: Context, completion: @escaping (Timeline<EmealEntry>) -> Void) {
+    nonisolated(unsafe) let completion = completion
     Task {
       let entry = await entry()
       // Autoload transactions show up with a delay after paying, so frequent refreshes add little.

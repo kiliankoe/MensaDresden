@@ -84,6 +84,6 @@ struct ContentView_Previews: PreviewProvider {
 
     return CanteenListView()
       .environmentObject(settings)
-      .environmentObject(API())
+      .environmentObject(API(settings: Settings()))
   }
 }

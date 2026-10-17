@@ -1,7 +1,7 @@
 import EmealKit
 import Foundation
 
-enum FixtureData {
+nonisolated enum FixtureData {
   // MARK: - Canteens
 
   static let canteens: [Canteen] = [

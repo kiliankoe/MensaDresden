@@ -2,7 +2,7 @@ import EmealKit
 import Foundation
 
 /// Data access for the widgets, honoring the app's fixture data mode so screenshots and previews are stable.
-enum WidgetData {
+nonisolated enum WidgetData {
   private static var usesFixtureData: Bool {
     UserDefaults.mensaDresdenGroup.string(forKey: "appDataMode") == AppDataMode.fixtures.rawValue
   }

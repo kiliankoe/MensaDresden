@@ -1,7 +1,9 @@
 import Foundation
 
-extension UserDefaults {
-  static var mensaDresdenGroup = UserDefaults(suiteName: "group.io.kilian.MensaDresden")!
+nonisolated extension UserDefaults {
+  // UserDefaults is documented as thread-safe, but not marked Sendable.
+  nonisolated(unsafe) static let mensaDresdenGroup = UserDefaults(
+    suiteName: "group.io.kilian.MensaDresden")!
 
   func moveValues(forKeys keys: [String], to destination: UserDefaults) {
     for key in keys {

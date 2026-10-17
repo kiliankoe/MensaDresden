@@ -1,11 +1,11 @@
 import XCTest
 
-@MainActor
 class Screenshots: XCTestCase {
 
   var app: XCUIApplication!
 
-  override func setUpWithError() throws {
+  @MainActor
+  override func setUp() async throws {
     continueAfterFailure = false
 
     app = XCUIApplication()
@@ -21,6 +21,7 @@ class Screenshots: XCTestCase {
     ]
   }
 
+  @MainActor
   func testTakeScreenshots() throws {
     setupSnapshot(app)
     app.launch()

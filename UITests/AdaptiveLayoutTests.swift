@@ -6,7 +6,8 @@ class AdaptiveLayoutTests: XCTestCase {
 
   var app: XCUIApplication!
 
-  override func setUpWithError() throws {
+  @MainActor
+  override func setUp() async throws {
     continueAfterFailure = false
 
     app = XCUIApplication()
@@ -16,10 +17,12 @@ class AdaptiveLayoutTests: XCTestCase {
     app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
   }
 
+  @MainActor
   private var placeholder: XCUIElement {
     app.descendants(matching: .any)["canteens.placeholder"]
   }
 
+  @MainActor
   private func requireSizeClass(_ sizeClass: XCUIElement.SizeClass) throws {
     if app.windowSizeClass != sizeClass {
       throw XCTSkip(
@@ -29,6 +32,7 @@ class AdaptiveLayoutTests: XCTestCase {
   }
 
   /// The meal list's navigation title is assumed to be the canteen name.
+  @MainActor
   private func assertShowsMeals(
     of canteen: String, file: StaticString = #filePath, line: UInt = #line
   ) {
@@ -39,6 +43,7 @@ class AdaptiveLayoutTests: XCTestCase {
       file: file, line: line)
   }
 
+  @MainActor
   func testRegularWidthShowsListAndDetailSideBySide() throws {
     app.launch()
     try requireSizeClass(.regular)
@@ -63,6 +68,7 @@ class AdaptiveLayoutTests: XCTestCase {
     XCTAssertTrue(neueMensa.isHittable, "Canteen list should stay visible")
   }
 
+  @MainActor
   func testCompactWidthPushesAndPopsMealList() throws {
     app.launch()
     try requireSizeClass(.compact)
@@ -84,6 +90,7 @@ class AdaptiveLayoutTests: XCTestCase {
     XCTAssertFalse(placeholder.exists)
   }
 
+  @MainActor
   func testDeepLinkShowsCanteen() throws {
     guard #available(iOS 16.4, *) else {
       throw XCTSkip("Opening URLs from UI tests requires iOS 16.4")
@@ -104,6 +111,7 @@ class AdaptiveLayoutTests: XCTestCase {
     }
   }
 
+  @MainActor
   func testMealListToolbarIsReachable() throws {
     app.launch()
 

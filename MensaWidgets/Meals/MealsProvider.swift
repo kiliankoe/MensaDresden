@@ -4,7 +4,7 @@ import UIKit
 import WidgetKit
 import os.log
 
-struct MealsEntry: TimelineEntry {
+nonisolated struct MealsEntry: TimelineEntry {
   struct Section: Identifiable {
     enum Content {
       case meals(day: Date, meals: [Meal])
@@ -41,7 +41,7 @@ struct MealsEntry: TimelineEntry {
   )
 }
 
-struct MealsProvider: AppIntentTimelineProvider {
+nonisolated struct MealsProvider: AppIntentTimelineProvider {
   func placeholder(in context: Context) -> MealsEntry {
     .placeholder
   }
@@ -193,7 +193,7 @@ struct MealsProvider: AppIntentTimelineProvider {
   }
 }
 
-extension MealsEntry.Section {
+nonisolated extension MealsEntry.Section {
   var meals: [Meal] {
     if case .meals(_, let meals) = content { return meals }
     return []
@@ -211,7 +211,7 @@ extension MealsEntry.Section {
   }
 }
 
-extension WidgetFamily {
+nonisolated extension WidgetFamily {
   var canteenLimit: Int {
     switch self {
     case .systemLarge, .systemExtraLarge: return 3

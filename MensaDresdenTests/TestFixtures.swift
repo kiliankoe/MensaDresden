@@ -30,7 +30,7 @@ func withTemporaryDefaults<T>(_ body: (UserDefaults) throws -> T) rethrows -> T 
 }
 
 /// Note texts in the format the Studentenwerk API uses, which EmealKit parses.
-enum Notes {
+nonisolated enum Notes {
   static let vegan = "Menü ist vegan"
   static let vegetarian = "Menü ist vegetarisch"
 

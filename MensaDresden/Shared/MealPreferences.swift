@@ -1,7 +1,7 @@
 import EmealKit
 import Foundation
 
-enum DietType: String, CaseIterable, Identifiable {
+nonisolated enum DietType: String, CaseIterable, Identifiable {
   case all
   case vegetarian
   case vegan
@@ -12,7 +12,7 @@ enum DietType: String, CaseIterable, Identifiable {
 }
 
 /// The user's diet and ingredient/allergen blocklist, readable without `Settings` so the widgets can use it.
-struct MealPreferences: Equatable {
+nonisolated struct MealPreferences: Equatable {
   var diet: DietType
   var unwantedIngredients: [Ingredient]
   var unwantedAllergens: [Allergen]

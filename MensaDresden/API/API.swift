@@ -19,7 +19,7 @@ class API: ObservableObject {
     dataMode == .fixtures
   }
 
-  init(settings: Settings = Settings()) {
+  init(settings: Settings) {
     self.settings = settings
     self.launchDataModeOverride = AppDataMode.from(
       launchEnvironment: ProcessInfo.processInfo.environment)
