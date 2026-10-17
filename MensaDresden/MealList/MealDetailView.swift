@@ -84,13 +84,12 @@ struct MealDetailView: View {
                     target: Locale.current.language
                   )
                 ) { session in
-                  Task { @MainActor in
-                    do {
-                      let response = try await session.translate(meal.allergenStrippedTitle)
-                      translatedText = response.targetText
-                    } catch {
-                      // Translation failed, keep original text
-                    }
+                  // Awaited here instead of in a new task, so the translation ends with the view.
+                  do {
+                    let response = try await session.translate(meal.allergenStrippedTitle)
+                    translatedText = response.targetText
+                  } catch {
+                    // Translation failed, keep original text
                   }
                 }
             } else {

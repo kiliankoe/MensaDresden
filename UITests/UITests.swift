@@ -43,6 +43,8 @@ class UITests: XCTestCase {
 
     app.navigate(to: .emeal)
     XCTAssertFalse(autoloadHint.exists)
-    XCTAssertTrue(app.staticTexts["Surfing Paradise"].waitForExistence(timeout: 10))
+    XCTAssertTrue(
+      app.collectionViews.matching(identifier: "transaction-list").firstMatch
+        .waitForExistence(timeout: 10))
   }
 }

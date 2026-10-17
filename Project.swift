@@ -16,7 +16,7 @@ let widgetsBundleId = "\(appBundleId).widgets"
 
 let appDeploymentTarget = "17.0"
 let uiTestDeploymentTarget = "15.2"
-let watchDeploymentTarget = "9.0"
+let watchDeploymentTarget = "10.0"
 
 let sharedSettings: SettingsDictionary = [
   "DEVELOPMENT_TEAM": .string(developmentTeam),
@@ -92,7 +92,7 @@ let project = Project(
       url: "https://github.com/kishikawakatsumi/KeychainAccess.git",
       requirement: .upToNextMajor(from: "4.2.2")),
     .remote(
-      url: "https://github.com/kiliankoe/EmealKit.git", requirement: .upToNextMajor(from: "0.12.0")),
+      url: "https://github.com/kiliankoe/EmealKit.git", requirement: .upToNextMajor(from: "0.13.0")),
   ],
   settings: .settings(
     base: [
@@ -164,6 +164,7 @@ let project = Project(
         "MensaDresden/API/AppDataMode.swift",
         "MensaDresden/API/Canteen+Example.swift",
         "MensaDresden/API/FixtureData.swift",
+        "MensaDresden/API/LoadCache.swift",
         "MensaDresden/API/LoadingResult.swift",
         "MensaDresden/API/Meal+Extensions.swift",
         "MensaDresden/EmealView/CardserviceErrorWrapper.swift",
@@ -250,6 +251,8 @@ let project = Project(
       // Compiles the shared logic directly instead of hosting the app, so tests run without launching it.
       sources: [
         "MensaDresdenTests/**/*.swift",
+        "MensaDresden/API/LoadCache.swift",
+        "MensaDresden/API/LoadingResult.swift",
         "MensaDresden/Extensions/UserDefaults.swift",
         "MensaDresden/Shared/EmealBalance.swift",
         "MensaDresden/Shared/MealPreferences.swift",

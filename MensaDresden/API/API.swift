@@ -24,14 +24,17 @@ class API: ObservableObject {
     self.launchDataModeOverride = AppDataMode.from(
       launchEnvironment: ProcessInfo.processInfo.environment)
 
+    mealCache.onChange = { [weak self] in self?.objectWillChange.send() }
+    transactionCache.onChange = { [weak self] in self?.objectWillChange.send() }
+
     Task {
       await loadCanteens()
     }
   }
 
   func reloadDataSource() {
-    cachedMeals = [:]
-    cachedTransactions = nil
+    mealCache.removeAll()
+    transactionCache.removeAll()
 
     Task {
       await loadCanteens()
@@ -68,75 +71,49 @@ class API: ObservableObject {
 
   // MARK: Meals
 
-  private struct MealCacheKey: Hashable {
+  struct MealCacheKey: Hashable {
     let canteenId: Int
     let date: Date
   }
 
-  private var cachedMeals: [MealCacheKey: CachedResult<[Meal]>] = [:]
+  // Meals are reloaded after two minutes, since they can sell out during the day.
+  private let mealCache = LoadCache<MealCacheKey, [Meal]>(maxAge: 2 * 60)
 
-  private func cache(result: Result<[Meal], Error>, for canteenId: Int, on date: Date) {
-    let key = MealCacheKey(canteenId: canteenId, date: date)
-    self.cachedMeals[key] = CachedResult(result: result)
-    self.objectWillChange.send()
-  }
+  /// Loads meals unless a result younger than two minutes is cached. `force` reloads regardless.
+  func loadMeals(for canteenId: Int, on date: Date, force: Bool = false) async {
+    let fixtureMode = usesFixtureData
+    await mealCache.load(MealCacheKey(canteenId: canteenId, date: date), force: force) {
+      Logger.api.info("Loading meals for canteen \(canteenId) on \(date)")
 
-  func loadMeals(for canteenId: Int, on date: Date) async {
-    Logger.api.info("Loading meals for canteen \(canteenId) on \(date)")
+      if fixtureMode {
+        let fixtureMeals = FixtureData.meals(for: canteenId)
+        Logger.api.info("Successfully loaded \(fixtureMeals.count) fixture meals")
+        return fixtureMeals
+      }
 
-    if usesFixtureData {
-      let fixtureMeals = FixtureData.meals(for: canteenId)
-      Logger.api.info("Successfully loaded \(fixtureMeals.count) fixture meals")
-      cache(result: .success(fixtureMeals), for: canteenId, on: date)
-      return
-    }
-
-    do {
-      let meals = try await Meal.for(canteen: canteenId, on: date)
-      Logger.api.info("Successfully loaded \(meals.count) meals")
-      cache(result: .success(meals), for: canteenId, on: date)
-    } catch {
-      Logger.api.error("Failed loading meals: \(String(describing: error))")
-      cache(result: .failure(error), for: canteenId, on: date)
-      track(
-        error: error, signalType: .apiFailedMealLoading,
-        with: [
-          "canteenID": String(canteenId),
-          "date": Formatter.string(for: date, format: .yearMonthDay),
-        ])
+      do {
+        let meals = try await Meal.for(canteen: canteenId, on: date)
+        Logger.api.info("Successfully loaded \(meals.count) meals")
+        return meals
+      } catch {
+        Logger.api.error("Failed loading meals: \(String(describing: error))")
+        self.track(
+          error: error, signalType: .apiFailedMealLoading,
+          with: [
+            "canteenID": String(canteenId),
+            "date": Formatter.string(for: date, format: .yearMonthDay),
+          ])
+        throw error
+      }
     }
   }
 
-  /// Get a list of meals available at a canteen on a date. Returns a cached result for two minutes before polling the API again.
-  /// - Parameters:
-  ///   - canteenId: ID of the canteen
-  ///   - date: Date
-  /// - Returns: List of meals wrapped in a `LoadingResult`
+  /// Meals available at a canteen on a date, as far as they have been loaded with `loadMeals(for:on:force:)`.
   func meals(for canteenId: Int, on date: Date) -> LoadingResult<[Meal]> {
-    #warning("This has the same bug as the transactions, multiple requests being fired.")
-    let key = MealCacheKey(canteenId: canteenId, date: date)
-    Logger.api.info("Getting meals for canteen \(canteenId) on \(date)")
-    guard var previousResult = cachedMeals[key] else {
-      Task {
-        await loadMeals(for: canteenId, on: date)
-      }
-      return .loading
-    }
-    Logger.api.info("Found previously cached result")
-    if previousResult.isOlder(than: 2 * 60) {
-      Logger.api.info("Previously cached result is stale, reloading.")
-      Task {
-        await loadMeals(for: canteenId, on: date)
-      }
-    }
-
-    // Sort meals
-    if case .success(let meals) = previousResult.result {
-      let sortedMeals = meals.sorted(by: mealComparator())
-      previousResult.result = .success(sortedMeals)
-    }
-
-    return LoadingResult(from: previousResult.result)
+    let result = mealCache.result(for: MealCacheKey(canteenId: canteenId, date: date))
+    // Sorted on every read, since the order depends on the time of day and the user's preferences.
+    guard case .success(let meals) = result else { return result }
+    return .success(meals.sorted(by: mealComparator()))
   }
 
   private func mealComparator() -> (Meal, Meal) -> Bool {
@@ -177,47 +154,42 @@ class API: ObservableObject {
 
   // MARK: Transactions
 
-  private var cachedTransactions: CachedResult<[Transaction]>?
+  // Each load logs in to the Cardservice, which rate limits logins.
+  private let transactionCache = LoadCache<String, [Transaction]>(maxAge: 10 * 60)
 
-  private func cache(result: Result<[Transaction], Error>) {
-    cachedTransactions = CachedResult(result: result)
-    self.objectWillChange.send()
-  }
+  /// Loads transactions unless a result younger than ten minutes is cached. `force` reloads regardless.
+  func loadTransactions(cardnumber: String, password: String, force: Bool = false) async {
+    let fixtureMode = usesFixtureData
+    await transactionCache.load(cardnumber, force: force) {
+      Logger.api.info("Loading transactions for \(cardnumber, privacy: .private)")
+      if fixtureMode || (cardnumber == "appledemo" && password == "appledemo") {
+        Logger.api.info("Returning example transactions")
+        return Transaction.extensiveExampleValues.reversed()
+      }
 
-  func loadTransactions(cardnumber: String, password: String) async {
-    Logger.api.info("Loading transactions for \(cardnumber, privacy: .private)")
-    if usesFixtureData || (cardnumber == "appledemo" && password == "appledemo") {
-      Logger.api.info("Returning example transactions")
-      cache(result: .success(Transaction.extensiveExampleValues.reversed()))
-      return
-    }
+      let calendar = Calendar(identifier: .gregorian)
+      let hundredEightyDaysAgo = calendar.date(byAdding: .day, value: -180, to: Date()) ?? Date()
 
-    let calendar = Calendar(identifier: .gregorian)
-    guard let hundredEightyDaysAgo = calendar.date(byAdding: .day, value: -180, to: Date()) else {
-      return
-    }
-
-    do {
-      let card = try await Cardservice.login(username: cardnumber, password: password)
-      let transactions = try await card.transactions(begin: hundredEightyDaysAgo)
-      Logger.api.info("Successfully loaded \(transactions.count) transactions")
-      cache(result: .success(transactions.reversed()))
-    } catch {
-      Logger.api.error("Failed loading transactions: \(String(describing: error))")
-      track(error: error, signalType: .apiFailedAutoloadTransactionsLoading)
-
-      guard let cardserviceError = error as? CardserviceError else { return }
-      let wrappedError = CardserviceErrorWrapper(error: cardserviceError)
-      cache(result: .failure(wrappedError))
+      do {
+        let card = try await Cardservice.login(username: cardnumber, password: password)
+        let transactions = try await card.transactions(begin: hundredEightyDaysAgo)
+        Logger.api.info("Successfully loaded \(transactions.count) transactions")
+        return transactions.reversed()
+      } catch {
+        Logger.api.error("Failed loading transactions: \(String(describing: error))")
+        self.track(error: error, signalType: .apiFailedAutoloadTransactionsLoading)
+        if let cardserviceError = error as? CardserviceError {
+          throw CardserviceErrorWrapper(error: cardserviceError)
+        }
+        throw error
+      }
     }
   }
 
-  /// Get a list of transactions.
-  /// - Returns: List of transactions wrapped in a `LoadingResult`
+  /// Transactions of the card in the Autoload settings, as far as they have been loaded with
+  /// `loadTransactions(cardnumber:password:force:)`.
   func transactions() -> LoadingResult<[Transaction]> {
-    Logger.api.info("Getting cached transactions")
-    guard let result = cachedTransactions?.result else { return .loading }
-    return LoadingResult(from: result)
+    transactionCache.result(for: settings.autoloadCardnumber ?? "")
   }
 
   // MARK: Error Analytics

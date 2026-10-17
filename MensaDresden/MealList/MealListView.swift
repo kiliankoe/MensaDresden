@@ -3,7 +3,7 @@ import SwiftUI
 import os.log
 
 struct MealListView: View {
-  @State var canteen: Canteen
+  let canteen: Canteen
 
   @EnvironmentObject var api: API
   @EnvironmentObject var settings: Settings

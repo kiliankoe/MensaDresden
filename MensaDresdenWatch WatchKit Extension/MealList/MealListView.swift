@@ -2,7 +2,7 @@ import EmealKit
 import SwiftUI
 
 struct MealListView: View {
-  @State var canteen: Canteen
+  let canteen: Canteen
 
   @EnvironmentObject var api: API
 

@@ -13,24 +13,6 @@ class Settings: ObservableObject {
     Self.migrateSettingsToAppGroup()
     Self.migrateBlocklistsToAppGroup()
 
-    $autoloadCardnumber
-      .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
-      .sink { [weak self] newValue in
-        if let newValue {
-          self?.keychain.autoloadCardnumber = newValue
-        }
-      }
-      .store(in: &cancelSet)
-
-    $autoloadPassword
-      .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
-      .sink { [weak self] newValue in
-        if let newValue {
-          self?.keychain.autoloadPassword = newValue
-        }
-      }
-      .store(in: &cancelSet)
-
     migrateAutoloadCredentials()
     migrateAutoloadCredentialsToAppGroup()
 
@@ -41,6 +23,24 @@ class Settings: ObservableObject {
     if let password = keychain.autoloadPassword {
       self.autoloadPassword = password
     }
+
+    // Subscribed after loading and without the current value, so only later changes are written back.
+    // Writing nil deletes the item, which `resetAll()` relies on.
+    $autoloadCardnumber
+      .dropFirst()
+      .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
+      .sink { [weak self] newValue in
+        self?.keychain.autoloadCardnumber = newValue
+      }
+      .store(in: &cancelSet)
+
+    $autoloadPassword
+      .dropFirst()
+      .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
+      .sink { [weak self] newValue in
+        self?.keychain.autoloadPassword = newValue
+      }
+      .store(in: &cancelSet)
   }
 
   private var cancelSet: Set<AnyCancellable> = []

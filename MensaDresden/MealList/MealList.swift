@@ -4,6 +4,7 @@ import SwiftyHolidays
 
 struct MealList: View {
   @EnvironmentObject var api: API
+  @Environment(\.scenePhase) private var scenePhase
 
   var canteen: Canteen
   var date: Date
@@ -34,7 +35,7 @@ struct MealList: View {
       noDataMessage: noDataMessage,
       noDataSubtitle: noDataSubtitle,
       retryAction: {
-        Task { await self.api.loadMeals(for: self.canteen.id, on: self.date) }
+        Task { await self.api.loadMeals(for: self.canteen.id, on: self.date, force: true) }
       },
       listView: { meals in
         List(meals) { meal in
@@ -52,10 +53,18 @@ struct MealList: View {
         .listStyle(PlainListStyle())
         .accessibilityIdentifier("meal-list")
         .refreshable {
-          await api.loadMeals(for: canteen.id, on: date)
+          await api.loadMeals(for: canteen.id, on: date, force: true)
         }
       }
     )
+    .task(id: API.MealCacheKey(canteenId: canteen.id, date: date)) {
+      await api.loadMeals(for: canteen.id, on: date)
+    }
+    // A list left open in the background is otherwise only reloaded when it appears again.
+    .onChange(of: scenePhase) { _, phase in
+      guard phase == .active else { return }
+      Task { await api.loadMeals(for: canteen.id, on: date) }
+    }
   }
 }
 

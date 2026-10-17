@@ -6,8 +6,9 @@ import os.log
 struct EmealView: View {
   @EnvironmentObject var api: API
   @EnvironmentObject var settings: Settings
+  @Environment(\.scenePhase) private var scenePhase
 
-  @ObservedObject var emeal = ObservableEmeal()
+  @StateObject private var emeal = ObservableEmeal()
 
   @State private var showingSafari = false
   @State private var selectedTab: EmealTab = .transactions
@@ -117,7 +118,7 @@ struct EmealView: View {
                 result: api.transactions(),
                 noDataMessage: "emeal.no-transactions",
                 retryAction: {
-                  Task { await self.loadTransactions() }
+                  Task { await self.loadTransactions(force: true) }
                 },
                 listView: { transactions in
                   List(transactions, id: \.id) { transaction in
@@ -144,8 +145,9 @@ struct EmealView: View {
                     }
                   }
                   .listStyle(PlainListStyle())
+                  .accessibilityIdentifier("transaction-list")
                   .refreshable {
-                    await self.loadTransactions()
+                    await self.loadTransactions(force: true)
                   }
                 }
               )
@@ -155,7 +157,7 @@ struct EmealView: View {
               result: api.transactions(),
               noDataMessage: "emeal.no-transactions",
               retryAction: {
-                Task { await self.loadTransactions() }
+                Task { await self.loadTransactions(force: true) }
               },
               listView: { transactions in
                 EmealStatisticsView(transactions: transactions)
@@ -178,16 +180,21 @@ struct EmealView: View {
     .task {
       await loadTransactions()
     }
+    // A view left open in the background is otherwise only reloaded when it appears again.
+    .onChange(of: scenePhase) { _, phase in
+      guard phase == .active else { return }
+      Task { await loadTransactions() }
+    }
     .onAppear {
       Logger.breadcrumb.info("Appear EmealView")
     }
   }
 
-  func loadTransactions() async {
+  func loadTransactions(force: Bool = false) async {
     guard let cardnumber = settings.autoloadCardnumber,
       let password = settings.autoloadPassword
     else { return }
-    await api.loadTransactions(cardnumber: cardnumber, password: password)
+    await api.loadTransactions(cardnumber: cardnumber, password: password, force: force)
   }
 }
 

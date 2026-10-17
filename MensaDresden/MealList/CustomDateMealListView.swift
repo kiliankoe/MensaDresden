@@ -3,7 +3,7 @@ import SwiftUI
 import os.log
 
 struct CustomDateMealListView: View {
-  @State var canteen: Canteen
+  let canteen: Canteen
   var selectedDate: Date
 
   var navigationTitle: String {
