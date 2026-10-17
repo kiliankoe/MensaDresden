@@ -1,7 +1,7 @@
 import EmealKit
-import ImageViewerRemote
 import SwiftUI
 @preconcurrency import Translation
+import Zoomable
 import os.log
 
 struct MealDetailContainerView: View {
@@ -148,19 +148,44 @@ struct MealDetailView: View {
     .toolbar {
       ShareLink(item: meal.url, subject: Text(meal.allergenStrippedTitle))
     }
-    .overlay(
-      ImageViewerRemote(
-        imageURL: .constant(meal.image.absoluteString),
-        viewerShown: $showingDetailView,
-        aspectRatio: nil,
-        disableCache: nil,
-        caption: nil,
-        closeButtonTopRight: nil
-      )
-    )
+    .sheet(isPresented: $showingDetailView) {
+      ZoomableMealImage(url: meal.image, title: meal.allergenStrippedTitle)
+    }
     .onAppear {
       Logger.breadcrumb.info("Appear MealDetailView for \(meal.id) \(meal.allergenStrippedTitle)")
     }
+  }
+}
+
+/// Swiped down to close. Zoomable only pans while zoomed in, so it doesn't block that swipe.
+private struct ZoomableMealImage: View {
+  let url: URL
+  let title: String
+
+  var body: some View {
+    AsyncImage(url: url) { phase in
+      switch phase {
+      case .success(let image):
+        // Applied to the loaded image, since Zoomable measures its content once on appear.
+        image
+          .resizable()
+          .scaledToFit()
+          .zoomable()
+          .accessibilityLabel(title)
+          .accessibilityIgnoresInvertColors()
+      case .failure:
+        Image(systemName: "photo")
+          .font(.largeTitle)
+          .foregroundStyle(.secondary)
+      default:
+        ProgressView()
+      }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .presentationBackground(.black)
+    .presentationDragIndicator(.visible)
+    // Keeps the spinner and drag indicator visible on the black background.
+    .environment(\.colorScheme, .dark)
   }
 }
 

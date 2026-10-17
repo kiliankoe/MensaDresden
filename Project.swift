@@ -83,8 +83,7 @@ let commonDependencies: [TargetDependency] = [
 /// Packages the code in all of MensaCore/ uses.
 let coreDependencies: [TargetDependency] =
   commonDependencies + [
-    .package(product: "KeychainItem"),
-    .package(product: "TelemetryDeck"),
+    .package(product: "TelemetryDeck")
   ]
 
 let project = Project(
@@ -102,11 +101,6 @@ let project = Project(
       url: "https://github.com/TelemetryDeck/SwiftSDK",
       requirement: .upToNextMajor(from: "2.14.2")),
     .remote(
-      url: "https://github.com/Jake-Short/swiftui-image-viewer.git",
-      requirement: .upToNextMajor(from: "2.0.0")),
-    .remote(
-      url: "https://github.com/objcio/keychain-item", requirement: .upToNextMajor(from: "0.1.0")),
-    .remote(
       url: "https://github.com/brightdigit/SyndiKit.git", requirement: .upToNextMajor(from: "0.2.0")
     ),
     .remote(
@@ -117,6 +111,10 @@ let project = Project(
       requirement: .upToNextMajor(from: "4.2.2")),
     .remote(
       url: "https://github.com/kiliankoe/EmealKit.git", requirement: .upToNextMajor(from: "0.14.0")),
+    // Zoomable publishes no version tags.
+    .remote(
+      url: "https://github.com/ryohey/Zoomable.git",
+      requirement: .revision("27463744a1c82e550959703153bd6f3c62fef906")),
   ],
   settings: .settings(
     base: [
@@ -147,9 +145,9 @@ let project = Project(
       dependencies: [
         .target(name: "MensaDresdenWatch"),
         .target(name: "MensaWidgets"),
-        .package(product: "ImageViewerRemote"),
         .package(product: "SwiftyHolidays"),
         .package(product: "SyndiKit"),
+        .package(product: "Zoomable"),
       ] + coreDependencies,
       settings: .settings(base: appSettings)
     ),

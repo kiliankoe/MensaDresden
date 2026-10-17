@@ -1,7 +1,6 @@
 import EmealKit
 import Foundation
 import KeychainAccess
-import KeychainItem
 import Observation
 import os.log
 
@@ -16,7 +15,6 @@ class Settings {
   init() {
     Self.migrateSettingsToAppGroup()
     Self.migrateBlocklistsToAppGroup()
-    Self.migrateAutoloadCredentials(to: keychain)
     Self.migrateAutoloadCredentialsToAppGroup(keychain)
 
     // Assigning in init skips `didSet`, so nothing is written back.
@@ -60,22 +58,6 @@ class Settings {
 
     UserDefaults.standard.moveValues(
       forKeys: ["ingredientBlacklist", "allergenBlacklist"], to: .mensaDresdenGroup)
-  }
-
-  // Credentials used to be stored with KeychainItem, which behaved weirdly.
-  private static func migrateAutoloadCredentials(to keychain: Keychain) {
-    let migratedKey = "autoloadCredentialsMigratedFromKeychainItem"
-    defer { UserDefaults.standard.setValue(true, forKey: migratedKey) }
-    guard !UserDefaults.standard.bool(forKey: migratedKey) else { return }
-
-    @KeychainItem(account: "stuwedd.autoload.cardnumber") var legacyCardnumber: String?
-    @KeychainItem(account: "stuwedd.autoload.password") var legacyPassword: String?
-    if let legacyCardnumber {
-      keychain.autoloadCardnumber = legacyCardnumber
-    }
-    if let legacyPassword {
-      keychain.autoloadPassword = legacyPassword
-    }
   }
 
   // Credentials used to be stored in the app's default keychain access group, which the widgets can't read.
