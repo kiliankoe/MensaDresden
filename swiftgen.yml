@@ -15,4 +15,4 @@
      - MensaDresden/en.lproj/Localizable.strings
    outputs:
      - templateName: structured-swift5
-       output: MensaDresden/L10n.swift
+       output: MensaCore/L10n.swift

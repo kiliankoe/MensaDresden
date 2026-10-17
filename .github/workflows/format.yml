@@ -15,5 +15,5 @@ jobs:
       - name: Lint
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git ls-files -z '*.swift' ':!MensaDresden/L10n.swift' ':!SnapshotHelper.swift' \
+          git ls-files -z '*.swift' ':!MensaCore/L10n.swift' ':!SnapshotHelper.swift' \
             | xargs -0 swift format lint --strict --parallel

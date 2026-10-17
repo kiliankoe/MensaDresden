@@ -40,13 +40,17 @@ MENSA_DATA_MODE=fixtures
 
 This is what the screenshot UI tests use, so screenshots are independent of live API timing (weekends, holidays, current serving windows).
 
+### Shared code
+
+`MensaCore/` holds the code that the app, the watch app, the widgets and the unit tests share. Each of these targets compiles it as part of its own sources, so it is not a separate module and needs no `public` modifiers. The packages it uses are listed once as `coreDependencies` in `Project.swift`.
+
 ### Widgets
 
 The `MensaWidgets` extension reads the user's settings, favorites, last Emeal scan and Autoload credentials through the `group.io.kilian.MensaDresden` app group, which is shared by its user defaults suite and keychain access group. Anything a widget needs therefore has to be stored there. Widgets follow the fixture data mode setting in the app, but not the `MENSA_DATA_MODE` launch override.
 
 ### Unit tests
 
-`MensaDresdenTests` covers the logic shared between the app and the widgets. It compiles those source files directly instead of hosting the app:
+`MensaDresdenTests` tests parts of `MensaCore/` and the widgets' shared logic. It compiles those sources directly instead of hosting the app:
 
 ```bash
 xcodebuild test -workspace MensaDresden.xcworkspace -scheme MensaDresden \

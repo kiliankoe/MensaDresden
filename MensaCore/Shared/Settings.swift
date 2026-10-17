@@ -6,6 +6,8 @@ import Observation
 import os.log
 
 /// User settings, stored in the app group so the widgets can read them.
+/// Only the apps create it: `init` migrates the app's own standard defaults and keychain items, so the widgets read
+/// the stored values directly instead.
 @Observable
 class Settings {
   @ObservationIgnored let keychain = Keychain.autoload
