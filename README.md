@@ -42,7 +42,7 @@ This is what the screenshot UI tests use, so screenshots are independent of live
 
 ### Shared code
 
-`MensaCore/` holds the code that the app, the watch app, the widgets and the unit tests share. It also holds `Localizable.xcstrings`, the String Catalog of the apps and widgets. Each of these targets compiles it as part of its own sources, so it is not a separate module and needs no `public` modifiers. The packages it uses are listed once as `coreDependencies` in `Project.swift`.
+`MensaCore/` holds the code that the app, the watch app and the unit tests share. The widgets only compile `MensaCore/Common/`, so they don't link the packages the rest needs, such as TelemetryDeck. Each of these targets compiles the code as part of its own sources, so it is not a separate module and needs no `public` modifiers. `Project.swift` lists the packages once, as `commonDependencies` and `coreDependencies`. `MensaCore/` also holds `Localizable.xcstrings`, the String Catalog of the apps and widgets.
 
 ### Widgets
 

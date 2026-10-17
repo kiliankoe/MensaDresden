@@ -74,13 +74,18 @@ let uiTestSettings = sharedSettings.merging([
   "TARGETED_DEVICE_FAMILY": "1,2",
 ]) { _, new in new }
 
-/// Packages the code in MensaCore/ uses, which every target compiling it has to link.
-let coreDependencies: [TargetDependency] = [
+/// Packages the code in MensaCore/Common/ uses, which every target compiling it has to link.
+let commonDependencies: [TargetDependency] = [
   .package(product: "EmealKit"),
   .package(product: "KeychainAccess"),
-  .package(product: "KeychainItem"),
-  .package(product: "TelemetryClient"),
 ]
+
+/// Packages the code in all of MensaCore/ uses.
+let coreDependencies: [TargetDependency] =
+  commonDependencies + [
+    .package(product: "KeychainItem"),
+    .package(product: "TelemetryClient"),
+  ]
 
 let project = Project(
   name: "MensaDresden",
@@ -196,14 +201,14 @@ let project = Project(
       ]),
       sources: [
         "MensaWidgets/**/*.swift",
-        "MensaCore/**/*.swift",
+        "MensaCore/Common/**/*.swift",
       ],
       resources: [
         "MensaCore/Localizable.xcstrings",
         "MensaCore/PrivacyInfo.xcprivacy",
       ],
       entitlements: .file(path: "MensaWidgets/MensaWidgets.entitlements"),
-      dependencies: coreDependencies,
+      dependencies: commonDependencies,
       settings: .settings(base: widgetsSettings)
     ),
     .target(
