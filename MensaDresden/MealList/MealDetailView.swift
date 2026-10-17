@@ -7,7 +7,7 @@ import os.log
 struct MealDetailContainerView: View {
   let meal: Meal
 
-  @EnvironmentObject var settings: Settings
+  @Environment(Settings.self) var settings
 
   var passesFilters: Bool {
     settings.mealPreferences.allows(meal)
@@ -24,7 +24,7 @@ struct MealDetailView: View {
   @State private var showingDetailView = false
   @State private var translatedText: String?
 
-  @EnvironmentObject var settings: Settings
+  @Environment(Settings.self) var settings
 
   let passesFilters: Bool
 
@@ -39,7 +39,7 @@ struct MealDetailView: View {
               }
             }
 
-          if settings.priceTypeIsStudent {
+          if settings.priceType == .student {
             PriceLabel(price: meal.prices?.students, shadow: 2)
               .padding(.bottom, 10)
           } else {
@@ -204,7 +204,7 @@ struct MealDetailView_Previews: PreviewProvider {
   static var previews: some View {
     NavigationStack {
       MealDetailContainerView(meal: Meal.examples[0])
-        .environmentObject(Settings())
+        .environment(Settings())
     }
     .accentColor(.green)
   }

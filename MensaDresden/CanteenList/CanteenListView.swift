@@ -3,9 +3,9 @@ import SwiftUI
 import os.log
 
 struct CanteenListView: View {
-  @EnvironmentObject var api: API
-  @EnvironmentObject var settings: Settings
-  @EnvironmentObject var locationManager: LocationManager
+  @Environment(API.self) var api
+  @Environment(Settings.self) var settings
+  @Environment(LocationManager.self) var locationManager
 
   /// ID of the canteen shown in the detail column, so widgets can open a canteen.
   @Binding var selection: Int?
@@ -46,9 +46,9 @@ struct CanteenListView: View {
 
     // FIXME: The entire location handling here is utterly... ugh >.<
     switch settings.canteenSorting {
-    case Settings.CanteenSorting.alphabetical.rawValue:
+    case .alphabetical:
       nonFavorites.sort { $0.name < $1.name }
-    case Settings.CanteenSorting.distance.rawValue:
+    case .distance:
       if let location = locationManager.lastLocation {
         nonFavorites.sort { lhs, rhs in
           guard let lhsLoc = lhs.location,
@@ -90,19 +90,19 @@ struct CanteenListView: View {
           Menu(
             content: {
               Button(action: {
-                settings.canteenSortingBinding.wrappedValue = .default
+                settings.canteenSorting = .default
               }) {
                 Label(L10n.default, systemImage: "list.bullet")
               }
 
               Button(action: {
-                settings.canteenSortingBinding.wrappedValue = .distance
+                settings.canteenSorting = .distance
               }) {
                 Label(L10n.distance, systemImage: "location")
               }
 
               Button(action: {
-                settings.canteenSortingBinding.wrappedValue = .alphabetical
+                settings.canteenSorting = .alphabetical
               }) {
                 Label(L10n.alphabetical, systemImage: "abc")
               }
@@ -156,7 +156,7 @@ struct ContentView_Previews: PreviewProvider {
     let settings = Settings()
 
     return CanteenListView(selection: .constant(nil))
-      .environmentObject(settings)
-      .environmentObject(API(settings: Settings()))
+      .environment(settings)
+      .environment(API(settings: Settings()))
   }
 }

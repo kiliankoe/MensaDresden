@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import Testing
 
 @MainActor
@@ -63,6 +64,22 @@ struct LoadCacheTests {
     return task
   }
 
+  /// Counts how often observers of `result(for:)` were told about a change.
+  @MainActor
+  private final class Observer {
+    private(set) var changes = 0
+
+    /// Observes the results for `keys` until the next change. Observation fires before the change
+    /// is applied, so this only counts and leaves reading the new value to the test.
+    func observe(_ cache: LoadCache<String, Int>, _ keys: String...) {
+      withObservationTracking {
+        for key in keys { _ = cache.result(for: key) }
+      } onChange: {
+        MainActor.assumeIsolated { self.changes += 1 }
+      }
+    }
+  }
+
   private func value(_ result: LoadingResult<Int>) -> Int? {
     if case .success(let value) = result { return value }
     return nil
@@ -113,12 +130,20 @@ struct LoadCacheTests {
     #expect(isLoading(cache.result(for: "c")))
   }
 
-  @Test func notifiesAfterStoringSoTheNewResultIsReadable() async {
+  @Test func notifiesOnceWhenStoringResult() async {
     let cache = makeCache()
-    var seen: [Int?] = []
-    cache.onChange = { seen.append(value(cache.result(for: "a"))) }
-    await cache.load("a") { 7 }
-    #expect(seen == [7])
+    let gate = Gate()
+    let load = await startLoad(cache, "a") { try await gate.fetch() }
+    await gate.waitUntilPending()
+    // Observing only once the fetch is running isolates the notification for storing its result.
+    let observer = Observer()
+    observer.observe(cache, "a")
+
+    gate.succeed(7)
+    await load.value
+
+    #expect(observer.changes == 1)
+    #expect(value(cache.result(for: "a")) == 7)
   }
 
   // MARK: Freshness
@@ -209,14 +234,17 @@ struct LoadCacheTests {
     let cache = makeCache()
     await cache.load("a") { 1 }
     await cache.load("b") { 2 }
-    var changes = 0
-    cache.onChange = { changes += 1 }
+    let observerOfA = Observer()
+    observerOfA.observe(cache, "a")
+    let observerOfB = Observer()
+    observerOfB.observe(cache, "b")
 
     cache.removeAll()
 
     #expect(isLoading(cache.result(for: "a")))
     #expect(isLoading(cache.result(for: "b")))
-    #expect(changes == 1)
+    #expect(observerOfA.changes == 1)
+    #expect(observerOfB.changes == 1)
   }
 
   @Test func loadAfterRemoveAllFetchesAgain() async {
@@ -242,13 +270,13 @@ struct LoadCacheTests {
     await gate.waitUntilPending()
 
     cache.removeAll()
-    var changes = 0
-    cache.onChange = { changes += 1 }
+    let observer = Observer()
+    observer.observe(cache, "a")
     gate.succeed(9)
     await load.value
 
     #expect(isLoading(cache.result(for: "a")))
-    #expect(changes == 0)
+    #expect(observer.changes == 0)
   }
 
   @Test func loadAfterRemoveAllDoesNotJoinOutdatedLoad() async {

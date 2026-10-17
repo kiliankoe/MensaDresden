@@ -47,7 +47,7 @@ struct MensaDresdenApp: App {
       UserDefaults.mensaDresdenGroup.set(lastScan, forKey: "emeal.lastscan")
     }
 
-    if settings.canteenSorting == Settings.CanteenSorting.distance.rawValue {
+    if settings.canteenSorting == .distance {
       LocationManager.shared.start()
     }
 
@@ -61,9 +61,9 @@ struct MensaDresdenApp: App {
       with: [
         "settingsFavoritedCanteensCount": String(self.settings.favoriteCanteens.count),
         "settingsHasAutoloadCredentials": String(self.settings.autoloadCardnumber != nil),
-        "settingsCanteenSortingMode": self.settings.canteenSorting,
-        "settingsUserDiet": self.settings.userDiet,
-        "settingsPriceType": self.settings.priceType,
+        "settingsCanteenSortingMode": self.settings.canteenSorting.rawValue,
+        "settingsUserDiet": self.settings.userDiet.rawValue,
+        "settingsPriceType": self.settings.priceType.rawValue,
         "settingsHasChangedIngredientList": String(
           UserDefaults.mensaDresdenGroup.object(forKey: "ingredientBlacklist") != nil),
         "settingsHasChangedAllergenList": String(
@@ -74,9 +74,9 @@ struct MensaDresdenApp: App {
   var body: some Scene {
     WindowGroup {
       AppView()
-        .environmentObject(settings)
-        .environmentObject(locationManager)
-        .environmentObject(api)
+        .environment(settings)
+        .environment(locationManager)
+        .environment(api)
     }
   }
 }

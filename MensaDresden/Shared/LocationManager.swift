@@ -1,18 +1,16 @@
-import Combine
 import CoreLocation
 import Foundation
+import Observation
 import os.log
 
-class LocationManager: NSObject, ObservableObject {
-  private var manager: CLLocationManager
+@Observable
+class LocationManager: NSObject {
+  @ObservationIgnored private let manager: CLLocationManager
 
-  @Published
   var authorizationStatus: CLAuthorizationStatus?
 
-  @Published
   var lastLocation: CLLocation?
 
-  @Published
   var currentHeading: CLHeading?
 
   func distance(from other: CLLocationCoordinate2D) -> CLLocationDistance? {
@@ -27,7 +25,7 @@ class LocationManager: NSObject, ObservableObject {
     manager.distanceFilter = 250
   }
 
-  static var shared = LocationManager()
+  static let shared = LocationManager()
 
   func start() {
     Logger.locationManager.info("Starting location tracking")

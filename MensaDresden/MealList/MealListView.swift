@@ -5,8 +5,8 @@ import os.log
 struct MealListView: View {
   let canteen: Canteen
 
-  @EnvironmentObject var api: API
-  @EnvironmentObject var settings: Settings
+  @Environment(API.self) var api
+  @Environment(Settings.self) var settings
 
   @State var showingDatePickerView = false
   @State var showingTranslationPrompt = false
@@ -79,8 +79,8 @@ struct MealListView: View {
         DatePickerView(canteen: self.canteen)
       }
       // Is this a bug that this is necessary? Shouldn't the environment be global?
-      .environmentObject(self.api)
-      .environmentObject(self.settings)
+      .environment(self.api)
+      .environment(self.settings)
       .accentColor(.green)
     }
     .onAppear {
@@ -123,8 +123,8 @@ struct MealListView_Previews: PreviewProvider {
     return NavigationStack {
       MealListView(canteen: Canteen.example)
     }
-    .environmentObject(settings)
-    .environmentObject(API(settings: Settings()))
+    .environment(settings)
+    .environment(API(settings: Settings()))
     .accentColor(.green)
   }
 }

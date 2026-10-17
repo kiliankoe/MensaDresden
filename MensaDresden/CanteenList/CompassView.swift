@@ -2,7 +2,7 @@ import CoreLocation
 import SwiftUI
 
 struct CompassView: View {
-  @EnvironmentObject var locationManager: LocationManager
+  @Environment(LocationManager.self) var locationManager
 
   var compassHeading: Double {
     locationManager.currentHeading?.magneticHeading ?? 0

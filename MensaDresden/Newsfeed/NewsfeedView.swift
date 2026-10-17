@@ -2,7 +2,7 @@ import SwiftUI
 import os.log
 
 struct NewsfeedView: View {
-  @EnvironmentObject private var feedparser: Feedparser
+  @Environment(Feedparser.self) private var feedparser
   @State private var selectedDetail: URL? = nil
 
   var body: some View {
@@ -64,6 +64,6 @@ struct NewsItemView: View {
 struct NewsfeedView_Previews: PreviewProvider {
   static var previews: some View {
     NewsfeedView()
-      .environmentObject(Feedparser())
+      .environment(Feedparser())
   }
 }

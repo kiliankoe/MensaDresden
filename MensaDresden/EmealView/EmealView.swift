@@ -1,14 +1,13 @@
-import Combine
 import CoreNFC
 import SwiftUI
 import os.log
 
 struct EmealView: View {
-  @EnvironmentObject var api: API
-  @EnvironmentObject var settings: Settings
+  @Environment(API.self) var api
+  @Environment(Settings.self) var settings
   @Environment(\.scenePhase) private var scenePhase
 
-  @StateObject private var emeal = ObservableEmeal()
+  @State private var emeal = ObservableEmeal()
 
   @State private var showingSafari = false
   @State private var selectedTab: EmealTab = .transactions
@@ -203,7 +202,7 @@ struct EmealView_Previews: PreviewProvider {
     let settings = Settings()
 
     return EmealView()
-      .environmentObject(API(settings: Settings()))
-      .environmentObject(settings)
+      .environment(API(settings: Settings()))
+      .environment(settings)
   }
 }

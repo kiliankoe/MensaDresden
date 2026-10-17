@@ -2,8 +2,8 @@ import SwiftUI
 import os.log
 
 struct SettingsView: View {
-  @EnvironmentObject var settings: Settings
-  @EnvironmentObject var api: API
+  @Environment(Settings.self) var settings
+  @Environment(API.self) var api
   @State private var showingAutoloadDetails = false
 
   var shortVersion: String {
@@ -15,6 +15,7 @@ struct SettingsView: View {
   }
 
   var body: some View {
+    @Bindable var settings = settings
     NavigationStack {
       List {
         Section(header: Text("settings.section-canteens")) {
@@ -29,7 +30,7 @@ struct SettingsView: View {
           }
 
           Picker(
-            selection: settings.canteenSortingBinding,
+            selection: $settings.canteenSorting,
             label:
               Label {
                 Text("settings.canteen-sorting")
@@ -63,7 +64,7 @@ struct SettingsView: View {
           }
 
           Picker(
-            selection: settings.priceTypeBinding,
+            selection: $settings.priceType,
             label: Label {
               Text("settings.price-type")
             } icon: {
@@ -184,8 +185,8 @@ struct SettingsView_Previews: PreviewProvider {
   static var previews: some View {
     let settings = Settings()
     SettingsView()
-      .environmentObject(settings)
-      .environmentObject(API(settings: settings))
+      .environment(settings)
+      .environment(API(settings: settings))
       .previewLayout(.fixed(width: 375, height: 1000))
   }
 }

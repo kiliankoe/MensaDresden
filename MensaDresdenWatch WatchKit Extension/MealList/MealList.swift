@@ -3,8 +3,8 @@ import SwiftUI
 import SwiftyHolidays
 
 struct MealList: View {
-  @EnvironmentObject var api: API
-  @EnvironmentObject var settings: Settings
+  @Environment(API.self) var api
+  @Environment(Settings.self) var settings
   @Environment(\.scenePhase) private var scenePhase
 
   var canteen: Canteen

@@ -1,23 +1,29 @@
-import Combine
 import EmealKit
 import Foundation
+import Observation
 import StoreKit
 
-class ObservableEmeal: ObservableObject, EmealDelegate {
-  @UserDefault("emeal.currentbalance", defaultValue: 0)
-  var currentBalance: Double
+/// The last scanned balance, stored in the app group so the Emeal widget can show it.
+@Observable
+class ObservableEmeal: EmealDelegate {
+  @ObservationIgnored private let defaults = UserDefaults.mensaDresdenGroup
 
-  @UserDefault("emeal.lasttransaction", defaultValue: 0)
-  var lastTransaction: Double
+  private(set) var currentBalance: Double {
+    didSet { defaults.set(currentBalance, forKey: "emeal.currentbalance") }
+  }
 
-  @UserDefault("emeal.lastscan", defaultValue: nil)
-  var lastScanDate: Date?
+  private(set) var lastTransaction: Double {
+    didSet { defaults.set(lastTransaction, forKey: "emeal.lasttransaction") }
+  }
+
+  private(set) var lastScanDate: Date? {
+    didSet { defaults.set(lastScanDate, forKey: "emeal.lastscan") }
+  }
 
   public func readData(currentBalance: Double, lastTransaction: Double) {
     self.currentBalance = currentBalance
     self.lastTransaction = lastTransaction
     self.lastScanDate = Date()
-    self.objectWillChange.send()
 
     DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
       if let scene = UIApplication.shared.connectedScenes.first(where: {
@@ -28,15 +34,18 @@ class ObservableEmeal: ObservableObject, EmealDelegate {
     }
   }
 
-  @Published var error: Error?
+  private(set) var error: Error?
 
   func invalidate(with error: Error) {
     self.error = error
   }
 
-  private var emeal: Emeal
+  @ObservationIgnored private let emeal: Emeal
 
   init() {
+    currentBalance = defaults.double(forKey: "emeal.currentbalance")
+    lastTransaction = defaults.double(forKey: "emeal.lasttransaction")
+    lastScanDate = defaults.object(forKey: "emeal.lastscan") as? Date
     emeal = Emeal(
       localizedStrings: .init(
         alertMessage: NSLocalizedString("emeal.nfc-text", comment: ""),

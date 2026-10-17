@@ -1,49 +1,37 @@
-import Combine
 import EmealKit
 import Foundation
 import KeychainAccess
 import KeychainItem
-import SwiftUI
+import Observation
 import os.log
 
-class Settings: ObservableObject {
-  let keychain = Keychain.autoload
+/// User settings, stored in the app group so the widgets can read them.
+@Observable
+class Settings {
+  @ObservationIgnored let keychain = Keychain.autoload
+  @ObservationIgnored private let defaults = UserDefaults.mensaDresdenGroup
 
   init() {
     Self.migrateSettingsToAppGroup()
     Self.migrateBlocklistsToAppGroup()
+    Self.migrateAutoloadCredentials(to: keychain)
+    Self.migrateAutoloadCredentialsToAppGroup(keychain)
 
-    migrateAutoloadCredentials()
-    migrateAutoloadCredentialsToAppGroup()
-
-    // Initialize UI with values from keychain
-    if let cardnumber = keychain.autoloadCardnumber {
-      self.autoloadCardnumber = cardnumber
-    }
-    if let password = keychain.autoloadPassword {
-      self.autoloadPassword = password
-    }
-
-    // Subscribed after loading and without the current value, so only later changes are written back.
-    // Writing nil deletes the item, which `resetAll()` relies on.
-    $autoloadCardnumber
-      .dropFirst()
-      .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
-      .sink { [weak self] newValue in
-        self?.keychain.autoloadCardnumber = newValue
-      }
-      .store(in: &cancelSet)
-
-    $autoloadPassword
-      .dropFirst()
-      .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
-      .sink { [weak self] newValue in
-        self?.keychain.autoloadPassword = newValue
-      }
-      .store(in: &cancelSet)
+    // Assigning in init skips `didSet`, so nothing is written back.
+    favoriteCanteens = defaults.stringArray(forKey: "favoriteCanteens") ?? []
+    priceType = defaults.string(forKey: "priceType").flatMap(PriceType.init(rawValue:)) ?? .student
+    canteenSorting =
+      defaults.string(forKey: "canteenSorting").flatMap(CanteenSorting.init(rawValue:)) ?? .default
+    let preferences = MealPreferences(defaults: defaults)
+    userDiet = preferences.diet
+    ingredientBlacklist = preferences.unwantedIngredients
+    allergenBlacklist = preferences.unwantedAllergens
+    translateMeals = defaults.object(forKey: "translateMeals") as? Bool ?? true
+    appDataMode =
+      defaults.string(forKey: "appDataMode").flatMap(AppDataMode.init(rawValue:)) ?? .live
+    autoloadCardnumber = keychain.autoloadCardnumber
+    autoloadPassword = keychain.autoloadPassword
   }
-
-  private var cancelSet: Set<AnyCancellable> = []
 
   // MARK: Migrations
 
@@ -72,22 +60,24 @@ class Settings: ObservableObject {
       forKeys: ["ingredientBlacklist", "allergenBlacklist"], to: .mensaDresdenGroup)
   }
 
-  // Potentially migrate old credentials from old keychain wrapper
-  private func migrateAutoloadCredentials() {
+  // Credentials used to be stored with KeychainItem, which behaved weirdly.
+  private static func migrateAutoloadCredentials(to keychain: Keychain) {
     let migratedKey = "autoloadCredentialsMigratedFromKeychainItem"
     defer { UserDefaults.standard.setValue(true, forKey: migratedKey) }
     guard !UserDefaults.standard.bool(forKey: migratedKey) else { return }
 
-    if let cardnumber = legacyAutoloadCardnumber {
-      self.keychain.autoloadCardnumber = cardnumber
+    @KeychainItem(account: "stuwedd.autoload.cardnumber") var legacyCardnumber: String?
+    @KeychainItem(account: "stuwedd.autoload.password") var legacyPassword: String?
+    if let legacyCardnumber {
+      keychain.autoloadCardnumber = legacyCardnumber
     }
-    if let password = legacyAutoloadPassword {
-      self.keychain.autoloadPassword = password
+    if let legacyPassword {
+      keychain.autoloadPassword = legacyPassword
     }
   }
 
   // Credentials used to be stored in the app's default keychain access group, which the widgets can't read.
-  private func migrateAutoloadCredentialsToAppGroup() {
+  private static func migrateAutoloadCredentialsToAppGroup(_ keychain: Keychain) {
     let migratedKey = "autoloadCredentialsMigratedToAppGroup"
     guard !UserDefaults.standard.bool(forKey: migratedKey) else { return }
 
@@ -117,11 +107,8 @@ class Settings: ObservableObject {
 
   // MARK: Favorites
 
-  @UserDefault("favoriteCanteens", defaultValue: [], suite: .mensaDresdenGroup)
   var favoriteCanteens: [String] {
-    didSet {
-      self.objectWillChange.send()
-    }
+    didSet { defaults.set(favoriteCanteens, forKey: "favoriteCanteens") }
   }
 
   func toggleFavorite(canteen: String) {
@@ -139,20 +126,8 @@ class Settings: ObservableObject {
     case employee
   }
 
-  @UserDefault("priceType", defaultValue: PriceType.student.rawValue)
-  var priceType: PriceType.RawValue
-  var priceTypeBinding: Binding<PriceType> {
-    return Binding<PriceType>(
-      get: {
-        PriceType(rawValue: self.priceType)!
-      },
-      set: { val in
-        self.priceType = val.rawValue
-        self.objectWillChange.send()
-      })
-  }
-  var priceTypeIsStudent: Bool {
-    priceType == PriceType.student.rawValue
+  var priceType: PriceType {
+    didSet { defaults.set(priceType.rawValue, forKey: "priceType") }
   }
 
   // MARK: Canteen Sorting
@@ -163,78 +138,47 @@ class Settings: ObservableObject {
     case alphabetical
   }
 
-  @UserDefault("canteenSorting", defaultValue: CanteenSorting.default.rawValue)
-  var canteenSorting: CanteenSorting.RawValue
-  var canteenSortingBinding: Binding<CanteenSorting> {
-    return Binding<CanteenSorting>(
-      get: {
-        CanteenSorting(rawValue: self.canteenSorting) ?? .default
-      },
-      set: { val in
-        if val == .distance {
-          LocationManager.shared.start()
-        } else {
-          LocationManager.shared.stop()
-        }
-        self.canteenSorting = val.rawValue
-        self.objectWillChange.send()
-      })
+  var canteenSorting: CanteenSorting {
+    didSet {
+      defaults.set(canteenSorting.rawValue, forKey: "canteenSorting")
+      if canteenSorting == .distance {
+        LocationManager.shared.start()
+      } else {
+        LocationManager.shared.stop()
+      }
+    }
   }
 
   // MARK: Ingredients & Allergens
 
-  @UserDefault("userDiet", defaultValue: DietType.all.rawValue)
-  var userDiet: DietType.RawValue
-  var userDietBinding: Binding<String> {
-    Binding<String>(
-      get: {
-        self.userDiet
-      },
-      set: {
-        self.userDiet = $0
-        self.objectWillChange.send()
-      }
-    )
+  var userDiet: DietType {
+    didSet { defaults.set(userDiet.rawValue, forKey: "userDiet") }
   }
 
-  var ingredientBlacklist = BlacklistBinding<Ingredient>(userDefaultsKey: "ingredientBlacklist") {
-    didSet {
-      self.objectWillChange.send()
-    }
+  var ingredientBlacklist: [Ingredient] {
+    didSet { defaults.set(ingredientBlacklist.map(\.rawValue), forKey: "ingredientBlacklist") }
   }
 
-  var allergenBlacklist = BlacklistBinding<Allergen>(userDefaultsKey: "allergenBlacklist") {
-    didSet {
-      self.objectWillChange.send()
-    }
+  var allergenBlacklist: [Allergen] {
+    didSet { defaults.set(allergenBlacklist.map(\.rawValue), forKey: "allergenBlacklist") }
   }
 
   var mealPreferences: MealPreferences {
-    MealPreferences(defaults: .mensaDresdenGroup)
+    MealPreferences(
+      diet: userDiet, unwantedIngredients: ingredientBlacklist, unwantedAllergens: allergenBlacklist
+    )
   }
 
   // MARK: Translation
 
-  @UserDefault("translateMeals", defaultValue: true)
   var translateMeals: Bool {
-    didSet {
-      self.objectWillChange.send()
-    }
+    didSet { defaults.set(translateMeals, forKey: "translateMeals") }
   }
 
   // MARK: Data Source
 
-  @UserDefault("appDataMode", defaultValue: AppDataMode.live.rawValue)
-  private var appDataModeRawValue: String
-
   var appDataMode: AppDataMode {
-    get {
-      AppDataMode(rawValue: appDataModeRawValue) ?? .live
-    }
-    set {
-      appDataModeRawValue = newValue.rawValue
-      self.objectWillChange.send()
-    }
+    didSet { defaults.set(appDataMode.rawValue, forKey: "appDataMode") }
   }
 
   var useFixtureData: Bool {
@@ -248,15 +192,13 @@ class Settings: ObservableObject {
 
   // MARK: Autoload
 
-  // These two are no longer used (KeychainItem behaves weirdly). They're sticking around to possibly be migrated
-  // using `migrateAutoloadCredentials()` above and will be removed at some point in the future.
-  @KeychainItem(account: "stuwedd.autoload.cardnumber")
-  private var legacyAutoloadCardnumber: String?
-  @KeychainItem(account: "stuwedd.autoload.password")
-  private var legacyAutoloadPassword: String?
-
-  @Published var autoloadCardnumber: String?
-  @Published var autoloadPassword: String?
+  // Writing nil deletes the item, which `resetAll()` relies on.
+  var autoloadCardnumber: String? {
+    didSet { keychain.autoloadCardnumber = autoloadCardnumber }
+  }
+  var autoloadPassword: String? {
+    didSet { keychain.autoloadPassword = autoloadPassword }
+  }
 
   var areAutoloadCredentialsAvailable: Bool {
     switch (autoloadCardnumber, autoloadPassword) {
@@ -271,11 +213,11 @@ class Settings: ObservableObject {
 
   func resetAll() {
     self.favoriteCanteens = []
-    self.priceType = PriceType.student.rawValue
-    self.canteenSorting = CanteenSorting.default.rawValue
-    self.userDiet = DietType.all.rawValue
-    self.ingredientBlacklist.reset()
-    self.allergenBlacklist.reset()
+    self.priceType = .student
+    self.canteenSorting = .default
+    self.userDiet = .all
+    self.ingredientBlacklist = []
+    self.allergenBlacklist = []
     self.translateMeals = true
     self.appDataMode = .live
     self.autoloadCardnumber = nil

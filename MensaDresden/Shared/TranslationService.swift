@@ -1,10 +1,12 @@
 import Foundation
+import Observation
 import Translation
 
-class TranslationService: ObservableObject {
+@Observable
+class TranslationService {
   static let shared = TranslationService()
 
-  @Published var hasPromptedUser: Bool {
+  var hasPromptedUser: Bool {
     didSet {
       UserDefaults.standard.set(hasPromptedUser, forKey: "hasPromptedForTranslation")
     }

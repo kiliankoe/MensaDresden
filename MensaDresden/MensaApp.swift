@@ -43,7 +43,7 @@ struct MensaApp: App {
       UserDefaults.mensaDresdenGroup.set(lastScan, forKey: "emeal.lastscan")
     }
 
-    if settings.canteenSorting == Settings.CanteenSorting.distance.rawValue {
+    if settings.canteenSorting == .distance {
       LocationManager.shared.start()
     }
 
@@ -58,9 +58,9 @@ struct MensaApp: App {
       with: [
         "settingsFavoritedCanteensCount": String(self.settings.favoriteCanteens.count),
         "settingsHasAutoloadCredentials": String(self.settings.autoloadCardnumber != nil),
-        "settingsCanteenSortingMode": self.settings.canteenSorting,
-        "settingsUserDiet": self.settings.userDiet,
-        "settingsPriceType": self.settings.priceType,
+        "settingsCanteenSortingMode": self.settings.canteenSorting.rawValue,
+        "settingsUserDiet": self.settings.userDiet.rawValue,
+        "settingsPriceType": self.settings.priceType.rawValue,
         "settingsHasChangedIngredientList": String(
           UserDefaults.mensaDresdenGroup.object(forKey: "ingredientBlacklist") != nil),
         "settingsHasChangedAllergenList": String(
@@ -71,10 +71,10 @@ struct MensaApp: App {
   var body: some Scene {
     WindowGroup {
       AppView()
-        .environmentObject(settings)
-        .environmentObject(locationManager)
-        .environmentObject(api)
-        .environmentObject(feedparser)
+        .environment(settings)
+        .environment(locationManager)
+        .environment(api)
+        .environment(feedparser)
     }
     .onChange(of: scenePhase) { _, phase in
       // Settings, favorites and scans all change while the app is open, so one reload covers them.

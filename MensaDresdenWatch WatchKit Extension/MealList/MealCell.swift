@@ -4,7 +4,7 @@ import SwiftUI
 struct MealCell: View {
   var meal: Meal
 
-  @EnvironmentObject var settings: Settings
+  @Environment(Settings.self) var settings
 
   var passesFilters: Bool {
     settings.mealPreferences.allows(meal)
@@ -35,7 +35,7 @@ struct MealCell: View {
         HStack(spacing: 8) {
 
           ZStack(alignment: .bottomLeading) {
-            if settings.priceTypeIsStudent {
+            if settings.priceType == .student {
               PriceLabel(price: meal.prices?.students, shadow: 2)
                 .padding(.bottom, 4)
             } else {
@@ -94,7 +94,7 @@ struct MealCell_Previews: PreviewProvider {
       MealCell(meal: Meal.examples[1])
         .environment(\.sizeCategory, .extraExtraExtraLarge)
     }
-    .environmentObject(Settings())
+    .environment(Settings())
     .previewLayout(.sizeThatFits)
   }
 }

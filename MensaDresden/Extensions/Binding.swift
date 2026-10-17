@@ -1,4 +1,3 @@
-import Foundation
 import SwiftUI
 
 extension Binding {
@@ -13,25 +12,19 @@ extension Binding {
     )
   }
 
-  func didSet(_ didSet: @escaping (Value) -> Void) -> Binding<Value> {
-    Binding(
-      get: { wrappedValue },
-      set: { newValue in
-        self.wrappedValue = newValue
-        didSet(newValue)
+  /// On while `element` is not in the array. Turning it off adds `element`, turning it on removes it.
+  func excludes<Element: Equatable>(_ element: Element) -> Binding<Bool> where Value == [Element] {
+    Binding<Bool>(
+      get: {
+        !wrappedValue.contains(element)
+      },
+      set: { excludesElement in
+        if excludesElement {
+          wrappedValue.removeAll { $0 == element }
+        } else if !wrappedValue.contains(element) {
+          wrappedValue.append(element)
+        }
       }
     )
   }
-
-  //    func sideEffect(_ sideEffect: @escaping (Value) -> Void) -> Binding<Value> {
-  //        Binding<Value>(
-  //            get: {
-  //                wrappedValue
-  //            },
-  //            set: { newValue in
-  //                wrappedValue = newValue
-  //                sideEffect(newValue)
-  //            }
-  //        )
-  //    }
 }

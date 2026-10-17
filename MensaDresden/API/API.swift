@@ -1,9 +1,10 @@
 import EmealKit
 import Foundation
+import Observation
 import os.log
 
-@MainActor
-class API: ObservableObject {
+@Observable
+class API {
   private let settings: Settings
   private let launchDataModeOverride: AppDataMode?
 
@@ -24,9 +25,6 @@ class API: ObservableObject {
     self.launchDataModeOverride = AppDataMode.from(
       launchEnvironment: ProcessInfo.processInfo.environment)
 
-    mealCache.onChange = { [weak self] in self?.objectWillChange.send() }
-    transactionCache.onChange = { [weak self] in self?.objectWillChange.send() }
-
     Task {
       await loadCanteens()
     }
@@ -44,7 +42,7 @@ class API: ObservableObject {
   // MARK: Canteens
 
   // Canteens are cached indefinitely since they're not expected to change during the app's runtime.
-  @Published var canteens: LoadingResult<[Canteen]> = .loading
+  var canteens: LoadingResult<[Canteen]> = .loading
 
   /// Get a list of available canteens, stored in `API.canteens`. Observe that value for updates.
   func loadCanteens() async {

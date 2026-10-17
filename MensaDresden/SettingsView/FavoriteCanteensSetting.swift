@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct FavoriteCanteensSetting: View {
-  @EnvironmentObject var settings: Settings
+  @Environment(Settings.self) var settings
 
   func deleteFavorite(at offsets: IndexSet) {
     for idx in offsets {

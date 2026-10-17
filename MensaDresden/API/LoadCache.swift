@@ -1,8 +1,10 @@
 import Foundation
+import Observation
 
 /// Keeps the latest result of an async load per key. Views can request a load on every appearance:
 /// a load already running for the key is joined, and a fresh result is reused instead of fetched again.
-@MainActor
+/// Views reading `result(for:)` are updated when a result is stored or removed.
+@Observable
 final class LoadCache<Key: Hashable, Value> {
   private struct Entry {
     let result: Result<Value, Error>
@@ -17,10 +19,7 @@ final class LoadCache<Key: Hashable, Value> {
   private let maxAge: TimeInterval
   private let now: () -> Date
   private var entries: [Key: Entry] = [:]
-  private var running: [Key: RunningLoad] = [:]
-
-  /// Called after a result was stored or results were removed.
-  var onChange: () -> Void = {}
+  @ObservationIgnored private var running: [Key: RunningLoad] = [:]
 
   init(maxAge: TimeInterval, now: @escaping () -> Date = Date.init) {
     self.maxAge = maxAge
@@ -58,7 +57,6 @@ final class LoadCache<Key: Hashable, Value> {
       guard running[key]?.id == id else { return }
       running[key] = nil
       entries[key] = Entry(result: result, date: now())
-      onChange()
     }
     running[key] = RunningLoad(id: id, task: task)
     await task.value
@@ -68,6 +66,5 @@ final class LoadCache<Key: Hashable, Value> {
   func removeAll() {
     running = [:]
     entries = [:]
-    onChange()
   }
 }

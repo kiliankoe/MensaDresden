@@ -2,9 +2,9 @@ import EmealKit
 import SwiftUI
 
 struct CanteenListView: View {
-  @EnvironmentObject var api: API
-  @EnvironmentObject var settings: Settings
-  @EnvironmentObject var locationManager: LocationManager
+  @Environment(API.self) var api
+  @Environment(Settings.self) var settings
+  @Environment(LocationManager.self) var locationManager
 
   var filteredCanteens: LoadingResult<[Canteen]> {
     return api.canteens
@@ -22,9 +22,9 @@ struct CanteenListView: View {
 
     // FIXME: The entire location handling here is utterly... ugh >.<
     switch settings.canteenSorting {
-    case Settings.CanteenSorting.alphabetical.rawValue:
+    case .alphabetical:
       nonFavorites.sort { $0.name < $1.name }
-    case Settings.CanteenSorting.distance.rawValue:
+    case .distance:
       if let location = locationManager.lastLocation {
         nonFavorites.sort { lhs, rhs in
           guard let lhsLoc = lhs.location,
@@ -83,7 +83,7 @@ struct ContentView_Previews: PreviewProvider {
     let settings = Settings()
 
     return CanteenListView()
-      .environmentObject(settings)
-      .environmentObject(API(settings: Settings()))
+      .environment(settings)
+      .environment(API(settings: Settings()))
   }
 }

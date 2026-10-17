@@ -4,7 +4,7 @@ import SwiftUI
 struct MealListView: View {
   let canteen: Canteen
 
-  @EnvironmentObject var api: API
+  @Environment(API.self) var api
 
   @State var showingDatePickerView = false
 
@@ -36,8 +36,8 @@ struct MealListView_Previews: PreviewProvider {
     return NavigationView {
       MealListView(canteen: Canteen.example)
     }
-    .environmentObject(settings)
-    .environmentObject(API(settings: Settings()))
+    .environment(settings)
+    .environment(API(settings: Settings()))
     .accentColor(.green)
   }
 }

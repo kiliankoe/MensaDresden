@@ -1,12 +1,14 @@
 import Foundation
+import Observation
 import SyndiKit
 import os.log
 
-class Feedparser: ObservableObject {
+@Observable
+class Feedparser {
   nonisolated static let stuweNewsfeedURL = URL(
     string: "https://www.studentenwerk-dresden.de/feeds/news.rss")!
 
-  @Published var newsItems: LoadingResult<[NewsItem]> = .loading
+  var newsItems: LoadingResult<[NewsItem]> = .loading
 
   func fetchNews() async {
     do {

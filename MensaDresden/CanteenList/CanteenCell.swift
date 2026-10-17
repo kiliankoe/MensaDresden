@@ -5,8 +5,8 @@ import SwiftUI
 struct CanteenCell: View {
   let canteen: Canteen
 
-  @EnvironmentObject var settings: Settings
-  @EnvironmentObject var locationManager: LocationManager
+  @Environment(Settings.self) var settings
+  @Environment(LocationManager.self) var locationManager
 
   @State private var showingSafari = false
 
@@ -76,7 +76,7 @@ struct CanteenCell: View {
           Spacer()
 
           // Distance and compass
-          if settings.canteenSorting == Settings.CanteenSorting.distance.rawValue {
+          if settings.canteenSorting == .distance {
             HStack(spacing: 4) {
               if let canteenLocation = canteen.location {
                 CompassView(towards: canteenLocation.coordinate)
@@ -111,6 +111,6 @@ struct CanteenCell_Previews: PreviewProvider {
         menu: URL(string: "https://studentenwerk-dresden.de")!
       )
     )
-    .environmentObject(Settings())
+    .environment(Settings())
   }
 }
