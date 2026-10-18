@@ -156,7 +156,6 @@ extension XCUIApplication {
     self.descendants(matching: .any)["meal-list.day-picker"]
   }
 
-  @available(iOS 16.4, *)
   func openDeepLink(_ url: String) {
     self.open(URL(string: url)!)
 

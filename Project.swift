@@ -15,7 +15,6 @@ let watchBundleId = "\(appBundleId).watchkitapp"
 let widgetsBundleId = "\(appBundleId).widgets"
 
 let appDeploymentTarget = "17.0"
-let uiTestDeploymentTarget = "15.2"
 let watchDeploymentTarget = "10.0"
 
 let sharedSettings: SettingsDictionary = [
@@ -31,7 +30,6 @@ let appSettings = sharedSettings.merging([
   "ASSETCATALOG_COMPILER_APPICON_NAME": "Icon",
   "ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS": "YES",
   "CURRENT_PROJECT_VERSION": .string(appBuildNumber),
-  "DEVELOPMENT_ASSET_PATHS": "\"MensaDresden/Preview Content\"",
   "IPHONEOS_DEPLOYMENT_TARGET": .string(appDeploymentTarget),
   "LD_RUNPATH_SEARCH_PATHS": [
     "$(inherited)",
@@ -66,7 +64,7 @@ let widgetsSettings = sharedSettings.merging([
 
 let uiTestSettings = sharedSettings.merging([
   "CURRENT_PROJECT_VERSION": .string(uiTestBuildNumber),
-  "IPHONEOS_DEPLOYMENT_TARGET": .string(uiTestDeploymentTarget),
+  "IPHONEOS_DEPLOYMENT_TARGET": .string(appDeploymentTarget),
   "MARKETING_VERSION": .string(uiTestVersion),
   // XCTestCase's initializers are nonisolated, so a main actor test class can't inherit them.
   "SWIFT_DEFAULT_ACTOR_ISOLATION": "nonisolated",
@@ -131,7 +129,6 @@ let project = Project(
         "MensaDresden/Assets.xcassets",
         "MensaDresden/Icon.icon",
         "MensaDresden/Base.lproj/LaunchScreen.storyboard",
-        "MensaDresden/Preview Content/Preview Assets.xcassets",
         "MensaDresden/InfoPlist.xcstrings",
         "MensaCore/Localizable.xcstrings",
         "MensaCore/PrivacyInfo.xcprivacy",
@@ -163,12 +160,11 @@ let project = Project(
         "WKRunsIndependentlyOfCompanionApp": .boolean(true),
       ]),
       sources: [
-        "MensaDresdenWatch WatchKit Extension/**/*.swift",
+        "MensaDresdenWatch/**/*.swift",
         "MensaCore/**/*.swift",
       ],
       resources: [
         "MensaDresdenWatch/Assets.xcassets",
-        "MensaDresdenWatch WatchKit Extension/Preview Content/Preview Assets.xcassets",
         "MensaCore/Localizable.xcstrings",
         "MensaCore/PrivacyInfo.xcprivacy",
       ],
@@ -225,7 +221,7 @@ let project = Project(
       destinations: .iOS,
       product: .uiTests,
       bundleId: "io.kilian.MensaDresden.UITests",
-      deploymentTargets: .iOS(uiTestDeploymentTarget),
+      deploymentTargets: .iOS(appDeploymentTarget),
       infoPlist: .default,
       sources: [
         "UITests/UITests.swift",
@@ -242,7 +238,7 @@ let project = Project(
       destinations: .iOS,
       product: .uiTests,
       bundleId: "io.kilian.MensaDresden.Screenshots",
-      deploymentTargets: .iOS(uiTestDeploymentTarget),
+      deploymentTargets: .iOS(appDeploymentTarget),
       infoPlist: .default,
       sources: [
         "Screenshots/Screenshots.swift",
@@ -264,7 +260,6 @@ let project = Project(
         [
           .testableTarget(target: "MensaDresdenTests"),
           .testableTarget(target: "UITests"),
-          .testableTarget(target: "Screenshots"),
         ],
         options: .options(language: "de", coverage: true, codeCoverageTargets: ["MensaDresden"])
       ),

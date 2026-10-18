@@ -92,9 +92,6 @@ class AdaptiveLayoutTests: XCTestCase {
 
   @MainActor
   func testDeepLinkShowsCanteen() throws {
-    guard #available(iOS 16.4, *) else {
-      throw XCTSkip("Opening URLs from UI tests requires iOS 16.4")
-    }
     app.launch()
     app.navigate(to: .settings)
 

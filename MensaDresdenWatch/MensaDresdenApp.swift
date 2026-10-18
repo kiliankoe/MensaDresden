@@ -1,6 +1,6 @@
 //
 //  MensaDresdenApp.swift
-//  MensaDresdenWatch WatchKit Extension
+//  MensaDresdenWatch
 //
 //  Created by Lars Westermann on 21.04.22.
 //  Copyright © 2022 Kilian Koeltzsch. All rights reserved.
