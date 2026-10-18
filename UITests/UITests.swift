@@ -16,6 +16,11 @@ class UITests: XCTestCase {
   }
 
   @MainActor
+  override func tearDown() async throws {
+    XCUIDevice.shared.orientation = .portrait
+  }
+
+  @MainActor
   func testFavoriteCanteen() throws {
     app.launch()
 
@@ -49,5 +54,45 @@ class UITests: XCTestCase {
     XCTAssertTrue(
       app.collectionViews.matching(identifier: "transaction-list").firstMatch
         .waitForExistence(timeout: 10))
+  }
+
+  @MainActor
+  func testMealPhotoViewer() {
+    app.launch()
+    app.openCanteen("Alte Mensa")
+    app.selectMeal(0)
+
+    let photoButton = app.scrollViews.firstMatch.buttons.firstMatch
+    let viewer = app.descendants(matching: .any)["meal-photo-viewer"]
+    let closeButton = app.buttons["Close"]
+    let window = app.windows.firstMatch
+
+    // The close button closes it.
+    photoButton.tap()
+    XCTAssertTrue(viewer.waitForExistence(timeout: 5))
+    XCTAssertTrue(closeButton.exists)
+    XCTAssertEqual(viewer.frame, window.frame, "Viewer should cover the whole screen")
+    closeButton.tap()
+    XCTAssertTrue(viewer.waitForNonExistence(timeout: 5))
+
+    // While zoomed in, a swipe pans instead of closing.
+    photoButton.tap()
+    XCTAssertTrue(viewer.waitForExistence(timeout: 5))
+    viewer.pinch(withScale: 3, velocity: 3)
+    viewer.swipeDown()
+    XCTAssertFalse(viewer.waitForNonExistence(timeout: 2), "Swiping a zoomed photo should pan it")
+
+    // A double tap zooms back out, then a swipe closes it.
+    viewer.doubleTap()
+    viewer.swipeDown(velocity: .fast)
+    XCTAssertTrue(viewer.waitForNonExistence(timeout: 5))
+
+    // It covers the screen in landscape too.
+    XCUIDevice.shared.orientation = .landscapeLeft
+    photoButton.tap()
+    XCTAssertTrue(viewer.waitForExistence(timeout: 5))
+    XCTAssertEqual(viewer.frame, window.frame, "Viewer should cover the whole screen")
+    closeButton.tap()
+    XCTAssertTrue(viewer.waitForNonExistence(timeout: 5))
   }
 }

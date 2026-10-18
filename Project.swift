@@ -111,10 +111,6 @@ let project = Project(
       requirement: .upToNextMajor(from: "4.2.2")),
     .remote(
       url: "https://github.com/kiliankoe/EmealKit.git", requirement: .upToNextMajor(from: "0.14.0")),
-    // Zoomable publishes no version tags.
-    .remote(
-      url: "https://github.com/ryohey/Zoomable.git",
-      requirement: .revision("27463744a1c82e550959703153bd6f3c62fef906")),
   ],
   settings: .settings(
     base: [
@@ -147,7 +143,6 @@ let project = Project(
         .target(name: "MensaWidgets"),
         .package(product: "SwiftyHolidays"),
         .package(product: "SyndiKit"),
-        .package(product: "Zoomable"),
       ] + coreDependencies,
       settings: .settings(base: appSettings)
     ),

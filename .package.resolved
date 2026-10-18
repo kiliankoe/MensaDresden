@@ -1,5 +1,5 @@
 {
-  "originHash" : "1582c2b6b6b3405a47a8d6040f29aa6d095fc1720db8cd05b730da0a9468d53a",
+  "originHash" : "acf50509a51baf3ded1886dc8057fb1e34c70d8a487d0474f34499822f19c847",
   "pins" : [
     {
       "identity" : "emealkit",
@@ -80,14 +80,6 @@
       "state" : {
         "revision" : "42f62383dbcd074440cb1f6a750b9c02df9e7325",
         "version" : "0.18.2"
-      }
-    },
-    {
-      "identity" : "zoomable",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ryohey/Zoomable.git",
-      "state" : {
-        "revision" : "27463744a1c82e550959703153bd6f3c62fef906"
       }
     }
   ],
