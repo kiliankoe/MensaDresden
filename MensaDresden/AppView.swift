@@ -10,7 +10,7 @@ struct AppView: View {
   }
 
   @State private var selectedTab = Tab.menu
-  @State private var selectedCanteen: Int?
+  @State private var selectedCanteen: CanteenListView.Selection?
 
   var body: some View {
     TabView(selection: $selectedTab) {
@@ -59,7 +59,7 @@ struct AppView: View {
     case "canteen":
       selectedTab = .menu
       if let id = Int(url.lastPathComponent) {
-        selectedCanteen = id
+        selectedCanteen = .canteen(id: id)
       }
     default:
       break

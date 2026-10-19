@@ -101,22 +101,6 @@ extension XCUIApplication {
     XCUIApplication().coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02)).tap()
   }
 
-  func selectCanteen(_ idx: Int) {
-    let tableCell = self.tables.children(matching: .cell).element(boundBy: idx)
-    if tableCell.waitForExistence(timeout: 10) {
-      tableCell.tap()
-      return
-    }
-
-    let collectionCell = self.collectionViews.children(matching: .cell).element(boundBy: idx)
-    if collectionCell.waitForExistence(timeout: 5) {
-      collectionCell.tap()
-      return
-    }
-
-    XCTFail("Could not find canteen cell at index \(idx)")
-  }
-
   enum DateControl: Int {
     case today = 0
     case tomorrow = 1

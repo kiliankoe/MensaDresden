@@ -7,8 +7,13 @@ struct CanteenListView: View {
   @Environment(Settings.self) var settings
   @Environment(LocationManager.self) var locationManager
 
-  /// ID of the canteen shown in the detail column, so widgets can open a canteen.
-  @Binding var selection: Int?
+  enum Selection: Hashable {
+    case weekOverview
+    case canteen(id: Int)
+  }
+
+  /// What the detail column shows, so widgets can open a canteen.
+  @Binding var selection: Selection?
 
   @State private var searchQuery = ""
 
@@ -34,15 +39,20 @@ struct CanteenListView: View {
     }
   }
 
-  func sort(canteens: [Canteen]) -> [Canteen] {
-    let favorites = canteens.filter { settings.favoriteCanteens.contains($0.name) }
-    var nonFavorites = canteens.filter { !settings.favoriteCanteens.contains($0.name) }
+  /// Favorite canteens in the order they were favorited.
+  func favorites(in canteens: [Canteen]) -> [Canteen] {
+    canteens
+      .filter { settings.favoriteCanteens.contains($0.name) }
+      .sorted { (lhs, rhs) in
+        // Force Unwrap should be safe here, since the list was just filtered based on favorites.
+        settings.favoriteCanteens.firstIndex(of: lhs.name)!
+          < settings.favoriteCanteens.firstIndex(of: rhs.name)!
+      }
+  }
 
-    let sortedFavorites = favorites.sorted { (lhs, rhs) in
-      // Force Unwrap should be safe here, since the list was just filtered based on favorites.
-      settings.favoriteCanteens.firstIndex(of: lhs.name)! < settings.favoriteCanteens.firstIndex(
-        of: rhs.name)!
-    }
+  func sort(canteens: [Canteen]) -> [Canteen] {
+    let sortedFavorites = favorites(in: canteens)
+    var nonFavorites = canteens.filter { !settings.favoriteCanteens.contains($0.name) }
 
     // FIXME: The entire location handling here is utterly... ugh >.<
     switch settings.canteenSorting {
@@ -76,9 +86,17 @@ struct CanteenListView: View {
         retryAction: { Task { await self.api.loadCanteens() } },
         showRetryOnNoData: true,
         listView: { canteens in
-          List(self.sort(canteens: canteens), selection: $selection) { canteen in
-            NavigationLink(value: canteen.id) {
-              CanteenCell(canteen: canteen)
+          List(selection: $selection) {
+            if searchQuery.isEmpty, !favorites(in: canteens).isEmpty {
+              NavigationLink(value: Selection.weekOverview) {
+                Label("week.title", systemImage: "calendar")
+              }
+              .accessibilityIdentifier("canteens.week-overview")
+            }
+            ForEach(self.sort(canteens: canteens)) { canteen in
+              NavigationLink(value: Selection.canteen(id: canteen.id)) {
+                CanteenCell(canteen: canteen)
+              }
             }
           }
           .listStyle(PlainListStyle())
@@ -116,9 +134,9 @@ struct CanteenListView: View {
       .searchable(text: $searchQuery)
     } detail: {
       if let selection {
-        // Each canteen gets its own stack, so switching canteens drops pushed meals.
+        // Each selection gets its own stack, so switching canteens drops pushed meals.
         NavigationStack {
-          canteenDetail(id: selection)
+          detail(for: selection)
         }
         .id(selection)
       } else {
@@ -134,17 +152,19 @@ struct CanteenListView: View {
   }
 
   @ViewBuilder
-  private func canteenDetail(id: Int) -> some View {
-    switch api.canteens {
-    case .loading:
+  private func detail(for selection: Selection) -> some View {
+    switch (api.canteens, selection) {
+    case (.loading, _):
       ProgressView()
-    case .success(let canteens):
+    case (.success(let canteens), .weekOverview):
+      WeekOverviewView(canteens: favorites(in: canteens))
+    case (.success(let canteens), .canteen(let id)):
       if let canteen = canteens.first(where: { $0.id == id }) {
         MealListView(canteen: canteen)
       } else {
         Text("canteens.no-data")
       }
-    case .failure:
+    case (.failure, _):
       // The canteen list shows the error with a retry button.
       Text("canteens.no-data")
     }

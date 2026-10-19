@@ -26,7 +26,7 @@ class Screenshots: XCTestCase {
     setupSnapshot(app)
     app.launch()
 
-    app.selectCanteen(0)
+    app.openCanteen("Alte Mensa")
     Thread.sleep(forTimeInterval: 1)  // Make sure meals are loaded
     snapshot("01_Menu")
 

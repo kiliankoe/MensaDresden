@@ -38,6 +38,32 @@ class UITests: XCTestCase {
   }
 
   @MainActor
+  func testWeekOverview() {
+    app.launchEnvironment["favoriteCanteens"] = "Alte Mensa,Mensa Siedepunkt"
+    app.launch()
+
+    let weekRow = app.buttons["canteens.week-overview"]
+    XCTAssertTrue(weekRow.waitForExistence(timeout: 5))
+    weekRow.tap()
+    let gyros = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Gyros'")).firstMatch
+    XCTAssertTrue(gyros.waitForExistence(timeout: 10))
+
+    // A meal card opens the meal.
+    gyros.tap()
+    XCTAssertTrue(app.navigationBars["Week overview"].waitForNonExistence(timeout: 5))
+    app.goBack()
+
+    // In landscape, a day's header opens the canteen's menu for that day.
+    XCUIDevice.shared.orientation = .landscapeLeft
+    let todayLink = app.buttons.matching(
+      NSPredicate(format: "identifier == 'week-overview.menu' AND label BEGINSWITH 'Today'")
+    ).firstMatch
+    XCTAssertTrue(todayLink.waitForExistence(timeout: 5))
+    todayLink.tap()
+    XCTAssertTrue(app.collectionViews["meal-list"].waitForExistence(timeout: 5))
+  }
+
+  @MainActor
   func testShowAutoloadTransactions() {
     app.launch()
 
