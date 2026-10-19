@@ -74,10 +74,9 @@ struct CanteenCell: View {
         }
 
         // Additional information section
-        HStack(spacing: 8) {
+        HStack(alignment: .top, spacing: 8) {
           // Opening status
           OpeningStatusView(canteen: canteen)
-            .layoutPriority(1)
 
           Spacer()
 
@@ -90,9 +89,10 @@ struct CanteenCell: View {
               }
               Text(formattedDistance)
                 .font(.caption2)
-                .lineLimit(1)
             }
             .foregroundStyle(.secondary)
+            // The distance is short, so status labels truncate before it does.
+            .fixedSize()
           }
         }
         .padding(.top, 2)
