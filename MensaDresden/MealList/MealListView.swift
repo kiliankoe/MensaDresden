@@ -38,11 +38,10 @@ struct MealListView: View {
       .padding(.trailing, 20)
       .accessibilityIdentifier("meal-list.day-picker")
 
-      TabView(selection: $selectedDay) {
-        MealList(canteen: canteen, date: .today).tag(0)
-        MealList(canteen: canteen, date: .tomorrow).tag(1)
-      }
-      .tabViewStyle(.page(indexDisplayMode: .never))
+      // A single list instead of a pager, since the tab bar only minimizes for the outermost scroll view.
+      MealList(canteen: canteen, date: selectedDay == 0 ? .today : .tomorrow)
+        // Each day starts at the top of its list.
+        .id(selectedDay)
     }
     .navigationTitle(canteen.name)
     .toolbar {

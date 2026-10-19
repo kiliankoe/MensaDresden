@@ -64,6 +64,17 @@ class UITests: XCTestCase {
   }
 
   @MainActor
+  func testDayPickerSwitchesDays() {
+    app.launch()
+    app.openCanteen("Alte Mensa")
+    XCTAssertTrue(app.collectionViews["meal-list"].waitForExistence(timeout: 5))
+
+    app.selectDate(.tomorrow)
+    XCTAssertTrue(app.segmentedControls.buttons["Tomorrow"].isSelected)
+    XCTAssertTrue(app.collectionViews["meal-list"].waitForExistence(timeout: 5))
+  }
+
+  @MainActor
   func testShowAutoloadTransactions() {
     app.launch()
 

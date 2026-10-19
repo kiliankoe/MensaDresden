@@ -42,6 +42,7 @@ struct AppView: View {
         }
         .tag(Tab.settings)
     }
+    .minimizesTabBarOnScroll()
     .tint(.green)
     .onOpenURL(perform: open)
     .onAppear {

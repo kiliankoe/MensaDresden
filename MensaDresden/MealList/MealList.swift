@@ -39,15 +39,8 @@ struct MealList: View {
       },
       listView: { meals in
         List(meals) { meal in
-          let row = NavigationLink(destination: MealDetailContainerView(meal: meal)) {
+          NavigationLink(destination: MealDetailContainerView(meal: meal)) {
             MealCell(meal: meal)
-          }
-          // The day pager doesn't pass layout margins on, which leaves rows
-          // flush against the sidebar in a split view. 20 matches the day picker.
-          if #available(iOS 26.0, *) {
-            row.listRowInsets(.horizontal, 20)
-          } else {
-            row
           }
         }
         .listStyle(PlainListStyle())

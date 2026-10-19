@@ -10,3 +10,15 @@ extension View {
     }
   }
 }
+
+extension View {
+  /// Collapses the tab bar to the selected tab while scrolling down, which gives scrolling content more room.
+  @ViewBuilder
+  func minimizesTabBarOnScroll() -> some View {
+    if #available(iOS 26.0, *) {
+      self.tabBarMinimizeBehavior(.onScrollDown)
+    } else {
+      self
+    }
+  }
+}
