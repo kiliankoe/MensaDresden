@@ -5,13 +5,15 @@ import os.log
 struct CustomDateMealListView: View {
   let canteen: Canteen
   var selectedDate: Date
+  /// See `MealList.selection`.
+  var selectedMeal: Binding<Meal?>? = nil
 
   var navigationTitle: String {
     selectedDate.formatted(date: .complete, time: .omitted)
   }
 
   var body: some View {
-    MealList(canteen: canteen, date: selectedDate)
+    MealList(canteen: canteen, date: selectedDate, selection: selectedMeal)
       .navigationTitle(Text(navigationTitle))
       .navigationBarTitleDisplayMode(.inline)
       .onAppear {

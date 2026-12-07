@@ -97,6 +97,16 @@ extension XCUIApplication {
     self.buttons["BackButton"].tap()
   }
 
+  /// Regular widths show a meal in its own column with a close button, compact ones push it.
+  func closeMeal() {
+    let close = self.buttons["meal-detail.close"]
+    if close.exists {
+      close.tap()
+    } else {
+      goBack()
+    }
+  }
+
   func scrollToTop() {
     XCUIApplication().coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02)).tap()
   }
@@ -111,7 +121,6 @@ extension XCUIApplication {
   }
 
   func selectMeal(_ idx: Int) {
-    // Today's list comes first, the pager keeps tomorrow's list alongside it.
     let cell = self.collectionViews.matching(identifier: "meal-list").firstMatch
       .children(matching: .cell).element(boundBy: idx)
     if cell.waitForExistence(timeout: 10) {

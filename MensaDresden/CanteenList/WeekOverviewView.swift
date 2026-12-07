@@ -5,6 +5,7 @@ import os.log
 /// The menus of the favorite canteens for the coming weekdays.
 struct WeekOverviewView: View {
   let canteens: [Canteen]
+  @Binding var selectedMeal: Meal?
 
   @Environment(API.self) var api
 
@@ -33,6 +34,12 @@ struct WeekOverviewView: View {
       }
     }
     .background(Color(.systemGroupedBackground))
+    .navigationDestination(for: DayMenu.self) { menu in
+      if let canteen = canteens.first(where: { $0.id == menu.canteenID }) {
+        CustomDateMealListView(
+          canteen: canteen, selectedDate: menu.day, selectedMeal: $selectedMeal)
+      }
+    }
     .navigationTitle("week.title")
     .navigationBarTitleDisplayMode(.inline)
     .onAppear {
@@ -56,8 +63,11 @@ struct WeekOverviewView: View {
                   }
                   .padding(.horizontal)
                   ScrollView(.horizontal) {
-                    DayMeals(canteen: canteen, date: day, axis: .horizontal, cardWidth: cardWidth)
-                      .padding(.horizontal)
+                    DayMeals(
+                      canteen: canteen, date: day, axis: .horizontal, cardWidth: cardWidth,
+                      selectedMeal: $selectedMeal
+                    )
+                    .padding(.horizontal)
                   }
                   .scrollIndicators(.hidden)
                 }
@@ -93,7 +103,9 @@ struct WeekOverviewView: View {
                       DayHeader(day: day, stacked: true)
                     }
                     .frame(width: cardWidth, alignment: .leading)
-                    DayMeals(canteen: canteen, date: day, axis: .vertical, cardWidth: cardWidth)
+                    DayMeals(
+                      canteen: canteen, date: day, axis: .vertical, cardWidth: cardWidth,
+                      selectedMeal: $selectedMeal)
                   }
                 }
               }
@@ -166,6 +178,12 @@ private struct DayHeader: View {
   }
 }
 
+/// A canteen's full menu for a day.
+private struct DayMenu: Hashable {
+  let canteenID: Int
+  let day: Date
+}
+
 /// Opens the canteen's full menu for the day.
 private struct MenuLink<Label: View>: View {
   let canteen: Canteen
@@ -173,7 +191,8 @@ private struct MenuLink<Label: View>: View {
   @ViewBuilder let label: Label
 
   var body: some View {
-    NavigationLink(destination: CustomDateMealListView(canteen: canteen, selectedDate: day)) {
+    // A value link, since a destination link would take the split view's meal column.
+    NavigationLink(value: DayMenu(canteenID: canteen.id, day: day)) {
       HStack(alignment: .firstTextBaseline, spacing: 4) {
         label
         Image(systemName: "chevron.right")
@@ -193,6 +212,7 @@ private struct DayMeals: View {
   let date: Date
   let axis: Axis
   let cardWidth: CGFloat
+  @Binding var selectedMeal: Meal?
 
   @Environment(API.self) var api
   @Environment(\.scenePhase) private var scenePhase
@@ -215,7 +235,9 @@ private struct DayMeals: View {
           : AnyLayout(VStackLayout(spacing: 12))
         layout {
           ForEach(meals) { meal in
-            NavigationLink(destination: MealDetailContainerView(meal: meal)) {
+            Button {
+              selectedMeal = meal
+            } label: {
               MealCard(meal: meal, width: cardWidth)
             }
             .buttonStyle(.plain)

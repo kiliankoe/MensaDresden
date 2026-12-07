@@ -47,7 +47,8 @@ struct MealPhotoViewer: View {
           .background(.ultraThinMaterial, in: Circle())
       }
       .tint(.white)
-      .accessibilityLabel(Text("photo-viewer.close"))
+      .accessibilityLabel(Text("close"))
+      .accessibilityIdentifier("photo-viewer.close")
       .opacity(1 - swipeProgress)
       .padding()
     }

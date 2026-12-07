@@ -4,6 +4,7 @@ import os.log
 
 struct MealListView: View {
   let canteen: Canteen
+  @Binding var selectedMeal: Meal?
 
   @Environment(API.self) var api
   @Environment(Settings.self) var settings
@@ -39,9 +40,11 @@ struct MealListView: View {
       .accessibilityIdentifier("meal-list.day-picker")
 
       // A single list instead of a pager, since the tab bar only minimizes for the outermost scroll view.
-      MealList(canteen: canteen, date: selectedDay == 0 ? .today : .tomorrow)
-        // Each day starts at the top of its list.
-        .id(selectedDay)
+      MealList(
+        canteen: canteen, date: selectedDay == 0 ? .today : .tomorrow, selection: $selectedMeal
+      )
+      // Each day starts at the top of its list.
+      .id(selectedDay)
     }
     .navigationTitle(canteen.name)
     .toolbar {
@@ -120,7 +123,7 @@ struct MealListView_Previews: PreviewProvider {
     //        ]
 
     return NavigationStack {
-      MealListView(canteen: Canteen.example)
+      MealListView(canteen: Canteen.example, selectedMeal: .constant(nil))
     }
     .environment(settings)
     .environment(API(settings: Settings()))

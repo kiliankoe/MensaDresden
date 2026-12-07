@@ -12,10 +12,46 @@ struct CanteenListView: View {
     case canteen(id: Int)
   }
 
-  /// What the detail column shows, so widgets can open a canteen.
+  /// What the menu column shows, so widgets can open a canteen.
   @Binding var selection: Selection?
 
+  @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
   @State private var searchQuery = ""
+  @State private var meal: Meal?
+  @State private var columnVisibility = NavigationSplitViewVisibility.all
+  @State private var compactColumn = NavigationSplitViewColumn.sidebar
+
+  /// How many columns the system lays side by side, which it decides by width.
+  @State private var fittingColumns = 1
+
+  /// Opens a meal, or closes it with `nil`.
+  private var shownMeal: Binding<Meal?> {
+    Binding(
+      get: { meal },
+      set: { newValue in
+        meal = newValue
+        // Applied on every tap, since the user can show other columns while a meal is open.
+        columnVisibility = preferredVisibility
+        if newValue != nil {
+          compactColumn = .detail
+        } else if compactColumn == .detail {
+          compactColumn = selection == nil ? .sidebar : .content
+        }
+      }
+    )
+  }
+
+  /// Which columns to show where not all three fit. With room for two, the canteen list makes
+  /// room once a canteen is picked. With room for one, a meal shows alone, as the menu would
+  /// cover it.
+  private var preferredVisibility: NavigationSplitViewVisibility {
+    switch fittingColumns {
+    case 3...: .all
+    case 2: meal != nil || selection != nil ? .doubleColumn : .all
+    default: meal != nil ? .detailOnly : .all
+    }
+  }
 
   var filteredCanteens: LoadingResult<[Canteen]> {
     switch api.canteens {
@@ -79,7 +115,8 @@ struct CanteenListView: View {
   }
 
   var body: some View {
-    NavigationSplitView {
+    NavigationSplitView(columnVisibility: $columnVisibility, preferredCompactColumn: $compactColumn)
+    {
       LoadingListView(
         result: filteredCanteens,
         noDataMessage: "canteens.no-data",
@@ -132,19 +169,69 @@ struct CanteenListView: View {
         }
       }
       .searchable(text: $searchQuery)
-    } detail: {
+    } content: {
       if let selection {
-        // Each selection gets its own stack, so switching canteens drops pushed meals.
-        NavigationStack {
-          detail(for: selection)
-        }
-        .id(selection)
+        content(for: selection)
+          .id(selection)
       } else {
         ContentUnavailableView(
           "canteens.placeholder", systemImage: "takeoutbag.and.cup.and.straw"
         )
         .accessibilityIdentifier("canteens.placeholder")
       }
+    } detail: {
+      if let meal {
+        MealDetailContainerView(meal: meal)
+          .toolbar {
+            // Compact widths push the meal, which brings a back button.
+            if horizontalSizeClass == .regular {
+              ToolbarItem(placement: .cancellationAction) {
+                Button("close", systemImage: "xmark") {
+                  shownMeal.wrappedValue = nil
+                }
+                .accessibilityIdentifier("meal-detail.close")
+              }
+            }
+          }
+      } else if selection != nil {
+        ContentUnavailableView(
+          "canteens.placeholder", systemImage: "takeoutbag.and.cup.and.straw"
+        )
+      }
+    }
+    .onGeometryChange(for: Int.self) {
+      // Measured: an open iPhone Duo in portrait (669 points) fits one, an iPad in portrait
+      // (834 points) two, and an iPad in landscape (1210 points) three.
+      switch $0.size.width {
+      case 1100...: 3
+      case 700...: 2
+      default: 1
+      }
+    } action: {
+      fittingColumns = $0
+    }
+    .onChange(of: compactColumn) {
+      // Going back from a meal on compact widths closes it.
+      if horizontalSizeClass == .compact, compactColumn != .detail {
+        meal = nil
+      }
+    }
+    .onChange(of: preferredVisibility) {
+      columnVisibility = preferredVisibility
+    }
+    .onChange(of: columnVisibility) {
+      // The system hides the canteen list whenever a screen that fits fewer than three columns
+      // lays out, e.g. at launch, and ignores changes until that pass is over.
+      guard preferredVisibility == .all, columnVisibility != .all else { return }
+      Task {
+        try? await Task.sleep(for: .milliseconds(100))
+        columnVisibility = preferredVisibility
+      }
+    }
+    .onChange(of: selection) {
+      shownMeal.wrappedValue = nil
+      // Also closes a canteen list that was opened over the menu.
+      columnVisibility = preferredVisibility
     }
     .onAppear {
       Logger.breadcrumb.info("Appear CanteenListView")
@@ -152,15 +239,18 @@ struct CanteenListView: View {
   }
 
   @ViewBuilder
-  private func detail(for selection: Selection) -> some View {
+  private func content(for selection: Selection) -> some View {
     switch (api.canteens, selection) {
     case (.loading, _):
       ProgressView()
     case (.success(let canteens), .weekOverview):
-      WeekOverviewView(canteens: favorites(in: canteens))
+      // Its own stack, so a day's menu pushes onto the overview instead of taking the meal's column.
+      NavigationStack {
+        WeekOverviewView(canteens: favorites(in: canteens), selectedMeal: shownMeal)
+      }
     case (.success(let canteens), .canteen(let id)):
       if let canteen = canteens.first(where: { $0.id == id }) {
-        MealListView(canteen: canteen)
+        MealListView(canteen: canteen, selectedMeal: shownMeal)
       } else {
         Text("canteens.no-data")
       }

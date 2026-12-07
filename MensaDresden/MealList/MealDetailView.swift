@@ -145,6 +145,7 @@ struct MealDetailView: View {
           .padding([.bottom, .horizontal])
       }
     }
+    .accessibilityIdentifier("meal-detail")
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       ShareLink(item: meal.url, subject: Text(meal.allergenStrippedTitle))

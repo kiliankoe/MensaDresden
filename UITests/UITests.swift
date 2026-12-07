@@ -50,16 +50,15 @@ class UITests: XCTestCase {
 
     // A meal card opens the meal.
     gyros.tap()
-    XCTAssertTrue(app.navigationBars["Week overview"].waitForNonExistence(timeout: 5))
-    app.goBack()
+    XCTAssertTrue(app.descendants(matching: .any)["meal-detail"].waitForExistence(timeout: 5))
+    app.closeMeal()
 
-    // In landscape, a day's header opens the canteen's menu for that day.
+    // A canteen's or day's header opens the canteen's menu for that day. Landscape lays the
+    // overview out by canteen where it has the room.
     XCUIDevice.shared.orientation = .landscapeLeft
-    let todayLink = app.buttons.matching(
-      NSPredicate(format: "identifier == 'week-overview.menu' AND label BEGINSWITH 'Today'")
-    ).firstMatch
-    XCTAssertTrue(todayLink.waitForExistence(timeout: 5))
-    todayLink.tap()
+    let menuLink = app.buttons.matching(identifier: "week-overview.menu").firstMatch
+    XCTAssertTrue(menuLink.waitForExistence(timeout: 5))
+    menuLink.tap()
     XCTAssertTrue(app.collectionViews["meal-list"].waitForExistence(timeout: 5))
   }
 
@@ -99,9 +98,9 @@ class UITests: XCTestCase {
     app.openCanteen("Alte Mensa")
     app.selectMeal(0)
 
-    let photoButton = app.scrollViews.firstMatch.buttons.firstMatch
+    let photoButton = app.scrollViews["meal-detail"].buttons.firstMatch
     let viewer = app.descendants(matching: .any)["meal-photo-viewer"]
-    let closeButton = app.buttons["Close"]
+    let closeButton = app.buttons["photo-viewer.close"]
     let window = app.windows.firstMatch
 
     // The close button closes it.

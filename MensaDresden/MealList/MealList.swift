@@ -8,6 +8,8 @@ struct MealList: View {
 
   var canteen: Canteen
   var date: Date
+  /// The meal shown in the split view's detail column. Without it, meals push onto the list.
+  var selection: Binding<Meal?>? = nil
 
   var noDataMessage: LocalizedStringKey {
     switch date {
@@ -38,9 +40,24 @@ struct MealList: View {
         Task { await self.api.loadMeals(for: self.canteen.id, on: self.date, force: true) }
       },
       listView: { meals in
-        List(meals) { meal in
-          NavigationLink(destination: MealDetailContainerView(meal: meal)) {
-            MealCell(meal: meal)
+        Group {
+          if let selection {
+            // Selects by ID, since `Meal` isn't `Hashable`.
+            let id = Binding<Meal.ID?>(
+              get: { selection.wrappedValue?.id },
+              set: { id in selection.wrappedValue = meals.first { $0.id == id } }
+            )
+            List(meals, selection: id) { meal in
+              NavigationLink(value: meal.id) {
+                MealCell(meal: meal)
+              }
+            }
+          } else {
+            List(meals) { meal in
+              NavigationLink(destination: MealDetailContainerView(meal: meal)) {
+                MealCell(meal: meal)
+              }
+            }
           }
         }
         .listStyle(PlainListStyle())

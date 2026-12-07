@@ -33,7 +33,7 @@ class Screenshots: XCTestCase {
     app.selectMeal(1)
     snapshot("03_Meal")
 
-    app.goBack()
+    app.closeMeal()
     // In regular width the canteen list is already visible next to the menu.
     if app.windowSizeClass == .compact {
       app.goBack()

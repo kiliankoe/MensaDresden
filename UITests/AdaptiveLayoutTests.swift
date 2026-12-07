@@ -44,28 +44,57 @@ class AdaptiveLayoutTests: XCTestCase {
   }
 
   @MainActor
-  func testRegularWidthShowsListAndDetailSideBySide() throws {
+  func testRegularWidthShowsPlaceholderUntilCanteenIsPicked() throws {
     app.launch()
     try requireSizeClass(.regular)
 
-    let alteMensa = app.canteenRow("Alte Mensa")
-    let neueMensa = app.canteenRow("Neue Mensa")
-    XCTAssertTrue(alteMensa.waitForExistence(timeout: 10))
+    XCTAssertTrue(app.canteenRow("Alte Mensa").waitForExistence(timeout: 10))
     XCTAssertTrue(placeholder.waitForExistence(timeout: 5))
     XCTAssertFalse(app.dayPicker.exists)
 
     app.openCanteen("Alte Mensa")
     assertShowsMeals(of: "Alte Mensa")
     XCTAssertFalse(placeholder.exists)
-    XCTAssertTrue(alteMensa.isHittable, "Canteen list should stay visible")
+  }
 
-    app.openCanteen("Neue Mensa")
+  @MainActor
+  private var mealDetail: XCUIElement {
+    app.descendants(matching: .any)["meal-detail"]
+  }
+
+  @MainActor
+  func testRegularWidthOpensAndClosesMeal() throws {
+    app.launch()
+    try requireSizeClass(.regular)
+
+    app.openCanteen("Alte Mensa")
+    assertShowsMeals(of: "Alte Mensa")
+
+    app.selectMeal(0)
+    XCTAssertTrue(mealDetail.waitForExistence(timeout: 5))
+    // Screens that fit two columns keep the menu next to the meal, narrower ones show it alone.
+    let fitsTwoColumns = app.windows.firstMatch.frame.width >= 700
+    XCTAssertEqual(app.dayPicker.isHittable, fitsTwoColumns)
+
+    app.closeMeal()
+    XCTAssertTrue(mealDetail.waitForNonExistence(timeout: 5))
+    XCTAssertTrue(app.dayPicker.isHittable, "Menu should show again")
+  }
+
+  @MainActor
+  func testDeepLinkClosesOpenMeal() throws {
+    app.launch()
+    try requireSizeClass(.regular)
+
+    app.openCanteen("Alte Mensa")
+    assertShowsMeals(of: "Alte Mensa")
+    app.selectMeal(0)
+    XCTAssertTrue(mealDetail.waitForExistence(timeout: 5))
+
+    app.openDeepLink("mensadresden://canteen/1")
     assertShowsMeals(of: "Neue Mensa")
-    XCTAssertFalse(
-      app.navigationBars["Alte Mensa"].exists, "Detail should be replaced, not stacked")
-    XCTAssertEqual(
-      app.descendants(matching: .any).matching(identifier: "meal-list.day-picker").count, 1)
-    XCTAssertTrue(neueMensa.isHittable, "Canteen list should stay visible")
+    XCTAssertTrue(
+      mealDetail.waitForNonExistence(timeout: 5), "Meal of the previous canteen should close")
   }
 
   @MainActor
@@ -103,9 +132,6 @@ class AdaptiveLayoutTests: XCTestCase {
     assertShowsMeals(of: "Neue Mensa")
     XCTAssertFalse(app.navigationBars["Alte Mensa"].exists)
 
-    if app.windowSizeClass == .regular {
-      XCTAssertTrue(app.canteenRow("Neue Mensa").isHittable, "Canteen list should stay visible")
-    }
   }
 
   @MainActor
