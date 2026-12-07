@@ -11,7 +11,8 @@ enum MealDay: String, AppEnum {
     .tomorrow: "intent.day.tomorrow",
   ]
 
-  func date(calendar: Calendar = .current) -> Date {
+  var date: Date {
+    let calendar = Calendar.current
     let today = calendar.startOfDay(for: Date())
     switch self {
     case .today: return today
@@ -50,7 +51,7 @@ struct GetMealsIntent: AppIntent {
 
     let preferences = MealPreferences(defaults: defaults)
     let priceType = Settings.PriceType(defaults: defaults)
-    let date = day.date()
+    let date = day.date
     var hasMeals = false
     var hasMatchingMeals = false
     var meals: [MealEntity] = []

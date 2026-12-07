@@ -10,6 +10,8 @@ enum Analytics: String {
   case apiFailedAutoloadTransactionsLoading
 
   static func send(_ signal: Analytics, with: [String: String] = [:]) {
+    // Not set up while the app only runs an intent in the background.
+    guard TelemetryManager.isInitialized else { return }
     TelemetryDeck.signal(signal.rawValue, parameters: with)
   }
 

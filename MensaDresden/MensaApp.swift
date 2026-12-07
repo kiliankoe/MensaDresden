@@ -9,7 +9,7 @@ struct MensaApp: App {
   private var feedparser: Feedparser
 
   @Environment(\.scenePhase) private var scenePhase
-  @State private var hasSentSettings = false
+  @State private var hasStarted = false
   @State private var launchNotice: LaunchNotice?
 
   init() {
@@ -53,12 +53,12 @@ struct MensaApp: App {
     self.locationManager = LocationManager.shared
     self.api = API(settings: self.settings)
     self.feedparser = Feedparser()
-
-    Analytics.setup()
   }
 
-  /// Sent once the app shows, since Shortcuts also launch it in the background to run an intent.
-  private func sendCurrentSettings() {
+  /// Runs once the app shows. Shortcuts also launch it in the background to run an intent, which
+  /// shouldn't count as a session.
+  private func startAnalytics() {
+    Analytics.setup()
     Analytics.send(
       .currentSettings,
       with: [
@@ -81,12 +81,17 @@ struct MensaApp: App {
         .environment(locationManager)
         .environment(api)
         .environment(feedparser)
+        .task {
+          guard !hasStarted else { return }
+          hasStarted = true
+          startAnalytics()
+          // A launch in the background may have failed to load them, e.g. while offline.
+          if case .failure = api.canteens {
+            await api.loadCanteens()
+          }
+        }
     }
     .onChange(of: scenePhase) { _, phase in
-      if phase == .active, !hasSentSettings {
-        hasSentSettings = true
-        sendCurrentSettings()
-      }
       // Settings, favorites and scans all change while the app is open, so one reload covers them.
       if phase == .background {
         WidgetCenter.shared.reloadAllTimelines()
