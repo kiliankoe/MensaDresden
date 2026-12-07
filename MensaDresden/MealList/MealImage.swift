@@ -7,7 +7,7 @@ struct MealImage: View {
   var height: CGFloat?
   var contentMode: ContentMode
 
-  @State private var attempt = 0
+  @State private var loaded: (url: URL, image: UIImage)?
 
   var placeholderImage: some View {
     Image("meal_placeholder")
@@ -43,29 +43,28 @@ struct MealImage: View {
       .frame(maxHeight: 150)
       .accessibilityHidden(true)
     } else {
-      AsyncImage(url: meal.image) { phase in
-        switch phase {
-        case .success(let image):
-          image
+      Group {
+        if let image = loaded?.image {
+          Image(uiImage: image)
             .resizable()
             .aspectRatio(contentMode: self.contentMode)
             .frame(width: self.width)
             .accessibilityIgnoresInvertColors()
-        case .failure(let error):
-          placeholderImage
-            .onAppear {
-              // A push that rebuilds the view cancels the load, and the image doesn't retry itself.
-              if (error as? URLError)?.code == .cancelled {
-                attempt += 1
-              }
-            }
-        case .empty:
-          placeholderImage
-        @unknown default:
+        } else {
           placeholderImage
         }
       }
-      .id(attempt)
+      .task(id: meal.image) {
+        let url = meal.image
+        guard loaded?.url != url else { return }
+        loaded = nil
+        // Pushing a meal on compact widths cancels this task without the view appearing again,
+        // which leaves `AsyncImage` on its placeholder. An unstructured task isn't cancelled.
+        let data = await Task { try? await URLSession.shared.data(from: url).0 }.value
+        if let data, let image = UIImage(data: data) {
+          loaded = (url, image)
+        }
+      }
     }
   }
 }
