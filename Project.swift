@@ -14,7 +14,7 @@ let appBundleId = "io.kilian.MensaDresden"
 let watchBundleId = "\(appBundleId).watchkitapp"
 let widgetsBundleId = "\(appBundleId).widgets"
 
-let appDeploymentTarget = "17.0"
+let appDeploymentTarget = "18.0"
 let watchDeploymentTarget = "10.0"
 
 let sharedSettings: SettingsDictionary = [

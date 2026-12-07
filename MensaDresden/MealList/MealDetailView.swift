@@ -79,9 +79,7 @@ struct MealDetailView: View {
 
         VStack(alignment: .leading, spacing: 8) {
           Group {
-            if #available(iOS 18.0, *), settings.translateMeals,
-              TranslationService.shared.shouldTranslate
-            {
+            if settings.translateMeals, TranslationService.shared.shouldTranslate {
               Text(translatedText ?? meal.allergenStrippedTitle)
                 .font(.title)
                 .translationTask(

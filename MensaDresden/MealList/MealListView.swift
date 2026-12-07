@@ -88,8 +88,7 @@ struct MealListView: View {
     .onAppear {
       Logger.breadcrumb.info("Appear MealListView for \(canteen.name)")
       // Prompt user about translations on first meal list view
-      if #available(iOS 18.0, *),
-        TranslationService.shared.shouldTranslate,
+      if TranslationService.shared.shouldTranslate,
         !TranslationService.shared.hasPromptedUser,
         settings.translateMeals
       {

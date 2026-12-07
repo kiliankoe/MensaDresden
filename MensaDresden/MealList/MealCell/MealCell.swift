@@ -43,9 +43,7 @@ struct MealCell: View {
             .foregroundStyle(.gray)
 
           Group {
-            if #available(iOS 18.0, *), settings.translateMeals,
-              TranslationService.shared.shouldTranslate
-            {
+            if settings.translateMeals, TranslationService.shared.shouldTranslate {
               Text(translatedText ?? meal.allergenStrippedTitle)
                 .lineLimit(5)
                 .translationTask(
