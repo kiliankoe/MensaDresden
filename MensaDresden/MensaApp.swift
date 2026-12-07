@@ -10,8 +10,10 @@ struct MensaApp: App {
 
   @Environment(\.scenePhase) private var scenePhase
   @State private var hasSentSettings = false
+  @State private var launchNotice: LaunchNotice?
 
   init() {
+    _launchNotice = State(initialValue: LaunchNotice.atLaunch())
     self.settings = Settings()
 
     if CommandLine.arguments.contains("--uitesting") {
@@ -74,7 +76,7 @@ struct MensaApp: App {
 
   var body: some Scene {
     WindowGroup {
-      AppView()
+      AppView(launchNotice: $launchNotice)
         .environment(settings)
         .environment(locationManager)
         .environment(api)

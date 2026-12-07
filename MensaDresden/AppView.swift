@@ -11,6 +11,9 @@ struct AppView: View {
     case settings
   }
 
+  /// Presented once, see `LaunchNotice.atLaunch()`.
+  @Binding var launchNotice: LaunchNotice?
+
   @State private var selectedTab = Tab.menu
   @State private var menuPath: [CanteenListView.Selection] = []
 
@@ -46,6 +49,9 @@ struct AppView: View {
     }
     .minimizesTabBarOnScroll()
     .tint(.green)
+    .sheet(item: $launchNotice, onDismiss: LaunchNotice.markSeen) { notice in
+      LaunchNoticeView(notice: notice)
+    }
     .onOpenURL(perform: open)
     .onChange(of: PendingLink.shared.url, initial: true) { _, url in
       guard let url else { return }
@@ -86,6 +92,6 @@ struct AppView: View {
 
 struct AppView_Previews: PreviewProvider {
   static var previews: some View {
-    AppView()
+    AppView(launchNotice: .constant(nil))
   }
 }

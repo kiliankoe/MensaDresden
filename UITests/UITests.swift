@@ -131,4 +131,15 @@ class UITests: XCTestCase {
     closeButton.tap()
     XCTAssertTrue(viewer.waitForNonExistence(timeout: 5))
   }
+
+  @MainActor
+  func testOnboardingCanBeSkipped() {
+    app.launchArguments.append("--show-onboarding")
+    app.launch()
+
+    let skip = app.buttons["onboarding.skip"]
+    XCTAssertTrue(skip.waitForExistence(timeout: 5))
+    skip.tap()
+    XCTAssertTrue(skip.waitForNonExistence(timeout: 5))
+  }
 }

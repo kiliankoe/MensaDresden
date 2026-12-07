@@ -40,6 +40,10 @@ MENSA_DATA_MODE=fixtures
 
 This is what the screenshot UI tests use, so screenshots are independent of live API timing (weekends, holidays, current serving windows).
 
+### Onboarding and "What's new"
+
+On launch the app shows an onboarding after a fresh install and a "What's new" sheet after an update, see `LaunchNotice`. UI tests, screenshots and the `MENSA_DATA_MODE` override never show them. Launch with `--show-onboarding` or `--show-whats-new` to force one. Each release replaces the list in `WhatsNewView.features`.
+
 ### Shared code
 
 `MensaCore/` holds the code that the app, the watch app and the unit tests share. The widgets only compile `MensaCore/Common/`, so they don't link the packages the rest needs, such as TelemetryDeck. Each of these targets compiles the code as part of its own sources, so it is not a separate module and needs no `public` modifiers. `Project.swift` lists the packages once, as `commonDependencies` and `coreDependencies`. `MensaCore/` also holds `Localizable.xcstrings`, the String Catalog of the apps and widgets.

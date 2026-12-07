@@ -5,6 +5,7 @@ struct SettingsView: View {
   @Environment(Settings.self) var settings
   @Environment(API.self) var api
   @State private var showingAutoloadDetails = false
+  @State private var shownNotice: LaunchNotice?
 
   var shortVersion: String {
     Bundle.main.infoDictionary?["CFBundleShortVersionString"] as! String
@@ -63,18 +64,7 @@ struct SettingsView: View {
             }
           }
 
-          Picker(
-            selection: $settings.priceType,
-            label: Label {
-              Text("settings.price-type")
-            } icon: {
-              Image(systemName: "eurosign")
-            }
-          ) {
-            ForEach(Settings.PriceType.allCases, id: \.self) { priceType in
-              Text(LocalizedStringKey(priceType.rawValue)).tag(priceType)
-            }
-          }
+          PriceTypePicker()
         }
 
         #if DEBUG
@@ -161,6 +151,40 @@ struct SettingsView: View {
             }
           }
 
+          Button {
+            shownNotice = .onboarding
+          } label: {
+            Label {
+              HStack {
+                Text("settings.onboarding")
+                Spacer()
+                DisclosureIndicator()
+              }
+              .contentShape(Rectangle())
+            } icon: {
+              Image(systemName: "hand.wave")
+            }
+          }
+          .buttonStyle(.plain)
+          .accessibilityIdentifier("settings.onboarding")
+
+          Button {
+            shownNotice = .whatsNew
+          } label: {
+            Label {
+              HStack {
+                Text("whats-new.title")
+                Spacer()
+                DisclosureIndicator()
+              }
+              .contentShape(Rectangle())
+            } icon: {
+              Image(systemName: "sparkles")
+            }
+          }
+          .buttonStyle(.plain)
+          .accessibilityIdentifier("settings.whats-new")
+
           NavigationLink(destination: AboutView()) {
             Label {
               Text("settings.about")
@@ -177,8 +201,31 @@ struct SettingsView: View {
       Logger.breadcrumb.info("Appear SettingsView")
     }
     .sheet(isPresented: $showingAutoloadDetails) {
-      SafariView(
-        url: URL(string: "https://www.studentenwerk-dresden.de/mensen/emeal-autoload.html")!)
+      SafariView(url: .autoloadInformation)
+    }
+    .sheet(item: $shownNotice) { notice in
+      LaunchNoticeView(notice: notice)
+    }
+  }
+}
+
+/// Also offered by the onboarding.
+struct PriceTypePicker: View {
+  @Environment(Settings.self) var settings
+
+  var body: some View {
+    @Bindable var settings = settings
+    Picker(
+      selection: $settings.priceType,
+      label: Label {
+        Text("settings.price-type")
+      } icon: {
+        Image(systemName: "eurosign")
+      }
+    ) {
+      ForEach(Settings.PriceType.allCases, id: \.self) { priceType in
+        Text(LocalizedStringKey(priceType.rawValue)).tag(priceType)
+      }
     }
   }
 }

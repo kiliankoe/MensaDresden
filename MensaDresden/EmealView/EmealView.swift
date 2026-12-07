@@ -41,8 +41,7 @@ struct EmealView: View {
     .padding(.top)
     .padding(.horizontal)
     .sheet(isPresented: $showingSafari) {
-      SafariView(
-        url: URL(string: "https://www.studentenwerk-dresden.de/mensen/emeal-autoload.html")!)
+      SafariView(url: .autoloadInformation)
     }
   }
 

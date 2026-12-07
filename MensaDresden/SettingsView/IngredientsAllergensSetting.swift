@@ -12,12 +12,7 @@ struct IngredientsAllergensSetting: View {
         .font(.caption)
 
       Section(header: Text("settings.user-diet")) {
-        Picker("settings.user-diet", selection: $settings.userDiet) {
-          ForEach(DietType.allCases) { dietType in
-            Text(LocalizedStringKey(dietType.rawValue)).tag(dietType)
-          }
-        }
-        .pickerStyle(SegmentedPickerStyle())
+        DietPicker()
       }
 
       Section(header: Text("settings.ingredients")) {
@@ -38,6 +33,21 @@ struct IngredientsAllergensSetting: View {
     }
     .navigationTitle("settings.ingredients-allergens.title")
     .navigationBarTitleDisplayMode(.inline)
+  }
+}
+
+/// Also offered by the onboarding.
+struct DietPicker: View {
+  @Environment(Settings.self) var settings
+
+  var body: some View {
+    @Bindable var settings = settings
+    Picker("settings.user-diet", selection: $settings.userDiet) {
+      ForEach(DietType.allCases) { dietType in
+        Text(LocalizedStringKey(dietType.rawValue)).tag(dietType)
+      }
+    }
+    .pickerStyle(SegmentedPickerStyle())
   }
 }
 
