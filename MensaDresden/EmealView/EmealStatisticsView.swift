@@ -18,7 +18,7 @@ struct EmealStatisticsView: View {
     return grouped.map { (key, transactions) in
       let monthDate = calendar.date(from: key) ?? Date()
       let monthStr = monthDate.formatted(.dateTime.month(.abbreviated).year(.twoDigits))
-      let total = transactions.reduce(0) { $0 + abs($1.amount) }
+      let total = transactions.reduce(0) { $0 + $1.spending }
       return (monthStr, total, monthDate)
     }
     .sorted { $0.date < $1.date }
@@ -28,7 +28,7 @@ struct EmealStatisticsView: View {
     let grouped = Dictionary(grouping: salesTransactions) { $0.location }
     return grouped.map { (location, transactions) in
       let count = transactions.count
-      let total = transactions.reduce(0) { $0 + abs($1.amount) }
+      let total = transactions.reduce(0) { $0 + $1.spending }
       return (location, count, total)
     }
     .sorted { $0.count > $1.count }
@@ -50,11 +50,11 @@ struct EmealStatisticsView: View {
   }
 
   private var mostExpensivePurchases: [EmealKit.Transaction] {
-    Array(salesTransactions.sorted { abs($0.amount) > abs($1.amount) }.prefix(3))
+    Array(salesTransactions.sorted { $0.spending > $1.spending }.prefix(3))
   }
 
   private var totalSpent: Double {
-    salesTransactions.reduce(0) { $0 + abs($1.amount) }
+    salesTransactions.reduce(0) { $0 + $1.spending }
   }
 
   private var averageSpending: Double {
@@ -84,7 +84,7 @@ struct EmealStatisticsView: View {
     ]
     return (1...7).map { weekday in
       let transactions = grouped[weekday] ?? []
-      let total = transactions.reduce(0) { $0 + abs($1.amount) }
+      let total = transactions.reduce(0) { $0 + $1.spending }
       return (NSLocalizedString(dayKeys[weekday - 1], comment: ""), total)
     }
   }
@@ -96,7 +96,7 @@ struct EmealStatisticsView: View {
     }
 
     return grouped.mapValues { transactions in
-      transactions.reduce(0) { $0 + abs($1.amount) }
+      transactions.reduce(0) { $0 + $1.spending }
     }
   }
 
@@ -322,7 +322,7 @@ struct EmealStatisticsView: View {
                       .font(.subheadline)
                       .fontWeight(.semibold)
                     Spacer()
-                    Text(abs(purchase.amount).formatted(.euros))
+                    Text(purchase.spending.formatted(.euros))
                       .font(.title3)
                       .fontWeight(.bold)
                       .foregroundStyle(.red)
@@ -335,7 +335,8 @@ struct EmealStatisticsView: View {
                   if !purchase.positions.isEmpty {
                     Divider()
                       .padding(.vertical, 4)
-                    ForEach(purchase.positions, id: \.id) { position in
+                    // Without a top-up booked with the purchase.
+                    ForEach(purchase.positions.filter { $0.totalPrice > 0 }, id: \.id) { position in
                       HStack {
                         Text(verbatim: "\(position.amount) × \(position.name)")
                           .font(.caption)

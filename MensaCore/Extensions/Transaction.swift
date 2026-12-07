@@ -180,3 +180,12 @@ extension Transaction.Position {
       totalPrice: price, discount: discount, rating: 0)
   }
 }
+
+extension Transaction {
+  /// What the purchase cost, without an Autoload top-up booked with it.
+  nonisolated var spending: Double {
+    guard !positions.isEmpty else { return abs(amount) }
+    // A top-up at the register is a position with a negative price in the same sale.
+    return positions.map(\.totalPrice).filter { $0 > 0 }.reduce(0, +)
+  }
+}
