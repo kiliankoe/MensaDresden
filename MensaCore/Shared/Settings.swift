@@ -19,7 +19,7 @@ class Settings {
 
     // Assigning in init skips `didSet`, so nothing is written back.
     favoriteCanteens = defaults.stringArray(forKey: "favoriteCanteens") ?? []
-    priceType = defaults.string(forKey: "priceType").flatMap(PriceType.init(rawValue:)) ?? .student
+    priceType = PriceType(defaults: defaults)
     canteenSorting =
       defaults.string(forKey: "canteenSorting").flatMap(CanteenSorting.init(rawValue:)) ?? .default
     let preferences = MealPreferences(defaults: defaults)
@@ -105,9 +105,14 @@ class Settings {
 
   // MARK: Price Type
 
-  enum PriceType: String, CaseIterable {
+  nonisolated enum PriceType: String, CaseIterable {
     case student
     case employee
+
+    /// Reads the stored price type without `Settings`, which only the apps create.
+    init(defaults: UserDefaults) {
+      self = defaults.string(forKey: "priceType").flatMap(Self.init(rawValue:)) ?? .student
+    }
   }
 
   var priceType: PriceType {

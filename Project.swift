@@ -130,6 +130,7 @@ let project = Project(
         "MensaDresden/Icon.icon",
         "MensaDresden/Base.lproj/LaunchScreen.storyboard",
         "MensaDresden/InfoPlist.xcstrings",
+        "MensaDresden/AppShortcuts.xcstrings",
         "MensaCore/Localizable.xcstrings",
         "MensaCore/PrivacyInfo.xcprivacy",
         "MensaDresden/Resources/FixtureMealImages/**",

@@ -48,6 +48,10 @@ This is what the screenshot UI tests use, so screenshots are independent of live
 
 The `MensaWidgets` extension reads the user's settings, favorites, last Emeal scan and Autoload credentials through the `group.io.kilian.MensaDresden` app group, which is shared by its user defaults suite and keychain access group. Anything a widget needs therefore has to be stored there. Widgets follow the fixture data mode setting in the app, but not the `MENSA_DATA_MODE` launch override.
 
+### Shortcuts
+
+The App Intents in `MensaDresden/Intents/` offer a "Get Meals" action for Shortcuts and Siri, open a canteen's menu, and make canteens findable in Spotlight. They can run without the app's UI, so they load data through `WidgetData` like the widgets do, and they read the user's settings from the app group. `CanteenEntity` lives in `MensaCore/Common/` because the widget configuration uses it too. The App Shortcut phrases are localized in `MensaDresden/AppShortcuts.xcstrings` (English and German), every other string in the shared String Catalog.
+
 ### Unit tests
 
 `MensaDresdenTests` tests parts of `MensaCore/` and the widgets' shared logic. It compiles those sources directly instead of hosting the app:

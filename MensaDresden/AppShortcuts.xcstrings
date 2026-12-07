@@ -1,0 +1,69 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Get meals at ${canteen} in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Gerichte von ${canteen} in ${applicationName} abrufen",
+              "Was gibt es in ${canteen} in ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Get meals in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Gerichte in ${applicationName} abrufen"
+            ]
+          }
+        }
+      }
+    },
+    "Open ${target} in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "${target} in ${applicationName} öffnen",
+              "Speiseplan von ${target} in ${applicationName} zeigen"
+            ]
+          }
+        }
+      }
+    },
+    "Open a canteen in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Mensa in ${applicationName} öffnen"
+            ]
+          }
+        }
+      }
+    },
+    "What's for lunch in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Was gibt's heute in ${applicationName}",
+              "Was gibt es zu essen in ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

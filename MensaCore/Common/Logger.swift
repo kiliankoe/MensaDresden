@@ -10,4 +10,5 @@ nonisolated extension Logger {
   static let settings = Logger(subsystem: subsystem, category: "Settings")
   static let newsfeed = Logger(subsystem: subsystem, category: "Newsfeed")
   static let widgets = Logger(subsystem: subsystem, category: "Widgets")
+  static let intents = Logger(subsystem: subsystem, category: "Intents")
 }

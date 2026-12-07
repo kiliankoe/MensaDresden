@@ -2,6 +2,8 @@ import SwiftUI
 import os.log
 
 struct AppView: View {
+  @Environment(API.self) private var api
+
   enum Tab {
     case menu
     case emeal
@@ -45,12 +47,26 @@ struct AppView: View {
     .minimizesTabBarOnScroll()
     .tint(.green)
     .onOpenURL(perform: open)
+    .onChange(of: PendingLink.shared.url, initial: true) { _, url in
+      guard let url else { return }
+      open(url)
+      PendingLink.shared.url = nil
+    }
+    .task(id: loadedCanteens.map(\.id)) {
+      guard !loadedCanteens.isEmpty else { return }
+      await CanteenEntity.index(loadedCanteens)
+    }
     .onAppear {
       Logger.breadcrumb.info("Appear AppView")
     }
   }
 
-  /// Handles the links of the widgets, see `WidgetLink`.
+  private var loadedCanteens: [CanteenEntity] {
+    guard case .success(let canteens) = api.canteens else { return [] }
+    return canteens.map { CanteenEntity(id: $0.id, name: $0.name) }
+  }
+
+  /// Handles the links of the widgets and App Intents, see `WidgetLink`.
   private func open(_ url: URL) {
     Logger.breadcrumb.info("Open URL \(url)")
     guard url.scheme == "mensadresden" else { return }

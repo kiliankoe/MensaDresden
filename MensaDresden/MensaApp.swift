@@ -9,6 +9,7 @@ struct MensaApp: App {
   private var feedparser: Feedparser
 
   @Environment(\.scenePhase) private var scenePhase
+  @State private var hasSentSettings = false
 
   init() {
     self.settings = Settings()
@@ -52,15 +53,18 @@ struct MensaApp: App {
     self.feedparser = Feedparser()
 
     Analytics.setup()
+  }
 
+  /// Sent once the app shows, since Shortcuts also launch it in the background to run an intent.
+  private func sendCurrentSettings() {
     Analytics.send(
       .currentSettings,
       with: [
-        "settingsFavoritedCanteensCount": String(self.settings.favoriteCanteens.count),
-        "settingsHasAutoloadCredentials": String(self.settings.autoloadCardnumber != nil),
-        "settingsCanteenSortingMode": self.settings.canteenSorting.rawValue,
-        "settingsUserDiet": self.settings.userDiet.rawValue,
-        "settingsPriceType": self.settings.priceType.rawValue,
+        "settingsFavoritedCanteensCount": String(settings.favoriteCanteens.count),
+        "settingsHasAutoloadCredentials": String(settings.autoloadCardnumber != nil),
+        "settingsCanteenSortingMode": settings.canteenSorting.rawValue,
+        "settingsUserDiet": settings.userDiet.rawValue,
+        "settingsPriceType": settings.priceType.rawValue,
         "settingsHasChangedIngredientList": String(
           UserDefaults.mensaDresdenGroup.object(forKey: "ingredientBlacklist") != nil),
         "settingsHasChangedAllergenList": String(
@@ -77,6 +81,10 @@ struct MensaApp: App {
         .environment(feedparser)
     }
     .onChange(of: scenePhase) { _, phase in
+      if phase == .active, !hasSentSettings {
+        hasSentSettings = true
+        sendCurrentSettings()
+      }
       // Settings, favorites and scans all change while the app is open, so one reload covers them.
       if phase == .background {
         WidgetCenter.shared.reloadAllTimelines()
