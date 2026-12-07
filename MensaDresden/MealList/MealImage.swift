@@ -7,6 +7,8 @@ struct MealImage: View {
   var height: CGFloat?
   var contentMode: ContentMode
 
+  @State private var attempt = 0
+
   var placeholderImage: some View {
     Image("meal_placeholder")
       .resizable()
@@ -49,14 +51,21 @@ struct MealImage: View {
             .aspectRatio(contentMode: self.contentMode)
             .frame(width: self.width)
             .accessibilityIgnoresInvertColors()
-        case .failure(_):
+        case .failure(let error):
           placeholderImage
+            .onAppear {
+              // A push that rebuilds the view cancels the load, and the image doesn't retry itself.
+              if (error as? URLError)?.code == .cancelled {
+                attempt += 1
+              }
+            }
         case .empty:
           placeholderImage
         @unknown default:
           placeholderImage
         }
       }
+      .id(attempt)
     }
   }
 }
