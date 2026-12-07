@@ -11,8 +11,6 @@ struct WhatsNewView: View {
       ("calendar", "whats-new.week-overview.title", "whats-new.week-overview.text"),
       ("square.2.layers.3d", "whats-new.shortcuts.title", "whats-new.shortcuts.text"),
       ("rectangle.split.2x1", "whats-new.duo.title", "whats-new.duo.text"),
-      ("photo", "whats-new.photos.title", "whats-new.photos.text"),
-      ("chart.bar", "whats-new.statistics.title", "whats-new.statistics.text"),
     ]
 
   @Environment(\.dismiss) private var dismiss
