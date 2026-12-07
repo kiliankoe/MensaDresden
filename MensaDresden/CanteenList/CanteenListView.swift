@@ -7,23 +7,31 @@ struct CanteenListView: View {
   @Environment(Settings.self) var settings
   @Environment(LocationManager.self) var locationManager
 
+  /// A screen pushed onto the canteen list.
   enum Selection: Hashable {
     case weekOverview
     case canteen(id: Int)
+    /// A canteen's full menu for a day, opened from the week overview.
+    case dayMenu(canteenID: Int, day: Date)
   }
 
-  /// What the menu column shows, so widgets can open a canteen.
-  @Binding var selection: Selection?
+  /// The screens on top of the canteen list, so widgets can open a canteen.
+  @Binding var path: [Selection]
 
   @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
   @State private var searchQuery = ""
   @State private var meal: Meal?
-  @State private var columnVisibility = NavigationSplitViewVisibility.all
   @State private var compactColumn = NavigationSplitViewColumn.sidebar
 
-  /// How many columns the system lays side by side, which it decides by width.
-  @State private var fittingColumns = 1
+  /// Unknown until the first layout.
+  @State private var width: Double?
+
+  /// On narrow regular widths, e.g. an open iPhone Duo in portrait (669 points), the system
+  /// lays the leading column over the meal instead of next to it. Those get the compact layout.
+  private var sizeClass: UserInterfaceSizeClass? {
+    if let width, width < 700 { .compact } else { horizontalSizeClass }
+  }
 
   /// Opens a meal, or closes it with `nil`.
   private var shownMeal: Binding<Meal?> {
@@ -31,26 +39,10 @@ struct CanteenListView: View {
       get: { meal },
       set: { newValue in
         meal = newValue
-        // Applied on every tap, since the user can show other columns while a meal is open.
-        columnVisibility = preferredVisibility
-        if newValue != nil {
-          compactColumn = .detail
-        } else if compactColumn == .detail {
-          compactColumn = selection == nil ? .sidebar : .content
-        }
+        // Compact widths show one column at a time.
+        compactColumn = newValue == nil ? .sidebar : .detail
       }
     )
-  }
-
-  /// Which columns to show where not all three fit. With room for two, the canteen list makes
-  /// room once a canteen is picked. With room for one, a meal shows alone, as the menu would
-  /// cover it.
-  private var preferredVisibility: NavigationSplitViewVisibility {
-    switch fittingColumns {
-    case 3...: .all
-    case 2: meal != nil || selection != nil ? .doubleColumn : .all
-    default: meal != nil ? .detailOnly : .all
-    }
   }
 
   var filteredCanteens: LoadingResult<[Canteen]> {
@@ -115,76 +107,22 @@ struct CanteenListView: View {
   }
 
   var body: some View {
-    NavigationSplitView(columnVisibility: $columnVisibility, preferredCompactColumn: $compactColumn)
-    {
-      LoadingListView(
-        result: filteredCanteens,
-        noDataMessage: "canteens.no-data",
-        retryAction: { Task { await self.api.loadCanteens() } },
-        showRetryOnNoData: true,
-        listView: { canteens in
-          List(selection: $selection) {
-            if searchQuery.isEmpty, !favorites(in: canteens).isEmpty {
-              NavigationLink(value: Selection.weekOverview) {
-                Label("week.title", systemImage: "calendar")
-              }
-              .accessibilityIdentifier("canteens.week-overview")
-            }
-            ForEach(self.sort(canteens: canteens)) { canteen in
-              NavigationLink(value: Selection.canteen(id: canteen.id)) {
-                CanteenCell(canteen: canteen)
-              }
-            }
+    NavigationSplitView(preferredCompactColumn: $compactColumn) {
+      // Canteens and menus share the leading column, so the meal gets the larger one.
+      NavigationStack(path: $path) {
+        canteenList
+          .navigationDestination(for: Selection.self) { selection in
+            content(for: selection)
+              // A deep link swaps the canteen in place, which would keep the picked day.
+              .id(selection)
           }
-          .listStyle(PlainListStyle())
-        }
-      )
-      .navigationTitle("canteens.nav")
-      .toolbar {
-        ToolbarItem {
-          Menu(
-            content: {
-              Button(action: {
-                settings.canteenSorting = .default
-              }) {
-                Label("default", systemImage: "list.bullet")
-              }
-
-              Button(action: {
-                settings.canteenSorting = .distance
-              }) {
-                Label("distance", systemImage: "location")
-              }
-
-              Button(action: {
-                settings.canteenSorting = .alphabetical
-              }) {
-                Label("alphabetical", systemImage: "abc")
-              }
-            },
-            label: {
-              Label("settings.canteen-sorting", systemImage: "arrow.up.arrow.down")
-            }
-          )
-        }
-      }
-      .searchable(text: $searchQuery)
-    } content: {
-      if let selection {
-        content(for: selection)
-          .id(selection)
-      } else {
-        ContentUnavailableView(
-          "canteens.placeholder", systemImage: "takeoutbag.and.cup.and.straw"
-        )
-        .accessibilityIdentifier("canteens.placeholder")
       }
     } detail: {
       if let meal {
         MealDetailContainerView(meal: meal)
           .toolbar {
             // Compact widths push the meal, which brings a back button.
-            if horizontalSizeClass == .regular {
+            if sizeClass == .regular {
               ToolbarItem(placement: .cancellationAction) {
                 Button("close", systemImage: "xmark") {
                   shownMeal.wrappedValue = nil
@@ -193,49 +131,87 @@ struct CanteenListView: View {
               }
             }
           }
-      } else if selection != nil {
+      } else {
         ContentUnavailableView(
           "canteens.placeholder", systemImage: "takeoutbag.and.cup.and.straw"
         )
+        .accessibilityIdentifier("canteens.placeholder")
       }
     }
-    .onGeometryChange(for: Int.self) {
-      // Measured: an open iPhone Duo in portrait (669 points) fits one, an iPad in portrait
-      // (834 points) two, and an iPad in landscape (1210 points) three.
-      switch $0.size.width {
-      case 1100...: 3
-      case 700...: 2
-      default: 1
-      }
+    .navigationSplitViewStyle(.balanced)
+    .environment(\.horizontalSizeClass, sizeClass)
+    .onGeometryChange(for: Double.self) {
+      $0.size.width
     } action: {
-      fittingColumns = $0
+      width = $0
     }
     .onChange(of: compactColumn) {
       // Going back from a meal on compact widths closes it.
-      if horizontalSizeClass == .compact, compactColumn != .detail {
+      if sizeClass == .compact, compactColumn != .detail {
         meal = nil
       }
     }
-    .onChange(of: preferredVisibility) {
-      columnVisibility = preferredVisibility
-    }
-    .onChange(of: columnVisibility) {
-      // The system hides the canteen list whenever a screen that fits fewer than three columns
-      // lays out, e.g. at launch, and ignores changes until that pass is over.
-      guard preferredVisibility == .all, columnVisibility != .all else { return }
-      Task {
-        try? await Task.sleep(for: .milliseconds(100))
-        columnVisibility = preferredVisibility
-      }
-    }
-    .onChange(of: selection) {
+    .onChange(of: path) {
       shownMeal.wrappedValue = nil
-      // Also closes a canteen list that was opened over the menu.
-      columnVisibility = preferredVisibility
     }
     .onAppear {
       Logger.breadcrumb.info("Appear CanteenListView")
     }
+  }
+
+  private var canteenList: some View {
+    LoadingListView(
+      result: filteredCanteens,
+      noDataMessage: "canteens.no-data",
+      retryAction: { Task { await self.api.loadCanteens() } },
+      showRetryOnNoData: true,
+      listView: { canteens in
+        List {
+          if searchQuery.isEmpty, !favorites(in: canteens).isEmpty {
+            NavigationLink(value: Selection.weekOverview) {
+              Label("week.title", systemImage: "calendar")
+            }
+            .accessibilityIdentifier("canteens.week-overview")
+          }
+          ForEach(self.sort(canteens: canteens)) { canteen in
+            NavigationLink(value: Selection.canteen(id: canteen.id)) {
+              CanteenCell(canteen: canteen)
+            }
+          }
+        }
+        .listStyle(PlainListStyle())
+      }
+    )
+    .navigationTitle("canteens.nav")
+    .toolbar {
+      ToolbarItem {
+        Menu(
+          content: {
+            Button(action: {
+              settings.canteenSorting = .default
+            }) {
+              Label("default", systemImage: "list.bullet")
+            }
+
+            Button(action: {
+              settings.canteenSorting = .distance
+            }) {
+              Label("distance", systemImage: "location")
+            }
+
+            Button(action: {
+              settings.canteenSorting = .alphabetical
+            }) {
+              Label("alphabetical", systemImage: "abc")
+            }
+          },
+          label: {
+            Label("settings.canteen-sorting", systemImage: "arrow.up.arrow.down")
+          }
+        )
+      }
+    }
+    .searchable(text: $searchQuery)
   }
 
   @ViewBuilder
@@ -244,13 +220,16 @@ struct CanteenListView: View {
     case (.loading, _):
       ProgressView()
     case (.success(let canteens), .weekOverview):
-      // Its own stack, so a day's menu pushes onto the overview instead of taking the meal's column.
-      NavigationStack {
-        WeekOverviewView(canteens: favorites(in: canteens), selectedMeal: shownMeal)
-      }
+      WeekOverviewView(canteens: favorites(in: canteens), selectedMeal: shownMeal)
     case (.success(let canteens), .canteen(let id)):
       if let canteen = canteens.first(where: { $0.id == id }) {
         MealListView(canteen: canteen, selectedMeal: shownMeal)
+      } else {
+        Text("canteens.no-data")
+      }
+    case (.success(let canteens), .dayMenu(let id, let day)):
+      if let canteen = canteens.first(where: { $0.id == id }) {
+        CustomDateMealListView(canteen: canteen, selectedDate: day, selectedMeal: shownMeal)
       } else {
         Text("canteens.no-data")
       }
@@ -265,7 +244,7 @@ struct ContentView_Previews: PreviewProvider {
   static var previews: some View {
     let settings = Settings()
 
-    return CanteenListView(selection: .constant(nil))
+    return CanteenListView(path: .constant([]))
       .environment(settings)
       .environment(API(settings: Settings()))
   }

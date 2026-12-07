@@ -34,10 +34,7 @@ class Screenshots: XCTestCase {
     snapshot("03_Meal")
 
     app.closeMeal()
-    // In regular width the canteen list is already visible next to the menu.
-    if app.windowSizeClass == .compact {
-      app.goBack()
-    }
+    app.goBack()
     app.scrollToTop()
     Thread.sleep(forTimeInterval: 1)  // Let scrolling indicator disappear
     snapshot("04_Canteens")

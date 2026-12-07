@@ -42,15 +42,17 @@ struct MealList: View {
       listView: { meals in
         Group {
           if let selection {
-            // Selects by ID, since `Meal` isn't `Hashable`.
-            let id = Binding<Meal.ID?>(
-              get: { selection.wrappedValue?.id },
-              set: { id in selection.wrappedValue = meals.first { $0.id == id } }
-            )
-            List(meals, selection: id) { meal in
-              NavigationLink(value: meal.id) {
+            List(meals) { meal in
+              // A button, since a link would push onto the stack the list sits in.
+              Button {
+                selection.wrappedValue = meal
+              } label: {
                 MealCell(meal: meal)
+                  .contentShape(.rect)
               }
+              .buttonStyle(.plain)
+              .listRowBackground(
+                meal.id == selection.wrappedValue?.id ? Color(.systemGray5) : nil)
             }
           } else {
             List(meals) { meal in
