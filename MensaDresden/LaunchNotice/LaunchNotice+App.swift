@@ -9,9 +9,7 @@ extension LaunchNotice: Identifiable {
 
   private static let lastSeenVersionKey = "launchNotice.lastSeenVersion"
 
-  private static var currentVersion: String {
-    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-  }
+  private static let onboardingPendingKey = "launchNotice.onboardingPending"
 
   /// The notice to present on this launch. Call it before creating `Settings`, whose migrations
   /// write to the standard defaults on every launch.
@@ -30,17 +28,27 @@ extension LaunchNotice: Identifiable {
       || AppDataMode.from(launchEnvironment: environment) != nil
     guard !isAutomated else { return nil }
 
-    return pending(
+    let notice = pending(
       lastSeenVersion: defaults.string(forKey: lastSeenVersionKey),
-      currentVersion: currentVersion,
+      // The version of the list instead of the app's, so a release that keeps the list doesn't
+      // show it again.
+      currentVersion: WhatsNewView.version,
       // Every version since 2023 sets this flag on launch, so only fresh installs lack it.
       hasUsedAppBefore: defaults.object(forKey: "appSettingsMigratedToAppGroup") != nil
+        && !defaults.bool(forKey: onboardingPendingKey)
     )
+    if notice == .onboarding {
+      // This launch sets the flag above, and it may end before the onboarding was seen, e.g. when
+      // a shortcut launched the app in the background.
+      defaults.set(true, forKey: onboardingPendingKey)
+    }
+    return notice
   }
 
   /// Keeps either notice from showing again until the next update.
   static func markSeen() {
-    UserDefaults.standard.set(currentVersion, forKey: lastSeenVersionKey)
+    UserDefaults.standard.set(WhatsNewView.version, forKey: lastSeenVersionKey)
+    UserDefaults.standard.removeObject(forKey: onboardingPendingKey)
   }
 }
 

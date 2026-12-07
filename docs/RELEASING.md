@@ -16,7 +16,7 @@ How to ship a new version of Mensa Dresden. This project no longer uses Xcode Cl
 ## Release (App Store)
 
 1. **Bump the version** — set `appVersion` in `Project.swift` (e.g. `2026.4`).
-2. **Write release notes** — edit `fastlane/metadata/<locale>/release_notes.txt` for each store locale (one folder per locale under `fastlane/metadata/`).
+2. **Write release notes** — edit `fastlane/metadata/<locale>/release_notes.txt` for each store locale (one folder per locale under `fastlane/metadata/`). If the release has changes worth showing in the app, replace `WhatsNewView.features` and raise `WhatsNewView.version` to match; leave both alone otherwise, so the old list doesn't show again.
 3. **Build & upload the binary** — `fastlane ios release`. The build lands in ASC under the `2026.4` train; allow a few minutes for processing.
 4. **Push metadata & create the version** — `fastlane ios upload_metadata`. `deliver` creates/updates the `2026.4` version record and uploads the localized text.
   - `upload_metadata` does not upload screenshots; use `fastlane ios upload_screenshots` if needed.

@@ -1,7 +1,10 @@
 import SwiftUI
 
 struct WhatsNewView: View {
-  /// The changes of the current release, replaced with each one.
+  /// The release `features` describes. Raising it shows the sheet to everyone who updates.
+  static let version = "2026.4"
+
+  /// The changes of that release, replaced together with `version`.
   static let features:
     [(systemImage: String, title: LocalizedStringKey, text: LocalizedStringKey)] = [
       ("square.grid.2x2", "whats-new.widgets.title", "whats-new.widgets.text"),

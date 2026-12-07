@@ -42,7 +42,7 @@ This is what the screenshot UI tests use, so screenshots are independent of live
 
 ### Onboarding and "What's new"
 
-On launch the app shows an onboarding after a fresh install and a "What's new" sheet after an update, see `LaunchNotice`. UI tests, screenshots and the `MENSA_DATA_MODE` override never show them. Launch with `--show-onboarding` or `--show-whats-new` to force one. Each release replaces the list in `WhatsNewView.features`.
+On launch the app shows an onboarding after a fresh install and a "What's new" sheet after an update, see `LaunchNotice`. UI tests, screenshots and the `MENSA_DATA_MODE` override never show them. Launch with `--show-onboarding` or `--show-whats-new` to force one. A release with changes to show replaces the list in `WhatsNewView.features` and raises `WhatsNewView.version`.
 
 ### Shared code
 
