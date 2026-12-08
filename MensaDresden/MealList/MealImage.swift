@@ -9,6 +9,17 @@ struct MealImage: View {
 
   @State private var loaded: (url: URL, image: UIImage)?
 
+  private var image: UIImage? {
+    if let loaded, loaded.url == meal.image {
+      return loaded.image
+    }
+    // Bundled fixture images show right away, so screenshots never catch the placeholder.
+    if meal.image.isFileURL {
+      return UIImage(contentsOfFile: meal.image.path)
+    }
+    return nil
+  }
+
   var placeholderImage: some View {
     Image("meal_placeholder")
       .resizable()
@@ -44,7 +55,7 @@ struct MealImage: View {
       .accessibilityHidden(true)
     } else {
       Group {
-        if let image = loaded?.image {
+        if let image {
           Image(uiImage: image)
             .resizable()
             .aspectRatio(contentMode: self.contentMode)
