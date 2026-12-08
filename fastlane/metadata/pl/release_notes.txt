@@ -1,1 +1,5 @@
-Poprawki błędów wizualnych i nowe tłumaczenia.
+- Widżety na ekran początkowy: jadłospis stołówki i saldo karty Emeal
+- Przegląd tygodnia dla ulubionych stołówek
+- Skróty i Siri: sprawdź dania lub otwórz stołówkę, znajdź stołówki w Spotlight
+- Układ dla iPhone'a Duo
+- Statystyki Emeal nie liczą już doładowań Autoload jako zakupów

@@ -1,1 +1,5 @@
-Opravy vizuálních chyb a nové překlady.
+- Widgety na plochu: jídelníček menzy a zůstatek na kartě Emeal
+- Týdenní přehled oblíbených menz
+- Zkratky a Siri: zobraz jídla nebo otevři menzu a najdi menzy ve Spotlightu
+- Rozložení pro iPhone Duo
+- Statistiky Emeal už nepočítají dobití přes Autoload jako nákupy

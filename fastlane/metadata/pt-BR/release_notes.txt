@@ -1,1 +1,5 @@
-Correções de erros visuais e novas traduções.
+- Widgets para a tela de início: o cardápio de um refeitório e seu saldo Emeal
+- Visão semanal dos seus refeitórios favoritos
+- Atalhos e Siri: veja os pratos ou abra um refeitório, e encontre refeitórios no Spotlight
+- Um layout feito para o iPhone Duo
+- As estatísticas do Emeal não contam mais as recargas do Autoload como compras

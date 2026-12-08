@@ -1,1 +1,5 @@
-Correcciones de errores visuales y nuevas traducciones.
+- Widgets para la pantalla de inicio: el menú de un comedor y tu saldo Emeal
+- Resumen semanal de tus comedores favoritos
+- Atajos y Siri: consulta los platos o abre un comedor, y encuentra comedores en Spotlight
+- Un diseño pensado para el iPhone Duo
+- Las estadísticas de Emeal ya no cuentan las recargas de Autoload como compras

@@ -1,1 +1,5 @@
-Visuelle Bugfixes und neue Übersetzungen.
+- Widgets für den Home-Bildschirm: der Speiseplan einer Mensa und dein Emeal-Guthaben
+- Wochenübersicht für deine Lieblingsmensen
+- Kurzbefehle und Siri: Gerichte abrufen oder eine Mensa öffnen, Mensen in Spotlight finden
+- Ein Layout für das iPhone Duo
+- Emeal-Statistiken zählen Autoload-Aufladungen nicht mehr als Einkäufe

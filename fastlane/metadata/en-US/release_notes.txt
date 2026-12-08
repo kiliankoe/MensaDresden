@@ -1,1 +1,5 @@
-Visual bug fixes and new translations.
+- Widgets for your home screen: a canteen's menu and your Emeal balance
+- Week overview for your favorite canteens
+- Shortcuts and Siri: get meals or open a canteen, and find canteens in Spotlight
+- A layout made for iPhone Duo
+- Emeal statistics no longer count Autoload top-ups as purchases

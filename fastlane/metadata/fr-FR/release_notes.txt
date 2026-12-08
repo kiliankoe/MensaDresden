@@ -1,1 +1,5 @@
-Corrections de bugs visuels et nouvelles traductions.
+- Widgets pour l'écran d'accueil : le menu d'un restaurant universitaire et ton solde Emeal
+- Aperçu de la semaine pour tes restaurants favoris
+- Raccourcis et Siri : consulte les plats ou ouvre un restaurant, et trouve les restaurants dans Spotlight
+- Une mise en page conçue pour l'iPhone Duo
+- Les statistiques Emeal ne comptent plus les recharges Autoload comme des achats

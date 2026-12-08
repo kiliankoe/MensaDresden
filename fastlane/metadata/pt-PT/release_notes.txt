@@ -1,1 +1,5 @@
-Correções de erros visuais e novas traduções.
+- Widgets para o ecrã principal: a ementa de uma cantina e o teu saldo Emeal
+- Resumo semanal das tuas cantinas favoritas
+- Atalhos e Siri: consulta os pratos ou abre uma cantina, e encontra cantinas no Spotlight
+- Um layout feito para o iPhone Duo
+- As estatísticas do Emeal já não contam os carregamentos do Autoload como compras

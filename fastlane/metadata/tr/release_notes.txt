@@ -1,1 +1,5 @@
-Görsel hata düzeltmeleri ve yeni çeviriler.
+- Ana ekran araç takımları: bir yemekhanenin menüsü ve Emeal bakiyen
+- Favori yemekhanelerin için haftalık görünüm
+- Kestirmeler ve Siri: yemekleri getir veya bir yemekhaneyi aç, yemekhaneleri Spotlight'ta bul
+- iPhone Duo için tasarlanmış düzen
+- Emeal istatistikleri artık Autoload yüklemelerini alışveriş olarak saymıyor

@@ -1,1 +1,5 @@
-Correzioni di bug visivi e nuove traduzioni.
+- Widget per la schermata Home: il menu di una mensa e il tuo saldo Emeal
+- Panoramica settimanale delle tue mense preferite
+- Comandi Rapidi e Siri: consulta i piatti o apri una mensa, e trova le mense in Spotlight
+- Un layout pensato per iPhone Duo
+- Le statistiche Emeal non contano più le ricariche Autoload come acquisti
