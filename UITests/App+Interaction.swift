@@ -41,6 +41,12 @@ extension XCUIApplication {
     self.windows.firstMatch.horizontalSizeClass
   }
 
+  /// Whether the meal shows next to the menu. Regular widths too narrow for that, e.g. an open
+  /// iPhone Duo in portrait, use the compact layout.
+  var fitsTwoColumns: Bool {
+    windowSizeClass == .regular && windows.firstMatch.frame.width >= 700
+  }
+
   func tabButton(_ tab: Tab) -> XCUIElement {
     let byIdentifier = self.tabBars.buttons[tab.identifier]
     if byIdentifier.waitForExistence(timeout: 2) {

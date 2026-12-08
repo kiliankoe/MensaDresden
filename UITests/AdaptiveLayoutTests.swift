@@ -43,13 +43,6 @@ class AdaptiveLayoutTests: XCTestCase {
       file: file, line: line)
   }
 
-  /// Whether the meal shows next to the menu. Regular widths too narrow for that, e.g. an open
-  /// iPhone Duo in portrait, use the compact layout.
-  @MainActor
-  private var fitsTwoColumns: Bool {
-    app.windowSizeClass == .regular && app.windows.firstMatch.frame.width >= 700
-  }
-
   @MainActor
   private var mealDetail: XCUIElement {
     app.descendants(matching: .any)["meal-detail"]
@@ -62,13 +55,14 @@ class AdaptiveLayoutTests: XCTestCase {
 
     app.openCanteen("Alte Mensa")
     assertShowsMeals(of: "Alte Mensa")
-    XCTAssertEqual(placeholder.exists, fitsTwoColumns, "Placeholder should fill the meal column")
+    XCTAssertEqual(
+      placeholder.exists, app.fitsTwoColumns, "Placeholder should fill the meal column")
 
     app.selectMeal(0)
     XCTAssertTrue(mealDetail.waitForExistence(timeout: 5))
     XCTAssertFalse(placeholder.exists)
     // Screens that fit two columns keep the menu next to the meal, narrower ones show it alone.
-    XCTAssertEqual(app.dayPicker.isHittable, fitsTwoColumns)
+    XCTAssertEqual(app.dayPicker.isHittable, app.fitsTwoColumns)
 
     app.closeMeal()
     XCTAssertTrue(mealDetail.waitForNonExistence(timeout: 5))
@@ -94,7 +88,7 @@ class AdaptiveLayoutTests: XCTestCase {
   @MainActor
   func testCompactLayoutPushesAndPopsMealList() throws {
     app.launch()
-    if fitsTwoColumns {
+    if app.fitsTwoColumns {
       throw XCTSkip("Requires the compact layout")
     }
 
