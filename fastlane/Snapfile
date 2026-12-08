@@ -1,7 +1,9 @@
+# One device per display size App Store Connect asks for, smaller sizes are scaled down from
+# these. iPhone Duo has its own lane, screenshots_duo, since snapshot boots it closed.
 devices([
-  "iPhone 17 Pro Max",
-  "iPhone 11 Pro Max",
-  "iPad Pro 13-inch (M4)",
+  "iPhone 18 Pro Max",
+  "iPhone 18 Pro",
+  "iPad Pro 13-inch (M5)",
 ])
 
 # App Store Connect locale codes — these must match the metadata folder names

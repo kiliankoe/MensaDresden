@@ -34,5 +34,6 @@ How to ship a new version of Mensa Dresden. This project no longer uses Xcode Cl
 ## Screenshots & metadata (independent of a release)
 
 - `fastlane ios screenshots` — regenerate (config in `fastlane/Snapfile`).
+- `fastlane ios screenshots_duo` — iPhone Duo screenshots, after `screenshots`, on a booted Duo simulator. Run it once open in landscape and once closed (pose set in Device Hub).
 - `fastlane ios download_metadata` / `upload_metadata` — pull from / push to ASC.
 - Full lane list: `fastlane/README.md` or `fastlane lanes`.

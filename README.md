@@ -111,18 +111,18 @@ Fastlane is configured for automated localized screenshots using the `Screenshot
 fastlane ios screenshots
 ```
 
-This generates fresh screenshots in `appstore_screenshots`. The devices and languages (and other snapshot options) are configured in `fastlane/Snapfile`.
+This generates fresh screenshots in `appstore_screenshots` and clears the previous ones. The devices and languages (and other snapshot options) are configured in `fastlane/Snapfile`.
 
-To upload screenshots to App Store Connect (without uploading a build or metadata):
+iPhone Duo screenshots come from a separate lane, since `snapshot` boots the simulator closed and only Xcode's Device Hub can open it. After `fastlane ios screenshots`, boot the iPhone Duo simulator and run the lane twice: once open in landscape for the menu, once closed for the week overview, Emeal and the canteen list on the outer display.
+
+```bash
+fastlane ios screenshots_duo
+```
+
+To upload screenshots to App Store Connect (without uploading a build or metadata), which replaces every screenshot set of each language, the iPhone Duo's included:
 
 ```bash
 fastlane ios upload_screenshots
-```
-
-Or generate and upload in one go:
-
-```bash
-fastlane ios screenshots_and_upload
 ```
 
 ### App Store metadata
@@ -145,10 +145,4 @@ Upload metadata and already-generated screenshots together:
 
 ```bash
 fastlane ios upload_metadata_and_screenshots
-```
-
-Or generate fresh screenshots first, then upload both metadata and screenshots:
-
-```bash
-fastlane ios screenshots_and_upload_all_assets
 ```

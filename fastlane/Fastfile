@@ -104,6 +104,67 @@ platform :ios do
     snapshot
   end
 
+  # snapshot boots simulators closed, and only Xcode's Device Hub can open an iPhone Duo. This
+  # lane runs the screenshot test the way snapshot does, in the Duo's current pose: the menu
+  # when it's open in landscape, the rest when it's closed. Run it once in each.
+  desc "Generate localized App Store screenshots on a booted iPhone Duo simulator"
+  lane :screenshots_duo do
+    scrub_build_env
+    require "json"
+    require "open3"
+    require "fastimage"
+    require "snapshot"
+
+    booted, = Open3.capture2("xcrun", "simctl", "list", "devices", "booted", "--json")
+    duo = JSON.parse(booted)["devices"].values.flatten.find { |device| device["name"].start_with?("iPhone Duo") }
+    UI.user_error!("Boot an iPhone Duo simulator first") unless duo
+    udid = duo["udid"]
+
+    # Loading the Snapfile checks that the workspace exists, relative to the project root.
+    sh("tuist generate --path \"#{project_root}\" --no-open")
+    snapfile = FastlaneCore::Configuration.create(Snapshot::Options.available_options, {})
+    Dir.chdir(project_root) { snapfile.load_configuration_file("Snapfile") }
+
+    # SnapshotHelper reads its language and launch arguments from here and writes screenshots
+    # to it.
+    cache = File.expand_path("~/Library/Caches/tools.fastlane")
+    cache_screenshots = File.join(cache, "screenshots")
+    FileUtils.mkdir_p(cache)
+    File.write(File.join(cache, "snapshot-launch_arguments.txt"), snapfile[:launch_arguments].join(" "))
+    FileUtils.rm_f(File.join(cache, "locale.txt"))
+
+    derived_data = File.join(build_output_path, "screenshots_duo")
+    xcodebuild = "xcodebuild -workspace \"#{workspace_path}\" -scheme Screenshots " \
+                 "-destination id=#{udid} -derivedDataPath \"#{derived_data}\""
+    sh("#{xcodebuild} build-for-testing -quiet")
+
+    sh("xcrun simctl status_bar #{udid} override --time 9:41 --dataNetwork wifi --wifiMode active " \
+       "--wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100")
+    begin
+      snapfile[:languages].each do |language|
+        FileUtils.rm_rf(cache_screenshots)
+        FileUtils.mkdir_p(cache_screenshots)
+        File.write(File.join(cache, "language.txt"), language)
+
+        sh("#{xcodebuild} test-without-building -quiet " \
+           "-only-testing:Screenshots/Screenshots/testTakeScreenshots")
+
+        shots = Dir[File.join(cache_screenshots, "*.png")]
+        # The inner display in landscape or the outer one. Anything else is a broken capture.
+        wrong = shots.reject { |shot| [[2853, 2007], [1398, 2034]].include?(FastImage.size(shot)) }
+        UI.user_error!("Unexpected screenshot size: #{wrong.join(", ")}") unless wrong.empty?
+
+        destination = File.join(screenshots_path, language)
+        FileUtils.mkdir_p(destination)
+        FileUtils.mv(shots, destination)
+      end
+    ensure
+      # snapshot copies whatever it finds here into its first language.
+      FileUtils.rm_rf(cache_screenshots)
+      sh("xcrun simctl status_bar #{udid} clear")
+    end
+  end
+
   desc "Upload existing screenshots to App Store Connect"
   lane :upload_screenshots do
     setup_asc_api_key
@@ -170,17 +231,5 @@ platform :ios do
       submit_for_review: false,
       force: true
     )
-  end
-
-  desc "Generate and upload screenshots to App Store Connect"
-  lane :screenshots_and_upload do
-    screenshots
-    upload_screenshots
-  end
-
-  desc "Generate screenshots, then upload metadata and screenshots"
-  lane :screenshots_and_upload_all_assets do
-    screenshots
-    upload_metadata_and_screenshots
   end
 end

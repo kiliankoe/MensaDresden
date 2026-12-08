@@ -39,6 +39,14 @@ Build and upload a new build to App Store Connect (no submission)
 
 Generate localized App Store screenshots
 
+### ios screenshots_duo
+
+```sh
+[bundle exec] fastlane ios screenshots_duo
+```
+
+Generate localized App Store screenshots on a booted iPhone Duo simulator
+
 ### ios upload_screenshots
 
 ```sh
@@ -70,22 +78,6 @@ Upload App Store metadata without uploading a build
 ```
 
 Upload App Store metadata and existing screenshots
-
-### ios screenshots_and_upload
-
-```sh
-[bundle exec] fastlane ios screenshots_and_upload
-```
-
-Generate and upload screenshots to App Store Connect
-
-### ios screenshots_and_upload_all_assets
-
-```sh
-[bundle exec] fastlane ios screenshots_and_upload_all_assets
-```
-
-Generate screenshots, then upload metadata and screenshots
 
 ----
 
