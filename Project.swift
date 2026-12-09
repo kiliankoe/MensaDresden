@@ -252,6 +252,23 @@ let project = Project(
       ],
       settings: .settings(base: uiTestSettings)
     ),
+    .target(
+      name: "WatchScreenshots",
+      destinations: [.appleWatch],
+      product: .uiTests,
+      bundleId: "io.kilian.MensaDresden.WatchScreenshots",
+      deploymentTargets: .watchOS(watchDeploymentTarget),
+      infoPlist: .default,
+      sources: [
+        "WatchScreenshots/WatchScreenshots.swift",
+        "SnapshotHelper.swift",
+      ],
+      dependencies: [
+        .target(name: "MensaDresdenWatch")
+      ],
+      settings: .settings(
+        base: uiTestSettings.merging(["TARGETED_DEVICE_FAMILY": "4"]) { _, new in new })
+    ),
   ],
   schemes: [
     .scheme(
@@ -283,6 +300,14 @@ let project = Project(
       archiveAction: .archiveAction(configuration: .release),
       profileAction: .profileAction(configuration: .release, executable: "Screenshots"),
       analyzeAction: .analyzeAction(configuration: .debug)
+    ),
+    .scheme(
+      name: "WatchScreenshots",
+      shared: true,
+      buildAction: .buildAction(targets: ["WatchScreenshots"]),
+      testAction: .targets([
+        .testableTarget(target: "WatchScreenshots")
+      ])
     ),
   ],
   resourceSynthesizers: []

@@ -27,6 +27,13 @@ def scrub_build_env
   keys.uniq.each { |key| ENV.delete(key) }
 end
 
+def simulators
+  require "json"
+  require "open3"
+  list, = Open3.capture2("xcrun", "simctl", "list", "devices", "available", "--json")
+  JSON.parse(list)["devices"].values.flatten
+end
+
 platform :ios do
   # App Store Connect API key auth. Set these (e.g. in .envrc.local, which is
   # gitignored): ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_FILEPATH (path to the .p8).
@@ -117,23 +124,47 @@ platform :ios do
     # Configuration (devices, languages, scheme, ...) lives in fastlane/Snapfile.
     # Don't pass those as arguments here — explicit args override the Snapfile.
     snapshot
+    screenshots_watch
   end
 
   # snapshot boots simulators closed, and only Xcode's Device Hub can open an iPhone Duo. This
-  # lane runs the screenshot test the way snapshot does, in the Duo's current pose: the menu
-  # when it's open in landscape, the rest when it's closed. Run it once in each.
+  # lane runs the screenshot test in the Duo's current pose: the menu when it's open in
+  # landscape, the rest when it's closed. Run it once in each.
   desc "Generate localized App Store screenshots on a booted iPhone Duo simulator"
   lane :screenshots_duo do
+    duo = simulators.find { |device| device["state"] == "Booted" && device["name"].start_with?("iPhone Duo") }
+    UI.user_error!("Boot an iPhone Duo simulator first") unless duo
+
+    # The inner display in landscape or the outer one.
+    screenshot_test(udid: duo["udid"], scheme: "Screenshots", sizes: [[2853, 2007], [1398, 2034]])
+  end
+
+  # snapshot doesn't run watchOS UI tests. `screenshots` runs this lane too.
+  desc "Generate localized App Store screenshots on the Apple Watch Ultra simulator"
+  lane :screenshots_watch do
+    name = "Apple Watch Ultra 4 (49mm)"
+    watch = simulators.find { |device| device["name"] == name }
+    UI.user_error!("Create an #{name} simulator first") unless watch
+    udid = watch["udid"]
+
+    sh("xcrun simctl bootstatus #{udid} -b")
+    begin
+      # The watch's status bar can't be overridden, so its clock shows the real time.
+      screenshot_test(udid: udid, scheme: "WatchScreenshots", sizes: [[422, 514]], status_bar: false)
+    ensure
+      sh("xcrun simctl shutdown #{udid}") unless watch["state"] == "Booted"
+    end
+  end
+
+  # Runs a scheme's testTakeScreenshots on a booted simulator once per Snapfile language, the way
+  # snapshot does, and moves the screenshots into appstore_screenshots. Anything not in `sizes`
+  # is a broken capture.
+  private_lane :screenshot_test do |options|
     scrub_build_env
-    require "json"
-    require "open3"
     require "fastimage"
     require "snapshot"
-
-    booted, = Open3.capture2("xcrun", "simctl", "list", "devices", "booted", "--json")
-    duo = JSON.parse(booted)["devices"].values.flatten.find { |device| device["name"].start_with?("iPhone Duo") }
-    UI.user_error!("Boot an iPhone Duo simulator first") unless duo
-    udid = duo["udid"]
+    udid = options[:udid]
+    scheme = options[:scheme]
 
     # Loading the Snapfile checks that the workspace exists, relative to the project root.
     sh("tuist generate --path \"#{project_root}\" --no-open")
@@ -148,13 +179,16 @@ platform :ios do
     File.write(File.join(cache, "snapshot-launch_arguments.txt"), snapfile[:launch_arguments].join(" "))
     FileUtils.rm_f(File.join(cache, "locale.txt"))
 
-    derived_data = File.join(build_output_path, "screenshots_duo")
-    xcodebuild = "xcodebuild -workspace \"#{workspace_path}\" -scheme Screenshots " \
+    derived_data = File.join(build_output_path, "screenshots_#{scheme}")
+    xcodebuild = "xcodebuild -workspace \"#{workspace_path}\" -scheme #{scheme} " \
                  "-destination id=#{udid} -derivedDataPath \"#{derived_data}\""
     sh("#{xcodebuild} build-for-testing -quiet")
 
-    sh("xcrun simctl status_bar #{udid} override --time 9:41 --dataNetwork wifi --wifiMode active " \
-       "--wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100")
+    status_bar = options.fetch(:status_bar, true)
+    if status_bar
+      sh("xcrun simctl status_bar #{udid} override --time 9:41 --dataNetwork wifi --wifiMode active " \
+         "--wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100")
+    end
     begin
       snapfile[:languages].each do |language|
         FileUtils.rm_rf(cache_screenshots)
@@ -162,11 +196,12 @@ platform :ios do
         File.write(File.join(cache, "language.txt"), language)
 
         sh("#{xcodebuild} test-without-building -quiet " \
-           "-only-testing:Screenshots/Screenshots/testTakeScreenshots")
+           "-only-testing:#{scheme}/#{scheme}/testTakeScreenshots")
 
         shots = Dir[File.join(cache_screenshots, "*.png")]
-        # The inner display in landscape or the outer one. Anything else is a broken capture.
-        wrong = shots.reject { |shot| [[2853, 2007], [1398, 2034]].include?(FastImage.size(shot)) }
+        # SnapshotHelper only logs when it can't save.
+        UI.user_error!("No screenshots for #{language}") if shots.empty?
+        wrong = shots.reject { |shot| options[:sizes].include?(FastImage.size(shot)) }
         UI.user_error!("Unexpected screenshot size: #{wrong.join(", ")}") unless wrong.empty?
 
         destination = File.join(screenshots_path, language)
@@ -176,7 +211,7 @@ platform :ios do
     ensure
       # snapshot copies whatever it finds here into its first language.
       FileUtils.rm_rf(cache_screenshots)
-      sh("xcrun simctl status_bar #{udid} clear")
+      sh("xcrun simctl status_bar #{udid} clear") if status_bar
     end
   end
 

@@ -47,6 +47,14 @@ Generate localized App Store screenshots
 
 Generate localized App Store screenshots on a booted iPhone Duo simulator
 
+### ios screenshots_watch
+
+```sh
+[bundle exec] fastlane ios screenshots_watch
+```
+
+Generate localized App Store screenshots on the Apple Watch Ultra simulator
+
 ### ios upload_screenshots
 
 ```sh

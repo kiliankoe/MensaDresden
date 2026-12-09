@@ -105,13 +105,13 @@ Both lanes run `tuist generate` first, derive the next build number from the lat
 
 ### App Store screenshots
 
-Fastlane is configured for automated localized screenshots using the `Screenshots` UI test target.
+Fastlane is configured for automated localized screenshots using the `Screenshots` and `WatchScreenshots` UI test targets.
 
 ```bash
 fastlane ios screenshots
 ```
 
-This generates fresh screenshots in `appstore_screenshots` and clears the previous ones. The devices and languages (and other snapshot options) are configured in `fastlane/Snapfile`.
+This generates fresh screenshots in `appstore_screenshots` and clears the previous ones. The devices and languages (and other snapshot options) are configured in `fastlane/Snapfile`. The Apple Watch screenshots come from `fastlane ios screenshots_watch` on the Apple Watch Ultra 4 (49mm) simulator, which `screenshots` runs at the end, since `snapshot` doesn't run watchOS UI tests.
 
 iPhone Duo screenshots come from a separate lane, since `snapshot` boots the simulator closed and only Xcode's Device Hub can open it. After `fastlane ios screenshots`, boot the iPhone Duo simulator and run the lane twice: once open in landscape for the menu, once closed for the week overview, Emeal and the canteen list on the outer display.
 
