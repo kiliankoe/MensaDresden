@@ -133,7 +133,7 @@ let project = Project(
         "MensaDresden/AppShortcuts.xcstrings",
         "MensaCore/Localizable.xcstrings",
         "MensaCore/PrivacyInfo.xcprivacy",
-        "MensaDresden/Resources/FixtureMealImages/**",
+        .folderReference(path: "MensaDresden/Resources/FixtureMealImages"),
       ],
       entitlements: .file(path: "MensaDresden/Mensa Dresden.entitlements"),
       dependencies: [
@@ -168,6 +168,7 @@ let project = Project(
         "MensaDresdenWatch/Assets.xcassets",
         "MensaCore/Localizable.xcstrings",
         "MensaCore/PrivacyInfo.xcprivacy",
+        .folderReference(path: "MensaDresden/Resources/FixtureMealImages"),
       ],
       entitlements: .file(path: "MensaDresdenWatch/MensaDresdenWatch.entitlements"),
       dependencies: [
