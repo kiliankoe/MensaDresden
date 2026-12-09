@@ -191,6 +191,24 @@ class API {
     transactionCache.result(for: settings.autoloadCardnumber ?? "")
   }
 
+  // MARK: Contributors
+
+  /// The repository's contributors from GitHub, or the bundled list when they can't be loaded.
+  func loadContributors() async -> [Contributor] {
+    if usesFixtureData {
+      return Contributor.bundled
+    }
+
+    do {
+      let (data, _) = try await URLSession.shared.data(from: Contributor.gitHubURL)
+      return try Contributor.list(fromGitHubResponse: data)
+    } catch {
+      // Not tracked, the bundled list is an adequate fallback.
+      Logger.api.error("Failed loading contributors: \(error.localizedDescription)")
+      return Contributor.bundled
+    }
+  }
+
   // MARK: Error Analytics
 
   func track(error: Error, signalType: Analytics, with otherData: [String: String] = [:]) {
