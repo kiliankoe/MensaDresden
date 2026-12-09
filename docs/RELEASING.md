@@ -6,7 +6,6 @@ How to ship a new version of Mensa Dresden. This project no longer uses Xcode Cl
 
 - **App Store Connect API key** in `.envrc.local` (gitignored): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_FILEPATH` (path to the `.p8`).
 - An **Apple Distribution** certificate (with private key) in the login keychain — Xcode ▸ Settings ▸ Accounts ▸ Manage Certificates ▸ **+ Apple Distribution**.
-- App Store **distribution provisioning profiles** for `io.kilian.MensaDresden` and `…watchkitapp` (created on the first archive + distribute via Xcode's Organizer).
 
 ## Version & build numbers
 

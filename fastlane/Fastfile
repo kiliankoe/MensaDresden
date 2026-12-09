@@ -35,7 +35,9 @@ platform :ios do
     app_store_connect_api_key(
       key_id: ENV.fetch("ASC_KEY_ID"),
       issuer_id: ENV.fetch("ASC_ISSUER_ID"),
-      key_filepath: ENV.fetch("ASC_KEY_FILEPATH")
+      key_filepath: ENV.fetch("ASC_KEY_FILEPATH"),
+      # sigh can't tell an App Store team from an enterprise one through the API.
+      in_house: false
     )
   end
 
@@ -63,11 +65,24 @@ platform :ios do
       "-authenticationKeyIssuerID", ENV.fetch("ASC_ISSUER_ID"),
     ].shelljoin
 
+    # The export signs manually with App Store profiles from sigh, which reuses valid ones and
+    # creates missing ones. Automatic signing only exports with Xcode-managed profiles, and the
+    # API key can't create those without access to cloud-managed certificates.
+    provisioning_profiles = [app_identifier, "#{app_identifier}.watchkitapp", "#{app_identifier}.widgets"]
+      .to_h do |identifier|
+        get_provisioning_profile(app_identifier: identifier, output_path: build_output_path)
+        [identifier, lane_context[SharedValues::SIGH_NAME]]
+      end
+
     build_app(
       scheme: "MensaDresden",
       workspace: workspace_path,
       configuration: "Release",
       export_method: "app-store",
+      export_options: {
+        signingStyle: "manual",
+        provisioningProfiles: provisioning_profiles,
+      },
       output_directory: build_output_path,
       clean: true,
       xcargs: "#{provisioning_args} CURRENT_PROJECT_VERSION=#{build_number}"
