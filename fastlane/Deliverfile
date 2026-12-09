@@ -1,0 +1,2 @@
+# precheck can't check in-app purchases with an App Store Connect API key, and fails the upload.
+precheck_include_in_app_purchases(false)
