@@ -108,7 +108,7 @@ struct CanteenCell_Previews: PreviewProvider {
   static var previews: some View {
     CanteenCell(
       canteen: Canteen(
-        id: 1,
+        id: 4,
         name: "Alte Mensa",
         city: "Dresden",
         address: "Mommsenstr. 13, 01069 Dresden",

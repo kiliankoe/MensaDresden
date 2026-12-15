@@ -33,7 +33,7 @@ nonisolated struct MealsEntry: TimelineEntry {
       Section(
         canteenId: 4, canteenName: "Alte Mensa", content: .meals(day: Date(), meals: Meal.examples)),
       Section(
-        canteenId: 2, canteenName: "Neue Mensa", content: .meals(day: Date(), meals: Meal.examples)),
+        canteenId: 1, canteenName: "Neue Mensa", content: .meals(day: Date(), meals: Meal.examples)),
       Section(
         canteenId: 6, canteenName: "Mensa Matrix",
         content: .meals(day: Date(), meals: Meal.examples)),
