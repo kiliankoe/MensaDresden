@@ -230,9 +230,14 @@ struct EmealStatisticsView: View {
                 // Main location bar
                 BarMark(
                   x: .value("Visits", item.count),
-                  y: .value("Location", item.location)
+                  y: .value("Location", item.location),
+                  height: 11
                 )
                 .foregroundStyle(Color.orange.gradient)
+                .annotation(position: .top, alignment: .leading) {
+                  Text(item.location)
+                    .font(.subheadline)
+                }
                 .annotation(position: .trailing) {
                   Text(item.count, format: .number)
                     .font(.caption2)
@@ -244,9 +249,17 @@ struct EmealStatisticsView: View {
                   ForEach(registerStats(for: item.location), id: \.register) { registerItem in
                     BarMark(
                       x: .value("Visits", registerItem.count),
-                      y: .value("Location", "  " + registerItem.register)
+                      // Canteens share register names, which must not share a bar.
+                      y: .value("Location", "\(item.location), \(registerItem.register)"),
+                      height: 11
                     )
                     .foregroundStyle(Color.yellow)
+                    .annotation(position: .top, alignment: .leading) {
+                      Text(registerItem.register)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .padding(.leading, 8)
+                    }
                     .annotation(position: .trailing) {
                       Text(registerItem.count, format: .number)
                         .font(.caption2)
@@ -255,25 +268,18 @@ struct EmealStatisticsView: View {
                 }
               }
             }
-            .chartYAxis {
-              AxisMarks { value in
-                AxisValueLabel {
-                  if let label = value.as(String.self) {
-                    Text(label)
-                      .font(label.hasPrefix("  ") ? .caption : .subheadline)
-                      .foregroundStyle(label.hasPrefix("  ") ? Color.secondary : Color.primary)
-                  }
-                }
-              }
-            }
+            // The names are annotations, since axis labels don't line up with their bars.
+            .chartYAxis(.hidden)
             .frame(
               height: CGFloat(
                 locationStats.prefix(5).reduce(0) { count, item in
                   count + 1
                     + (shouldShowRegisterBreakdown(for: item.location)
                       ? registerStats(for: item.location).count : 0)
-                }) * 35
+                }) * 40
             )
+            // The first name extends above the chart.
+            .padding(.top, 8)
             .padding(.horizontal)
           }
         }
