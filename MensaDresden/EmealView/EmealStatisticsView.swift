@@ -89,9 +89,12 @@ struct EmealStatisticsView: View {
     }
   }
 
+  /// Spending per day in the period the heatmap shows.
   private var dailySpending: [Date: Double] {
     let calendar = Calendar.current
-    let grouped = Dictionary(grouping: salesTransactions) { transaction in
+    let start = SpendingHeatmapView.startDate
+    let grouped = Dictionary(grouping: salesTransactions.filter { $0.date >= start }) {
+      transaction in
       calendar.startOfDay(for: transaction.date)
     }
 
@@ -100,12 +103,8 @@ struct EmealStatisticsView: View {
     }
   }
 
-  private var maxDailySpending: Double {
-    dailySpending.values.max() ?? 1.0
-  }
-
-  private func heatmapColor(for amount: Double) -> Color {
-    let intensity = amount / maxDailySpending
+  private func heatmapColor(for amount: Double, max: Double) -> Color {
+    let intensity = amount / max
     if intensity == 0 {
       return Color(.systemGray6)
     } else if intensity < 0.25 {
@@ -143,6 +142,8 @@ struct EmealStatisticsView: View {
 
         // Activity Heatmap
         if !salesTransactions.isEmpty {
+          let dailySpending = dailySpending
+          let maxDailySpending = dailySpending.values.max() ?? 1
           VStack(alignment: .leading, spacing: 4) {
             Text("emeal.statistics.activity-title")
               .font(.headline)
@@ -150,7 +151,7 @@ struct EmealStatisticsView: View {
 
             SpendingHeatmapView(
               dailySpending: dailySpending,
-              colorForAmount: heatmapColor
+              colorForAmount: { heatmapColor(for: $0, max: maxDailySpending) }
             )
             .padding(.horizontal)
 
@@ -160,7 +161,7 @@ struct EmealStatisticsView: View {
                 .foregroundStyle(.gray)
               ForEach(0..<5) { i in
                 Rectangle()
-                  .fill(heatmapColor(for: maxDailySpending * Double(i) / 4.0))
+                  .fill(heatmapColor(for: Double(i) / 4.0, max: 1))
                   .frame(width: 10, height: 10)
                   .clipShape(.rect(cornerRadius: 2))
               }
@@ -194,6 +195,9 @@ struct EmealStatisticsView: View {
                 }
               }
             }
+            .chartScrollableAxes(.horizontal)
+            .chartXVisibleDomain(length: min(spendingByMonth.count, 6))
+            .chartScrollPosition(initialX: spendingByMonth.last?.month ?? "")
             .frame(height: 200)
             .padding(.horizontal)
           }
@@ -434,35 +438,24 @@ struct SpendingHeatmapView: View {
   let dailySpending: [Date: Double]
   let colorForAmount: (Double) -> Color
 
+  private static let weeksToShow = 26
+
   private let calendar = Calendar.current
-  private let daysToShow = 180
+
+  /// The first day shown, a Sunday.
+  static var startDate: Date {
+    let calendar = Calendar.current
+    let today = calendar.startOfDay(for: Date())
+    let daysSinceSunday = calendar.component(.weekday, from: today) - 1
+    return calendar.date(
+      byAdding: .day, value: -daysSinceSunday - 7 * (weeksToShow - 1), to: today) ?? today
+  }
 
   private var weeksData: [(id: Int, dates: [Date])] {
-    let today = calendar.startOfDay(for: Date())
-
-    // Find the start of the current week (Sunday)
-    let todayWeekday = calendar.component(.weekday, from: today)
-    let daysToSubtract = todayWeekday - 1  // Days since Sunday
-    guard let endOfWeekSunday = calendar.date(byAdding: .day, value: -daysToSubtract, to: today)
-    else {
-      return []
-    }
-
-    // Calculate number of full weeks needed
-    let weeksToShow = Int(ceil(Double(daysToShow) / 7.0))
-
-    // Start from the beginning (oldest week)
-    guard
-      let startDate = calendar.date(
-        byAdding: .weekOfYear, value: -(weeksToShow - 1), to: endOfWeekSunday)
-    else {
-      return []
-    }
-
     var weeks: [(id: Int, dates: [Date])] = []
-    var currentWeekStart = startDate
+    var currentWeekStart = Self.startDate
 
-    for weekIndex in 0..<weeksToShow {
+    for weekIndex in 0..<Self.weeksToShow {
       var weekDates: [Date] = []
       for dayOffset in 0..<7 {
         if let date = calendar.date(byAdding: .day, value: dayOffset, to: currentWeekStart) {

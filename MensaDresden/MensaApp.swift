@@ -85,16 +85,18 @@ struct MensaApp: App {
           guard !hasStarted else { return }
           hasStarted = true
           startAnalytics()
-          // A launch in the background may have failed to load them, e.g. while offline.
-          if case .failure = api.canteens {
-            await api.loadCanteens()
-          }
         }
     }
     .onChange(of: scenePhase) { _, phase in
-      // Settings, favorites and scans all change while the app is open, so one reload covers them.
-      if phase == .background {
+      switch phase {
+      case .background:
+        // Settings, favorites and scans all change while the app is open, so one reload covers them.
         WidgetCenter.shared.reloadAllTimelines()
+      case .active:
+        // They may be old by now, or an earlier load may have failed, e.g. while offline.
+        Task { await api.loadCanteens() }
+      default:
+        break
       }
     }
   }

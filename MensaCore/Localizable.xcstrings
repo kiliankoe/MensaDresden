@@ -3029,85 +3029,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشاط الشراء (آخر ١٨٠ يومًا)"
+            "value" : "نشاط الشراء"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nákupní aktivita (posledních 180 dní)"
+            "value" : "Nákupní aktivita"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaufaktivität (Letzte 180 Tage)"
+            "value" : "Kaufaktivität"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Purchase Activity (Last 180 Days)"
+            "value" : "Purchase Activity"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Actividad de compras (últimos 180 días)"
+            "value" : "Actividad de compras"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activité d'achat (180 derniers jours)"
+            "value" : "Activité d'achat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attività di acquisto (ultimi 180 giorni)"
+            "value" : "Attività di acquisto"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アクティビティ（過去180日間）"
+            "value" : "アクティビティ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구매 활동 (지난 180일)"
+            "value" : "구매 활동"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktywność zakupowa (ostatnie 180 dni)"
+            "value" : "Aktywność zakupowa"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atividade de compras (últimos 180 dias)"
+            "value" : "Atividade de compras"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Активность покупок (последние 180 дней)"
+            "value" : "Активность покупок"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alışveriş etkinliği (son 180 gün)"
+            "value" : "Alışveriş etkinliği"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "消费活跃度（最近180天）"
+            "value" : "消费活跃度"
           }
         }
       }
@@ -11579,90 +11579,354 @@
         }
       }
     },
-    "settings.autoload-description" : {
+    "settings.autoload-delete-history" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "هل تستخدم Autoload؟ أدخِل بيانات اعتمادك هنا لعرض معاملات آخر ١٨٠ يومًا في صفحة Emeal. تُحفظ بياناتك بأمان على هذا الجهاز فقط، ولا تُرسَل إلى خوادم Studentenwerk إلا لأغراض المصادقة."
+            "value" : "حذف المعاملات المحفوظة"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Používáte Autoload? Zadejte zde své přihlašovací údaje, aby se na stránce Emeal zobrazily transakce za posledních 180 dní. Vaše údaje jsou bezpečně uloženy pouze na tomto zařízení a odesílají se na servery Studentenwerku výhradně pro účely ověření."
+            "value" : "Smazat uložené transakce"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du benutzt Autoload? Trage hier deine Zugangsdaten ein um die Transaktionen der letzten 180 Tage im Emeal Tab anzuzeigen. Deine Zugangsdaten werden verschlüsselt nur auf diesem Gerät gespeichert und ausschließlich zur Authentifizierung an Server des Studentenwerks übertragen."
+            "value" : "Gespeicherte Transaktionen löschen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Using Autoload? Enter your credentials here to show transactions of the last 180 days on the Emeal page. Your credentials are securely saved on this device only and only sent to Studentenwerk servers for authentification purposes."
+            "value" : "Delete Saved Transactions"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Usas Autoload? Introduce tus credenciales aquí para mostrar las transacciones de los últimos 180 días en la página de Emeal. Tus credenciales se guardan de forma segura solo en este dispositivo y únicamente se envían a los servidores del Studentenwerk con fines de autenticación."
+            "value" : "Eliminar transacciones guardadas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous utilisez Autoload ? Saisissez ici vos identifiants pour afficher les transactions des 180 derniers jours sur la page Emeal. Vos identifiants sont enregistrés en toute sécurité sur cet appareil uniquement et ne sont envoyés aux serveurs du Studentenwerk qu'à des fins d'authentification."
+            "value" : "Supprimer les transactions enregistrées"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usi Autoload? Inserisci qui le tue credenziali per mostrare le transazioni degli ultimi 180 giorni nella pagina Emeal. Le tue credenziali sono salvate in modo sicuro solo su questo dispositivo e vengono inviate ai server dello Studentenwerk esclusivamente a scopo di autenticazione."
+            "value" : "Elimina transazioni salvate"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オートロードを使用していますか？ここにアカウント情報を入力すると、Emealページに最新の取引がすべて表示されます。あなたのアカウント情報はこのデバイスにのみ安全に保存され、認証のためにStudentenwerkのサーバーにのみ送信されます。"
+            "value" : "保存された取引を削除"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autoload를 사용하시나요? Emeal 페이지에 지난 180일간의 거래를 표시하려면 여기에 자격 증명을 입력하세요. 자격 증명은 이 기기에만 안전하게 저장되며 인증 목적으로만 Studentenwerk 서버로 전송됩니다."
+            "value" : "저장된 거래 내역 삭제"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Korzystasz z Autoload? Wprowadź tutaj swoje dane, aby wyświetlić transakcje z ostatnich 180 dni na stronie Emeal. Twoje dane są bezpiecznie zapisywane tylko na tym urządzeniu i wysyłane na serwery Studentenwerku wyłącznie w celu uwierzytelnienia."
+            "value" : "Usuń zapisane transakcje"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usa o Autoload? Introduza aqui as suas credenciais para mostrar as transações dos últimos 180 dias na página Emeal. As suas credenciais são guardadas de forma segura apenas neste dispositivo e só são enviadas aos servidores do Studentenwerk para fins de autenticação."
+            "value" : "Eliminar transações guardadas"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Используешь Autoload? Введите свои учетные данные здесь, чтобы показать все последние транзакции на странице Emeal. Ваши учетные данные надежно сохраняются только на этом устройстве и отправляются на серверы Studentenwerk только в целях аутентификации."
+            "value" : "Удалить сохранённые транзакции"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autoload mu kullanıyorsunuz? Son 180 günün işlemlerini Emeal sayfasında göstermek için kimlik bilgilerinizi buraya girin. Kimlik bilgileriniz yalnızca bu cihazda güvenli bir şekilde saklanır ve yalnızca kimlik doğrulama amacıyla Studentenwerk sunucularına gönderilir."
+            "value" : "Kayıtlı işlemleri sil"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在使用自动加载？请在此输入您的凭证，以显示 Emeal 页面上的所有最新交易。您的凭证仅安全地保存在此设备上，并只发送给 Studentenwerk 服务器用于自动验证。"
+            "value" : "删除已保存的交易"
+          }
+        }
+      }
+    },
+    "settings.autoload-delete-history.message" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ستُحمَّل معاملات آخر ١٨٠ يومًا مجددًا في المرة القادمة، أما المعاملات الأقدم فلا يمكن تحميلها مرة أخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transakce za posledních 180 dní se při příštím načtení stáhnou znovu, starší transakce už načíst nelze."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Transaktionen der letzten 180 Tage werden beim nächsten Laden erneut abgerufen. Ältere Transaktionen können nicht erneut geladen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transactions of the last 180 days are loaded again next time. Older transactions can't be loaded again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las transacciones de los últimos 180 días se volverán a cargar la próxima vez. Las más antiguas no se pueden volver a cargar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les transactions des 180 derniers jours seront rechargées la prochaine fois. Les plus anciennes ne peuvent pas être rechargées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le transazioni degli ultimi 180 giorni verranno ricaricate la prossima volta. Quelle più vecchie non possono essere ricaricate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "過去180日間の取引は次回再度読み込まれます。それより前の取引は再度読み込めません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 180일간의 거래 내역은 다음에 다시 불러옵니다. 그보다 오래된 거래 내역은 다시 불러올 수 없습니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transakcje z ostatnich 180 dni zostaną wczytane ponownie przy następnym ładowaniu. Starszych transakcji nie można ponownie wczytać."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As transações dos últimos 180 dias serão carregadas novamente da próxima vez. As mais antigas não podem ser carregadas novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Транзакции за последние 180 дней будут загружены снова при следующей загрузке. Более старые транзакции загрузить повторно нельзя."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son 180 günün işlemleri bir sonraki seferde yeniden yüklenir. Daha eski işlemler yeniden yüklenemez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近180天的交易会在下次重新加载。更早的交易无法重新加载。"
+          }
+        }
+      }
+    },
+    "settings.autoload-history-deleted" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم حذف المعاملات المحفوظة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložené transakce byly smazány"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gespeicherte Transaktionen gelöscht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved Transactions Deleted"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transacciones guardadas eliminadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transactions enregistrées supprimées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transazioni salvate eliminate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存された取引を削除しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 거래 내역을 삭제했습니다"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usunięto zapisane transakcje"
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transações guardadas eliminadas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранённые транзакции удалены"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı işlemler silindi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已删除保存的交易"
+          }
+        }
+      }
+    },
+    "settings.autoload-description" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تستخدم Autoload؟ أدخِل بيانات اعتمادك هنا لعرض معاملات آخر ١٨٠ يومًا في صفحة Emeal. تُحفظ بياناتك بأمان على هذا الجهاز فقط، ولا تُرسَل إلى خوادم Studentenwerk إلا لأغراض المصادقة. تُحفظ المعاملات المحمَّلة على هذا الجهاز."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Používáte Autoload? Zadejte zde své přihlašovací údaje, aby se na stránce Emeal zobrazily transakce za posledních 180 dní. Vaše údaje jsou bezpečně uloženy pouze na tomto zařízení a odesílají se na servery Studentenwerku výhradně pro účely ověření. Načtené transakce zůstávají uložené v tomto zařízení."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du benutzt Autoload? Trage hier deine Zugangsdaten ein um die Transaktionen der letzten 180 Tage im Emeal Tab anzuzeigen. Deine Zugangsdaten werden verschlüsselt nur auf diesem Gerät gespeichert und ausschließlich zur Authentifizierung an Server des Studentenwerks übertragen. Geladene Transaktionen bleiben auf diesem Gerät gespeichert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Using Autoload? Enter your credentials here to show transactions of the last 180 days on the Emeal page. Your credentials are securely saved on this device only and only sent to Studentenwerk servers for authentification purposes. Loaded transactions stay saved on this device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Usas Autoload? Introduce tus credenciales aquí para mostrar las transacciones de los últimos 180 días en la página de Emeal. Tus credenciales se guardan de forma segura solo en este dispositivo y únicamente se envían a los servidores del Studentenwerk con fines de autenticación. Las transacciones cargadas quedan guardadas en este dispositivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous utilisez Autoload ? Saisissez ici vos identifiants pour afficher les transactions des 180 derniers jours sur la page Emeal. Vos identifiants sont enregistrés en toute sécurité sur cet appareil uniquement et ne sont envoyés aux serveurs du Studentenwerk qu'à des fins d'authentification. Les transactions chargées restent enregistrées sur cet appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usi Autoload? Inserisci qui le tue credenziali per mostrare le transazioni degli ultimi 180 giorni nella pagina Emeal. Le tue credenziali sono salvate in modo sicuro solo su questo dispositivo e vengono inviate ai server dello Studentenwerk esclusivamente a scopo di autenticazione. Le transazioni caricate restano salvate su questo dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オートロードを使用していますか？ここにアカウント情報を入力すると、Emealページに最新の取引がすべて表示されます。あなたのアカウント情報はこのデバイスにのみ安全に保存され、認証のためにStudentenwerkのサーバーにのみ送信されます。読み込まれた取引はこのデバイスに保存されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoload를 사용하시나요? Emeal 페이지에 지난 180일간의 거래를 표시하려면 여기에 자격 증명을 입력하세요. 자격 증명은 이 기기에만 안전하게 저장되며 인증 목적으로만 Studentenwerk 서버로 전송됩니다. 불러온 거래 내역은 이 기기에 저장됩니다."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korzystasz z Autoload? Wprowadź tutaj swoje dane, aby wyświetlić transakcje z ostatnich 180 dni na stronie Emeal. Twoje dane są bezpiecznie zapisywane tylko na tym urządzeniu i wysyłane na serwery Studentenwerku wyłącznie w celu uwierzytelnienia. Wczytane transakcje pozostają zapisane na tym urządzeniu."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa o Autoload? Introduza aqui as suas credenciais para mostrar as transações dos últimos 180 dias na página Emeal. As suas credenciais são guardadas de forma segura apenas neste dispositivo e só são enviadas aos servidores do Studentenwerk para fins de autenticação. As transações carregadas ficam guardadas neste dispositivo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используешь Autoload? Введите свои учетные данные здесь, чтобы показать все последние транзакции на странице Emeal. Ваши учетные данные надежно сохраняются только на этом устройстве и отправляются на серверы Studentenwerk только в целях аутентификации. Загруженные транзакции сохраняются на этом устройстве."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoload mu kullanıyorsunuz? Son 180 günün işlemlerini Emeal sayfasında göstermek için kimlik bilgilerinizi buraya girin. Kimlik bilgileriniz yalnızca bu cihazda güvenli bir şekilde saklanır ve yalnızca kimlik doğrulama amacıyla Studentenwerk sunucularına gönderilir. Yüklenen işlemler bu cihazda saklanır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在使用自动加载？请在此输入您的凭证，以显示 Emeal 页面上的所有最新交易。您的凭证仅安全地保存在此设备上，并只发送给 Studentenwerk 服务器用于自动验证。已加载的交易会保存在此设备上。"
           }
         }
       }

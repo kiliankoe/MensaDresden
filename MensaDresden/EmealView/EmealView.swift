@@ -58,10 +58,12 @@ struct EmealView: View {
 
   var emealBalance: Double {
     guard case .success(let transactions) = api.transactions() else { return emeal.currentBalance }
+    // The history may have gaps before that, e.g. if the app wasn't used for a while.
+    let oldestDate = EmealBalance.oldestAvailableDate()
     return EmealBalance.estimate(
       scannedBalance: emeal.currentBalance,
       scanDate: emeal.lastScanDate,
-      transactions: transactions
+      transactions: transactions.filter { $0.date >= oldestDate }
     )
   }
 
@@ -109,23 +111,32 @@ struct EmealView: View {
                   Task { await self.loadTransactions(force: true) }
                 },
                 listView: { transactions in
-                  List(transactions, id: \.id) { transaction in
-                    VStack(alignment: .leading) {
-                      Text(transaction.date.formatted(date: .abbreviated, time: .shortened))
-                        .font(.caption)
-                        .foregroundStyle(.gray)
-                      HStack {
-                        Text(verbatim: "\(transaction.location), \(transaction.register)")
-                        Spacer()
-                        Text(transaction.amount.formatted(.euros))
-                      }
-                      ForEach(transaction.positions, id: \.id) { pos in
+                  List {
+                    if let error = api.transactionsReloadError {
+                      Label(
+                        error.localizedDescription, systemImage: "exclamationmark.triangle"
+                      )
+                      .font(.caption)
+                      .foregroundStyle(.secondary)
+                    }
+                    ForEach(transactions, id: \.id) { transaction in
+                      VStack(alignment: .leading) {
+                        Text(transaction.date.formatted(date: .abbreviated, time: .shortened))
+                          .font(.caption)
+                          .foregroundStyle(.gray)
                         HStack {
-                          Text(verbatim: "\(pos.amount) × \(pos.name)")
+                          Text(verbatim: "\(transaction.location), \(transaction.register)")
                           Spacer()
-                          Text((pos.price - (pos.discount ?? 0)).formatted(.euros))
+                          Text(transaction.amount.formatted(.euros))
                         }
-                        .font(.caption)
+                        ForEach(transaction.positions, id: \.id) { pos in
+                          HStack {
+                            Text(verbatim: "\(pos.amount) × \(pos.name)")
+                            Spacer()
+                            Text((pos.price - (pos.discount ?? 0)).formatted(.euros))
+                          }
+                          .font(.caption)
+                        }
                       }
                     }
                   }

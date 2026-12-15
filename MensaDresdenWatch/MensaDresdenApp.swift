@@ -14,6 +14,8 @@ struct MensaDresdenApp: App {
   private var locationManager: LocationManager
   private var api: API
 
+  @Environment(\.scenePhase) private var scenePhase
+
   init() {
     self.settings = Settings()
 
@@ -77,6 +79,11 @@ struct MensaDresdenApp: App {
         .environment(settings)
         .environment(locationManager)
         .environment(api)
+    }
+    .onChange(of: scenePhase) { _, phase in
+      // They may be old by now, or an earlier load may have failed, e.g. while offline.
+      guard phase == .active else { return }
+      Task { await api.loadCanteens() }
     }
   }
 }

@@ -339,4 +339,70 @@ struct LoadCacheTests {
     await cache.load("a") { throw TestError() }
     #expect(isFailure(cache.result(for: "a")))
   }
+
+  @Test func retryAfterFailureIsLoading() async {
+    let cache = makeCache()
+    await cache.load("a") { throw TestError() }
+    let gate = Gate()
+    let retry = await startLoad(cache, "a", force: true) { try await gate.fetch() }
+    await gate.waitUntilPending()
+
+    #expect(isLoading(cache.result(for: "a")))
+
+    gate.succeed(1)
+    await retry.value
+  }
+
+  @Test func reloadErrorLastsUntilNextSuccess() async {
+    let cache = makeCache()
+    await cache.load("a") { 1 }
+    await cache.load("a", force: true) { throw TestError() }
+    #expect(cache.reloadError(for: "a") is TestError)
+
+    await cache.load("a", force: true) { 2 }
+    #expect(cache.reloadError(for: "a") == nil)
+  }
+
+  @Test func noReloadErrorWithoutEarlierValue() async {
+    let cache = makeCache()
+    await cache.load("a") { throw TestError() }
+    #expect(cache.reloadError(for: "a") == nil)
+  }
+
+  // MARK: Restoring stored values
+
+  @Test func restoredValueAgesFromItsDate() async {
+    let cache = makeCache(maxAge: 60)
+    cache.restore("a") { (value: 1, date: clock.now.addingTimeInterval(-30)) }
+    #expect(value(cache.result(for: "a")) == 1)
+
+    var calls = 0
+    await cache.load("a") {
+      calls += 1
+      return 2
+    }
+    #expect(calls == 0)
+
+    clock.advance(by: 31)
+    await cache.load("a") {
+      calls += 1
+      return 2
+    }
+    #expect(calls == 1)
+    #expect(value(cache.result(for: "a")) == 2)
+  }
+
+  @Test func valueFromTheFutureIsNotFresh() async {
+    let cache = makeCache(maxAge: 60)
+    cache.restore("a") { (value: 1, date: clock.now.addingTimeInterval(3600)) }
+    await cache.load("a") { 2 }
+    #expect(value(cache.result(for: "a")) == 2)
+  }
+
+  @Test func restoreKeepsExistingResult() async {
+    let cache = makeCache()
+    await cache.load("a") { 1 }
+    cache.restore("a") { (value: 2, date: clock.now) }
+    #expect(value(cache.result(for: "a")) == 1)
+  }
 }

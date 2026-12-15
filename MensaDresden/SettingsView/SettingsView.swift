@@ -6,6 +6,8 @@ struct SettingsView: View {
   @Environment(API.self) var api
   @State private var showingAutoloadDetails = false
   @State private var shownNotice: LaunchNotice?
+  @State private var confirmsHistoryDeletion = false
+  @State private var hasDeletedHistory = false
 
   var shortVersion: String {
     Bundle.main.infoDictionary?["CFBundleShortVersionString"] as! String
@@ -122,6 +124,30 @@ struct SettingsView: View {
             }
           }
           .buttonStyle(.plain)
+
+          Group {
+            if hasDeletedHistory {
+              Label("settings.autoload-history-deleted", systemImage: "checkmark")
+                .foregroundStyle(.secondary)
+            } else {
+              Button(role: .destructive) {
+                confirmsHistoryDeletion = true
+              } label: {
+                Label("settings.autoload-delete-history", systemImage: "trash")
+                  .foregroundStyle(.red)
+              }
+            }
+          }
+          .confirmationDialog(
+            "settings.autoload-delete-history", isPresented: $confirmsHistoryDeletion
+          ) {
+            Button("settings.autoload-delete-history", role: .destructive) {
+              api.deleteTransactionHistory()
+              hasDeletedHistory = true
+            }
+          } message: {
+            Text("settings.autoload-delete-history.message")
+          }
         }
 
         Section(footer: Text(verbatim: "✌️")) {
@@ -199,6 +225,10 @@ struct SettingsView: View {
     }
     .onAppear {
       Logger.breadcrumb.info("Appear SettingsView")
+    }
+    // Loading the transactions again stores them again.
+    .onDisappear {
+      hasDeletedHistory = false
     }
     .sheet(isPresented: $showingAutoloadDetails) {
       SafariView(url: .autoloadInformation)

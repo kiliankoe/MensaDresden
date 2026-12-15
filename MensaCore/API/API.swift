@@ -25,12 +25,15 @@ class API {
     self.launchDataModeOverride = AppDataMode.from(
       launchEnvironment: ProcessInfo.processInfo.environment)
 
+    // Before the first frame, so the canteens show right away.
+    restoreCanteens()
     Task {
       await loadCanteens()
     }
   }
 
   func reloadDataSource() {
+    canteenCache.removeAll()
     mealCache.removeAll()
     transactionCache.removeAll()
 
@@ -41,29 +44,58 @@ class API {
 
   // MARK: Canteens
 
-  // Canteens are cached indefinitely since they're not expected to change during the app's runtime.
-  var canteens: LoadingResult<[Canteen]> = .loading
+  // Keyed by data mode so that fixtures never mix with stored canteens.
+  private let canteenCache = LoadCache<AppDataMode, [Canteen]>(maxAge: 0)
 
-  /// Get a list of available canteens, stored in `API.canteens`. Observe that value for updates.
+  private let canteenFile = JSONFile<[Canteen]>(
+    url: .mensaDresdenStorage.appending(path: "canteens.json"))
+
+  /// Available canteens, those of an earlier launch until `loadCanteens()` has finished.
+  var canteens: LoadingResult<[Canteen]> {
+    canteenCache.result(for: dataMode)
+  }
+
+  private func restoreCanteens() {
+    guard !usesFixtureData else { return }
+    canteenCache.restore(dataMode) { try? canteenFile.read() }
+  }
+
+  /// Loads the available canteens into `API.canteens`. Observe that value for updates.
   func loadCanteens() async {
-    Logger.api.info("Loading canteens")
-    self.canteens = .loading
+    let fixtureMode = usesFixtureData
+    let file = canteenFile
+    restoreCanteens()
+    await canteenCache.load(dataMode) {
+      Logger.api.info("Loading canteens")
 
-    if usesFixtureData {
-      let fixtureCanteens = FixtureData.canteens
-      Logger.api.info("Successfully loaded \(fixtureCanteens.count) fixture canteens")
-      self.canteens = .success(fixtureCanteens)
-      return
-    }
+      if fixtureMode {
+        let fixtureCanteens = FixtureData.canteens
+        Logger.api.info("Successfully loaded \(fixtureCanteens.count) fixture canteens")
+        return fixtureCanteens
+      }
 
-    do {
-      let canteens = try await Canteen.all()
-      Logger.api.info("Successfully loaded \(canteens.count) canteens")
-      self.canteens = .success(canteens)
-    } catch {
-      Logger.api.error("Failed loading canteens: \(error.localizedDescription)")
-      self.canteens = .failure(error)
-      track(error: error, signalType: .apiFailedCanteenLoading)
+      do {
+        var canteens = try await Canteen.all()
+        // Canteens load without opening hours when the website that lists those is unavailable.
+        if canteens.allSatisfy({ $0.openingHours == nil }), let stored = try? file.read()?.value {
+          let hours = Dictionary(
+            stored.map { ($0.id, $0.openingHours) }, uniquingKeysWith: { first, _ in first })
+          for index in canteens.indices {
+            canteens[index].openingHours = hours[canteens[index].id] ?? nil
+          }
+        }
+        Logger.api.info("Successfully loaded \(canteens.count) canteens")
+        do {
+          try file.write(canteens, date: Date())
+        } catch {
+          Logger.api.error("Failed storing canteens: \(String(describing: error))")
+        }
+        return canteens
+      } catch {
+        Logger.api.error("Failed loading canteens: \(error.localizedDescription)")
+        self.track(error: error, signalType: .apiFailedCanteenLoading)
+        throw error
+      }
     }
   }
 
@@ -156,24 +188,32 @@ class API {
   // Each load logs in to the Cardservice, which rate limits logins.
   private let transactionCache = LoadCache<String, [Transaction]>(maxAge: 10 * 60)
 
-  /// Loads transactions unless a result younger than ten minutes is cached. `force` reloads regardless.
+  private let transactionHistory = TransactionHistory(
+    directory: .mensaDresdenStorage.appending(path: "Transactions"))
+
+  /// Loads the last 180 days of transactions into the card's history, unless it's younger than ten minutes. `force` reloads regardless.
   func loadTransactions(cardnumber: String, password: String, force: Bool = false) async {
-    let fixtureMode = usesFixtureData
+    // Example transactions are never stored.
+    let usesExamples =
+      usesFixtureData || (cardnumber == "appledemo" && password == "appledemo")
+    let history = transactionHistory
+    if !usesExamples {
+      transactionCache.restore(cardnumber) {
+        history.stored(for: cardnumber).map { (value: $0.transactions, date: $0.date) }
+      }
+    }
     await transactionCache.load(cardnumber, force: force) {
       Logger.api.info("Loading transactions for \(cardnumber, privacy: .private)")
-      if fixtureMode || (cardnumber == "appledemo" && password == "appledemo") {
+      if usesExamples {
         Logger.api.info("Returning example transactions")
-        return Transaction.extensiveExampleValues.reversed()
+        return Transaction.extensiveExampleValues
       }
-
-      let calendar = Calendar(identifier: .gregorian)
-      let hundredEightyDaysAgo = calendar.date(byAdding: .day, value: -180, to: Date()) ?? Date()
 
       do {
         let card = try await Cardservice.login(username: cardnumber, password: password)
-        let transactions = try await card.transactions(begin: hundredEightyDaysAgo)
+        let transactions = try await card.transactions(begin: EmealBalance.oldestAvailableDate())
         Logger.api.info("Successfully loaded \(transactions.count) transactions")
-        return transactions.reversed()
+        return history.add(transactions, for: cardnumber, date: Date())
       } catch {
         Logger.api.error("Failed loading transactions: \(String(describing: error))")
         self.track(error: error, signalType: .apiFailedAutoloadTransactionsLoading)
@@ -189,6 +229,20 @@ class API {
   /// `loadTransactions(cardnumber:password:force:)`.
   func transactions() -> LoadingResult<[Transaction]> {
     transactionCache.result(for: settings.autoloadCardnumber ?? "")
+  }
+
+  /// Why `transactions()` couldn't be brought up to date.
+  var transactionsReloadError: Error? {
+    transactionCache.reloadError(for: settings.autoloadCardnumber ?? "")
+  }
+
+  func deleteTransactionHistory() {
+    transactionCache.removeAll()
+    do {
+      try transactionHistory.deleteAll()
+    } catch {
+      Logger.api.error("Failed deleting transaction history: \(String(describing: error))")
+    }
   }
 
   // MARK: Contributors

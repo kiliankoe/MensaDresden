@@ -2,6 +2,11 @@ import EmealKit
 import Foundation
 
 nonisolated enum EmealBalance {
+  /// The card service only returns transactions of the last 180 days.
+  static func oldestAvailableDate(now: Date = Date()) -> Date {
+    Calendar(identifier: .gregorian).date(byAdding: .day, value: -180, to: now) ?? now
+  }
+
   /// Adds Autoload transactions newer than the last scan to the scanned balance.
   static func estimate(scannedBalance: Double, scanDate: Date?, transactions: [Transaction])
     -> Double

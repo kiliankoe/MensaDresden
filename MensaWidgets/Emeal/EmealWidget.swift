@@ -112,14 +112,10 @@ actor AutoloadEstimate {
   private static func fetchBalance(
     scannedBalance: Double, scanDate: Date, credentials: (cardnumber: String, password: String)
   ) async -> Double? {
-    // Matches the app's Autoload history, so both show the same estimate.
-    guard let begin = Calendar(identifier: .gregorian).date(byAdding: .day, value: -180, to: Date())
-    else { return nil }
-
     do {
       let card = try await Cardservice.login(
         username: credentials.cardnumber, password: credentials.password)
-      let transactions = try await card.transactions(begin: begin)
+      let transactions = try await card.transactions(begin: EmealBalance.oldestAvailableDate())
       return EmealBalance.estimate(
         scannedBalance: scannedBalance, scanDate: scanDate, transactions: transactions)
     } catch {
