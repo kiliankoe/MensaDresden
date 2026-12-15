@@ -108,7 +108,7 @@ let project = Project(
       url: "https://github.com/kishikawakatsumi/KeychainAccess.git",
       requirement: .upToNextMajor(from: "4.2.2")),
     .remote(
-      url: "https://github.com/kiliankoe/EmealKit.git", requirement: .upToNextMajor(from: "0.14.0")),
+      url: "https://github.com/kiliankoe/EmealKit.git", requirement: .upToNextMajor(from: "0.15.1")),
   ],
   settings: .settings(
     base: [

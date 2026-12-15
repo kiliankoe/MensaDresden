@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/kiliankoe/EmealKit.git",
       "state" : {
-        "revision" : "92c1502262652d15818356b238358d28082bae80",
-        "version" : "0.14.0"
+        "revision" : "76d17563e99f2a255762d3368d7f5b6b1c896afd",
+        "version" : "0.15.1"
       }
     },
     {
